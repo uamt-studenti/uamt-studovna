@@ -6,7 +6,6 @@ Studovna.defineSubject({
   description: 'Prohledávání grafů a A*, genetické a další metaheuristické algoritmy, neuronové sítě od perceptronu po transformery.',
   exam: {
     scope: 'topics',                 // 'required' | 'topics' | 'summary'
-    scopeLabel: 'Okruhy 2026/2027 (ver. 1)',  // own badge text on the hub instead of the default one
     format: 'testy s více správnými odpověďmi, výpočty, nakresli a popiš',
     note: 'Nesprávná volba v testu body ubírá. Kalkulačka se hodí.'
   },
