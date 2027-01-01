@@ -14,7 +14,7 @@ Rozcestník nabízí hledání a filtry. Pokrok v drillu, odškrtnuté penzum a 
 
 ## Přidání předmětu
 
-Nejjednodušší je pracovat s AI agentem (Claude, Codex, Copilot apod.). Agent si má nejdřív přečíst [AGENTS.md](AGENTS.md) a postupovat podle závazných pravidel v [CONTRIBUTING.md](CONTRIBUTING.md).
+Nejjednodušší je pracovat s AI agentem (Claude, Codex, Copilot apod.). Agent si má nejdřív přečíst [AGENTS.md](AGENTS.md), kde je postup, a řídit se pravidly v [CONTRIBUTING.md](CONTRIBUTING.md).
 
 **První prompt pro agenta:**
 
@@ -36,7 +36,7 @@ na údaje, které potřebuješ k předmětu.
 
 3. Dodej informace o zkoušce, podklady a priority. Než začne vznikat obsah, agent navrhne osnovu ke schválení.
 4. Ověř předmět na `engine/check.html?p=<zkratka>` a projdi příručku i drill na počítači a mobilu.
-5. Změny pošli jako pull request. Změny společného enginu patří do samostatného pull requestu.
+5. Změny pošli jako pull request. Změny společného enginu patří do samostatného pull requestu. Správce repozitáře pushuje rovnou do `main`.
 
 Předmět lze nejprve založit jen jako kostru a obsah doplnit později. Podrobnosti o datech, obsahu a kontrolách jsou v [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -76,7 +76,7 @@ Pak otevři `http://localhost:8000/engine/check.html?p=<zkratka>`.
 
 ### Drill
 
-Vždy zobrazuje jednu nově generovanou otázku. Podporuje výběr jedné či více odpovědí, přiřazování, řazení, pravdu/nepravdu a výpočty. Po odpovědi ukáže vyhodnocení, vysvětlení a odkaz na související výklad v příručce.
+Vždy zobrazuje jednu nově generovanou otázku. Podporuje výběr jedné či více odpovědí, přiřazování, řazení, pravdu/nepravdu, výpočty, doplňování tabulky a kreslení do grafu. Po odpovědi ukáže vyhodnocení, vysvětlení a odkaz na související výklad v příručce.
 
 ### Vědecká kalkulačka
 
@@ -98,12 +98,19 @@ Kalkulačku otevřeš v kterémkoli předmětu tlačítkem **Kalkulačka** nebo 
 
 | Kód | Předmět |
 |---|---|
-| MPC-AUP | Automatizace procesů |
-| MPC-POV | Počítačové vidění |
-| BPC-PPA | Prostředky průmyslové automatizace |
-| BPC-UIN | Umělá inteligence |
-| BPC-RBM | Robotika a manipulátory |
+| BPC-FY2 | Fyzika 2 |
+| BPC-LOS | Logické obvody a systémy |
 | BPC-NEO | Návrh elektronických obvodů |
+| BPC-PPA | Prostředky průmyslové automatizace |
+| BPC-RBM | Robotika a manipulátory |
+| BPC-RR1 | Řízení a regulace 1 |
+| BPC-RR2 | Řízení a regulace 2 |
+| BPC-UIN | Umělá inteligence |
+| MPC-AUP | Automatizace procesů |
+| MPC-MID | Modelování a identifikace |
+| MPC-POV | Počítačové vidění |
+
+Ostatní předměty na rozcestníku zatím čekají na zpracování.
 
 ## Struktura projektu
 
@@ -126,5 +133,5 @@ subjects/
 templates/new-subject/     šablona nového předmětu
 tools/                     pomocné skripty pro předměty, komponenty a PDF
 AGENTS.md                  pracovní postup pro AI agenty
-CONTRIBUTING.md            úplné pokyny pro přidávání a úpravy předmětů
+CONTRIBUTING.md            všechna pravidla pro přidávání a úpravy předmětů
 ```
