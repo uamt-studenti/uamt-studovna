@@ -322,11 +322,11 @@ if($('#afPlot')){
    read one after another (the readout line moves down) and each row shows the bar where it was at that moment; with global shutter
    all rows are taken at the start of the frame. One camera frame takes FT seconds of animation. */
 if($('#rsSv')){const sv=$('#rsSv'),W=560,H=200,ROWS=10,BW=14,X0=20,L=W-2*X0-BW,FT=1.6,BLUE='#3a66d9';
- const V=S.ui.controls($('#rsCtl'),[{id:'m',label:'Závěrka',value:'roll',options:[['roll','rolling (řádek po řádku)'],['glob','global (všechny naráz)']]},{id:'v',label:'Rychlost tyče',min:0,max:300,step:5,value:120,unit:'px/snímek'},{id:'e',label:'Expozice',min:0,max:.3,step:.01,value:.03,unit:'snímku',digits:2}],()=>{cap=[];draw()});
+ const V=S.ui.controls($('#rsCtl'),[{id:'m',label:'Závěrka',value:'roll',options:[['roll','rolling (řádek po řádku)'],['glob','global (všechny naráz)']]},{id:'v',label:'Rychlost tyče',min:0,max:300,step:5,value:120,unit:'px/snímek'},{id:'e',label:'Expozice',min:0,max:.3,step:.01,value:.03,unit:'snímku',digits:2}],()=>{cap=[];if(paused)hist=[[tau,dist]];/* paused: the whole shown frame is taken with the new speed */draw()});
  /* the travelled distance d is integrated step by step (changing the speed does not make the bar jump);
     the history of (tau, d) lets the rows look back at where the bar was during their exposure */
  const fold=d=>{const s=(d%(2*L)+2*L)%(2*L);return X0+(s<L?s:2*L-s)};
- let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,tau=0,dist=L*.3,hist=[[0,L*.3]],cap=[],last=null,raf=0,vis=false;
+ let paused=true,tau=0,dist=L*.3,hist=[[0,L*.3]],cap=[],last=null,raf=0,vis=false;
  const distAt=t=>{if(t>=tau)return dist+(t-tau)*V.v;for(let i=hist.length-1;i>0;i--){const[t0,d0]=hist[i-1],[t1,d1]=hist[i];if(t>=t0)return d0+(d1-d0)*(t-t0)/Math.max(1e-9,t1-t0)}return hist[0][1]-(hist[0][0]-t)*V.v};
  const pos=t=>fold(distAt(t));
  /* a row exposed during [t0, t1]: the bar sweeps over it */
@@ -352,8 +352,7 @@ if($('#rsSv')){const sv=$('#rsSv'),W=560,H=200,ROWS=10,BW=14,X0=20,L=W-2*X0-BW,F
   if(ex.length)h+=`<text x="${W-8}" y="${(ex[0][0]*H/ROWS+H/ROWS/2+4).toFixed(1)}" opacity="${ex[0][1].toFixed(2)}" text-anchor="end" font-size="12" fill="var(--no)" class="halo">expozice</text>`;
   sv.innerHTML=h;const lg=$('.rsLeg .r');if(lg)lg.nextSibling.textContent=roll?'expozice řádků (postupně, shora dolů)':'expozice celého snímku naráz';
   $('#rsOut').textContent=roll?'Řádky se čtou postupně → každý zachytí tyč jinde, snímek je šikmý.':'Všechny řádky naráz → tyč je rovná, rozmazaná jen během expozice.'}
- const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- /* runs only while visible and not paused */
+ /* starts paused; runs only while visible and not paused */
  const run=()=>vis&&!paused;
  const loop=t=>{if(!run()){raf=0;return}/* a frame already queued before pausing must not move time on */if(last!==null)step(Math.min(.1,(t-last)/1000)/FT);last=t;draw();raf=requestAnimationFrame(loop)};
  const kick=()=>{if(run()&&!raf){last=null;raf=requestAnimationFrame(loop)}};
@@ -364,7 +363,7 @@ if($('#rsSv')){const sv=$('#rsSv'),W=560,H=200,ROWS=10,BW=14,X0=20,L=W-2*X0-BW,F
  $('#rsStep').addEventListener('click',()=>{if(!paused){paused=true;paint()}const roll=V.m==='roll',k=Math.floor(tau);let nx=1e9;
   for(const kk of [k,k+1,k+2])if(roll){for(let i=0;i<ROWS;i++){const te=kk+i/ROWS;if(te>tau+1e-6)nx=Math.min(nx,te)}}else{const te=kk+V.e;if(te>tau+1e-6)nx=Math.min(nx,te)}
   step(nx-tau);draw()});
- if(still)step(.999);draw()}
+ step(.999);draw()}/* the first picture is a finished frame */
 /* ---------- Bayer ---------- */
 if($('#bayerSv')){const sv=$('#bayerSv'),n=6,c=30,o=12;let sel=[2,2];
  const col=(r,k)=>r%2===0?(k%2===0?'R':'G'):(k%2===0?'G':'B'),FC={R:'#d9443a',G:'#3a9b4a',B:'#3a66d9'};
