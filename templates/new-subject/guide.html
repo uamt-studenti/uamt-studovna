@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- GUIDE TEMPLATE. After copying to subjects/<id>/ rewrite:
      data-subject (= folder id), the header, navigation, chapters and footer.
-     Complete example: subjects/mpc-aup/guide.html -->
+     Complete examples: subjects/bpc-rr2/guide.html (chapters, demos), subjects/mpc-aup/guide.html (penzum, exam topics) -->
 <html lang="cs" data-subject="new-subject" data-page="guide">
 <head>
 <meta charset="utf-8">
@@ -52,11 +52,12 @@
 </div>
 </section>
 
-<!-- EXAM QUESTIONS: rendered from guide.js (Studovna.guide.exam). -->
+<!-- EXAM QUESTIONS: rendered from guide.js (Studovna.guide.exam). Only topics officially published by the teachers,
+     never questions copied from past exams. Nothing published → delete the section and its menu link. -->
 <section id="otazky" class="band">
 <div class="in">
 <h2>Otázky ke zkoušce a kde najdeš odpověď</h2>
-<p>Přesné znění okruhů od vyučujících. Každá otázka odkazuje na místo na této stránce.</p>
+<p>Okruhy, které zveřejnili vyučující. Každý odkazuje na místo na této stránce.</p>
 <div class="q" id="qList"></div>
 </div>
 </section>
@@ -67,7 +68,12 @@
 <div class="in">
 <div class="sh"><span class="req">Penzum</span><span class="src">Zdroje: odkud kapitola čerpá</span></div>
 <h2>Nadpis kapitoly jako tvrzení, ne jen název tématu</h2>
-<div class="big"><b class="k">Hlavní myšlenka.</b> Dvě až čtyři věty: k čemu to je, proč to existuje a jak to funguje. Tohle si má student zapamatovat, i když zapomene detaily.</div>
+<div class="big idea"><b class="k">Hlavní myšlenka</b>
+<p>Jedna až dvě věty, které si má student zapamatovat, i když zapomene detaily.</p>
+<dl><dt>Problém</dt><dd>Proč to existuje.</dd>
+<dt>Nápad</dt><dd>Jak to funguje.</dd>
+<dt>Cena</dt><dd>Co to stojí nebo kdy to selže.</dd></dl></div>
+<!-- Cards: optional, only where they help. -->
 <div class="g3">
 <div class="card"><h4>Z čeho se skládá</h4><ol><li>část 1</li><li>část 2</li><li>část 3</li><li>část 4</li></ol></div>
 <div class="card"><h4>Proč</h4><ul><li>důvod 1</li><li>důvod 2</li></ul></div>
@@ -89,6 +95,8 @@
 <div class="box def" data-t="název pojmu"><p>Definice jednou větou. Vzorec v řádku: \( F(p) = \dfrac{Y(p)}{U(p)} \).</p></div>
 \[ y(t) = K\left(1 - \e^{-t/T}\right) \]
 <div class="ctrl" data-plot="step" data-num="2" data-den="3 1"></div>
+
+<ul class="take"><li>Co si z kapitoly odnést, 2 až 4 krátké body.</li><li>Nadpis doplní engine.</li></ul>
 </div>
 </section>
 

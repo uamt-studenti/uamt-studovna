@@ -5,9 +5,9 @@ Studovna.guide={
 required:[
  ['Téma 1',[['Co musí student umět','tema1'],['Další položka penza','tema1-detail']]]
 ],
-/* exam questions: [topic, [[question, anchor], …]] */
+/* exam topics officially published by the teachers (never copied from past exams): [topic, [[question, anchor], …]] */
 exam:[
- ['Okruh 1',[['Znění otázky ke zkoušce','tema1']]]
+ ['Okruh 1',[['Okruh zveřejněný vyučujícím','tema1']]]
 ],
 /* flashcard topics */
 cardTopics:{tema1:'Téma 1'},
@@ -18,7 +18,7 @@ cards:[
 };
 
 /* Interactive guide widgets (calculators, clickable diagrams…).
-   See subjects/mpc-aup/guide.js for an example. */
+   See subjects/bpc-rr2/guide.js for an example. */
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 }
