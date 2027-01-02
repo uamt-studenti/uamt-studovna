@@ -110,6 +110,7 @@ Kalkulačku otevřeš v kterémkoli předmětu tlačítkem **Kalkulačka** nebo 
 | MPC-MID | Modelování a identifikace |
 | MPC-POV | Počítačové vidění |
 | MPC-SAB | Funkční bezpečnost v průmyslové automatizaci |
+| MPC-ZPD | Sběr, analýza a zpracování dat |
 
 Ostatní předměty na rozcestníku zatím čekají na zpracování.
 
