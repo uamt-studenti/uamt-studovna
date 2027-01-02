@@ -1,49 +1,6 @@
 Studovna.guide={
 required:[],
-exam:[
- ['Spolehlivost a vzdálenost',[
-  ["Jak se liší kategorie B, 1, 2, 3 a 4 podle ISO 13849-1?", "pl-kategorie", "<p>Kategorie podle ISO 13849-1 popisuje architekturu a <b>chování při poruše</b>.</p><ul><li><b>B.</b> Základní bezpečnostní zásady. Jediná porucha může vyřadit funkci.</li><li><b>1.</b> Osvědčené součásti a zásady snižují pravděpodobnost poruchy. I zde může jedna porucha stačit ke ztrátě funkce.</li><li><b>2.</b> Funkci pravidelně kontroluje test. Mezi testy může zůstat porucha skrytá.</li><li><b>3.</b> Jedna porucha funkci nevyřadí. Více nezjištěných poruch už může.</li><li><b>4.</b> Jedna porucha funkci nevyřadí. Musí se včas zjistit, nebo musí funkce odolat i hromadění nezjištěných poruch.</li></ul>", "Když se svaří hlavní kontakt jednoho ze dvou sériových stykačů, druhý může motor odpojit. Pro určení kategorie ještě zjisti, jak se závada odhalí a co se stane při další poruše."],
-  ["Co vyjadřuje diagnostické pokrytí a jak se určí?", "pl-diagnostika", "<p><b>DC</b> je podíl intenzity odhalených nebezpečných poruch na intenzitě všech nebezpečných poruch. Bezpečné poruchy do jmenovatele nepatří. Při výpočtu \\(DC_{\\mathrm{avg}}\\) vážíš pokrytí prvků jejich intenzitami nebezpečných poruch.</p>", "Prvky s DC 90 % a 60 % mají intenzity v poměru 3 ku 1. Vážený průměr je (3 × 90 + 60) / 4 = 82,5 %. Jde o nízké pokrytí."],
-  ["Co určuje požadovanou a dosaženou úroveň PL?", "pl-uroven", "<p><b>Požadovanou PLr</b> odvodíš z rizika. V grafu posuzuješ závažnost zranění S, četnost a dobu vystavení F a možnost vyhnutí P. <b>Dosaženou PL</b> určuje kategorie, spolehlivost kanálů \\(MTTF_d\\), diagnostika \\(DC_{\\mathrm{avg}}\\) a opatření proti společné příčině poruch CCF. Ověř také systematické poruchy a software.</p>", "Je-li požadavek PLr d a celý řetězec dosáhne PL c, požadavek nesplní. Ani relé s PL e samo o sobě výsledek nezaručí."],
-  ["Co vyjadřuje SIL a co omezuje dosažitelnou úroveň?", "sil", "<p><b>SIL</b> vyjadřuje integritu bezpečnostní funkce. Pro stroje pracuje IEC 62061 s úrovněmi 1 až 3. Z rizika určíš požadavek. U návrhu ověříš nebezpečná selhání za hodinu, architekturu každého subsystému a opatření proti systematickým chybám.</p>", "Součet příspěvků \\(4 \\cdot 10^{-8}\\) za hodinu vychází v pásmu SIL 3. Pokud výstupní část připouští nejvýše SIL 2, celá funkce se nad SIL 2 nedostane."],
-  ["Kdy a jak se počítá bezpečná vzdálenost?", "vzdalenost", "<p>Když člověk může po detekci pokračovat k nebezpečnému místu, musí zařízení získat čas na zastavení. Pro uvažovaný přístup podle ISO 13855:2024 použij <b>\\(S = K\\,T + D_{\\mathrm{DS}} + Z\\)</b>. K je rychlost přiblížení, T celá doba do bezpečného stavu, D<sub>DS</sub> zohledňuje dosah a Z další přídavky.</p>", "Při 1 600 mm/s a době 0,35 s urazí ruka 560 mm. S přídavky 100 a 40 mm vychází 700 mm. U jiné geometrie musíš znovu prověřit přístup přes pole i skrz něj."]
- ]],
- ['Rizika a bezpečnostní funkce',[
-  ["Co obsahuje posouzení rizik a jak lze riziko odhadnout?", "posouzeni", "<p>Podle ISO 12100 nejprve <b>vymez stroj</b>, jeho účel, režimy a předvídatelné nesprávné použití. Pro jednotlivé činnosti najdi nebezpečí. Odhadni závažnost újmy a pravděpodobnost jejího vzniku, například pomocí matice nebo grafu. Rozhodni, zda je nutné riziko snížit, a po změně posouzení zopakuj.</p>", "Při odstraňování zaseknutého kusu sahá pracovník mezi válce. Popiš možnost vtažení, četnost zásahů a šanci uniknout. Po úpravě podávání ověř, zda ještě musí sahat dovnitř."],
-  ["Jaké povinnosti má výrobce před uvedením stroje na trh EU?", "vyrobce", "<p>Výrobce vymezí výrobek a příslušné předpisy, posoudí rizika, zapracuje ochranná opatření a doloží splnění požadavků. Připraví <b>technickou dokumentaci a návod</b>, provede odpovídající postup posouzení shody, vystaví prohlášení a připojí označení CE.</p>", "Výrobce balicí linky musí posoudit i místo, kde podavač předává výrobek svářečce. Prohlášení obou dodavatelů nepokrývají nově vzniklé místo sevření."],
-  ["Za co odpovídá provozovatel stroje v EU a v ČR?", "zamestnavatel", "<p>Zaměstnavatel musí zvolit <b>vybavení vhodné pro danou práci</b>, zajistit bezpečnou instalaci, školení, údržbu a kontroly. Směrnice 2009/104/ES stanoví minimální požadavky na používání pracovních zařízení. V ČR upravuje podmínky provozu zejména NV č. 378/2001 Sb.</p>", "Po přestěhování stroje může nová stěna omezit únikovou cestu nebo výhled při resetu. Provozovatel musí posoudit nové pracoviště, i když se konstrukce stroje nezměnila."],
-  ["Jaké kategorie zastavení rozlišuje IEC 60204-1?", "zastaveni", "<p>Rozhoduje způsob zastavení a stav napájení pohonů po zastavení.</p><ul><li><b>Kategorie 0.</b> Energie se odebere okamžitě. Pohyb může dobíhat.</li><li><b>Kategorie 1.</b> Pohon řízeně zabrzdí a po zastavení se mu odebere energie.</li><li><b>Kategorie 2.</b> Pohon řízeně zabrzdí a energie mu zůstane.</li></ul>", "Vřeteno by po vypnutí dlouho dobíhalo. Jestliže pohon nejprve řízeně zabrzdí a po zastavení se mu odebere energie, jde o kategorii 1."],
-  ["Z jakých prvků se skládá bezpečnostní funkce?", "retezec", "<p>U každé části popiš, jak se podílí na dosažení bezpečného stavu.</p><ul><li><b>Vstup.</b> Snímač rozpozná podnět a předá signál.</li><li><b>Logika.</b> Řídicí část vyhodnotí signály a vydá povel.</li><li><b>Výstup.</b> Akční člen zasáhne do pohonu. Ověř dobu do bezpečného stavu i podmínky nového startu.</li></ul>", "Ruka přeruší světelnou závoru, bezpečnostní relé vyhodnotí oba kanály a stykače odpojí motor. U pásu ověř dobu do úplného klidu. Po uvolnění pole má v tomto návrhu následovat reset a samostatný start."]
- ]],
- ['Kryty a ochranná opatření',[
-  ["Jak funguje nouzové zastavení a jaké má meze?", "nouzove-zastaveni", "<p><b>Nouzové zastavení</b> je doplňkové opatření podle ISO 13850. Jediným úkonem člověk vyvolá zastavení kategorie 0 nebo 1. Povel zůstane aktivní do úmyslného odblokování. Odblokování nesmí samo stroj spustit. Kryty a další ochrany jsou potřebné i tam, kde člověk nestihne reagovat.</p>", "Lankový spínač podél dopravníku umožní zastavit pás z více míst. U místa vtahování je přesto potřeba zabránit přístupu k válcům."],
-  ["Kdy stačí blokování krytu a kdy je nutné jištění?", "blokovani", "<p><b>Blokování</b> brání spuštění při otevřeném krytu a při otevření vyvolá zastavení. Jestliže člověk dosáhne nebezpečí dřív, než pomine, musí <b>jištění</b> udržet kryt zavřený. Pro sledování polohy a jištění osob posuď bezpečnostní funkce samostatně. Vhodný řetězec může dosáhnout až PL e nebo SIL 3.</p>", "Po vypnutí odstředivky se buben dále točí. Zámek smí uvolnit víko až po spolehlivém potvrzení bezpečného stavu."],
-  ["Kdy zvolit pevný kryt, pohyblivý kryt nebo závoru?", "volba-krytu", "<p>Rozhoduje četnost přístupu, doběh a povaha nebezpečí.</p><ul><li><b>Pevný kryt.</b> Hodí se k místu s občasnou údržbou.</li><li><b>Pohyblivý kryt s blokováním.</b> Umožňuje pravidelný vstup. Při dlouhém doběhu zvaž jištění.</li><li><b>Optická závora.</b> Usnadní časté zakládání, pokud lze stroj zastavit včas. Nezadrží letící úlomky.</li></ul>", "Řemenový převod zakryješ pevným krytem. Pro obrábění s odletujícími třískami zvolíš u zakládacích dveří mechanickou bariéru i při časté obsluze."],
-  ["V jakém pořadí se snižuje riziko podle ISO 12100?", "tri-kroky", "<p>Po každé změně znovu posuď scénář i případná nová nebezpečí.</p><ul><li><b>1.</b> Uprav konstrukci, aby nebezpečí zaniklo nebo se zmenšilo.</li><li><b>2.</b> Přidej kryty, ochranná zařízení a doplňková opatření.</li><li><b>3.</b> Informuj uživatele o zbytkových rizicích.</li></ul>", "U podavače nejdřív odstraň místo sevření změnou geometrie. Zbývající přístup k převodu zakryj a v návodu popiš bezpečnou údržbu včetně zajištění energií."],
-  ["Jak se rozlišují snímače polohy krytu?", "snimace-krytu", "<p>ISO 14119:2024 rozlišuje pět typů. Při výběru řeš možnost obejití, montáž, prostředí a údaje pro ověření spolehlivosti.</p><ul><li><b>Typ 1 a 2.</b> Mechanické působení, u typu 2 s kódovaným protikusem.</li><li><b>Typ 3 a 4.</b> Bezkontaktní princip, u typu 4 s kódovaným protikusem.</li><li><b>Typ 5.</b> Systém chyceného klíče podmiňuje další krok uvolněním klíče.</li></ul>", "Vačka působící na mechanický spínač odpovídá typu 1. Bezkontaktní čtečka s kódovaným protikusem RFID je typ 4. Samotné kódování dveře nezamyká."]
- ]],
- ['Dokumentace a shoda',[
-  ["Co patří do technické dokumentace stroje?", "spis", "<p>Výrobce uchovává <b>důkazy o shodě</b>. Patří k nim popis stroje, výkresy a schémata, posouzení rizik, použité požadavky a normy, výpočty, výsledky zkoušek, návod a příslušná prohlášení. U série doloží i zachování shody ve výrobě.</p>", "U světelné závory spoj konkrétní scénář z posouzení rizik s výpočtem vzdálenosti, zapojením a protokolem o naměřeném doběhu. Tak lze volbu umístění přezkoumat."],
-  ["Kdo a kdy vydává ES prohlášení o shodě a co obsahuje?", "prohlaseni", "<p>V režimu směrnice 2006/42/ES ho vystaví výrobce nebo jeho zplnomocněný zástupce <b>před uvedením na trh nebo do provozu</b>. Uvede identifikaci výrobce, stroje a osoby pověřené sestavením dokumentace, předpisy, případné normy a údaje o oznámeném subjektu, místo, datum a oprávněného podepisujícího.</p>", "U konkrétního lisu musí být z typu a výrobního čísla jasné, na který stroj se podpis vztahuje. Prohlášení k zabudovanému pohonu samo nepokrývá lis."],
-  ["Co znamená harmonizace a jak se liší normy A, B a C?", "normy", "<p>Použití harmonizované normy je zpravidla dobrovolné. Odkaz zveřejněný v Úředním věstníku EU dává za uvedených podmínek předpoklad shody v rozsahu pokrytých požadavků.</p><ul><li><b>Typ A.</b> Obecné zásady a terminologie.</li><li><b>Typ B.</b> Společné bezpečnostní aspekty nebo ochranná zařízení.</li><li><b>Typ C.</b> Požadavky pro konkrétní skupinu strojů.</li></ul>", "ISO 12100 je norma typu A. Při návrhu konkrétního lisu hledej také příslušnou normu typu C a ověř, zda její citovaná edice pokrývá daný lis a nebezpečí."],
-  ["Co je stroj a kdy jde o neúplné strojní zařízení?", "stroj", "<p>V základní definici jde o sestavu spojených částí, z nichž se alespoň jedna pohybuje, s pohonem nebo určenou k jeho doplnění, pro konkrétní použití. Pohon je jiný než přímo vynaložená lidská nebo zvířecí síla. <b>Neúplné zařízení</b> samo dané použití plnit nedokáže a je určeno k zabudování.</p>", "Samostatně použitelná pila bez potřebného krytu je vadně zabezpečený stroj. Chybějící ochrana z ní automaticky neudělá neúplné zařízení."],
-  ["Jak spolu souvisejí směrnice, nařízení a prohlášení ES a EU?", "predpisy", "<p><b>Směrnici</b> členský stát provede do svého práva. Směrnici 2006/42/ES v ČR provádí NV č. 176/2008 Sb. V tomto režimu se vystavuje ES prohlášení. <b>Nařízení EU</b> je přímo použitelné. Nařízení (EU) 2023/1230 se obecně použije od 20. 1. 2027 a pracuje s EU prohlášením o shodě.</p>", "Při prvním uvedení nového stroje na trh EU v prosinci 2026 vycházíš obecně ze strojní směrnice. V únoru 2027 u nového stroje už vycházíš z nařízení."]
- ]],
- ['Elektro a robotická buňka',[
-  ["Co je EMC a jak se prokazuje shoda?", "emc", "<p>Elektromagnetická kompatibilita zahrnuje <b>emise i odolnost</b>. Zařízení nesmí nepřijatelně rušit okolí a musí fungovat v určeném prostředí. Urči zdroj, cestu šíření a citlivý obvod. Opatření a výsledky posouzení včetně potřebných zkoušek dolož v technické dokumentaci.</p>", "Když při rozběhu měniče vypadává snímač, prověř souběh motorového a signálového kabelu, stínění a pospojování. Účinek změny ověř při stejném rozběhu."],
-  ["Na co se vztahuje LVD a jak souvisí s bezpečností stroje?", "lvd", "<p>Směrnice 2014/35/EU pokrývá s výjimkami elektrická zařízení pro <b>50 až 1 000 V AC</b> nebo <b>75 až 1 500 V DC</b>. Řeší úraz proudem, teplo a další elektrická nebezpečí. U stroje v působnosti strojní směrnice se použijí bezpečnostní cíle LVD, postup posouzení elektrických rizik se řídí strojní směrnicí.</p>", "Samostatně prodávaný napájecí zdroj může spadat pod LVD. Napájení hotového stroje ze sítě 400 V samo neznamená, že se na celý stroj samostatně vztahuje i LVD."],
-  ["K čemu slouží ochranný obvod podle EN 60204-1?", "pospojovani", "<p><b>Ochranné pospojování</b> propojuje příslušné neživé části s ochrannou svorkou PE. Při poruše izolace pomáhá omezit rozdíl potenciálů a vytváří cestu poruchového proudu pro automatické odpojení. Ověř spojitost i podmínky odpojení. Funkční pospojování má jiný účel, například omezení rušení.</p>", "U dveří rozváděče s elektrickou výzbrojí je potřeba ověřit spolehlivost ochranného spojení s kostrou. Samotný pohled na kovový závěs spojitost nedokazuje."],
-  ["Jak se ověřuje elektrické zařízení a co obsahuje protokol?", "zkousky", "<p>Porovnej skutečné provedení s dokumentací. Podle příslušných požadavků ověř <b>ochranný obvod, automatické odpojení a funkce</b>. Podle potřeby následují další zkoušky izolace, napětím nebo zbytkového napětí. Do protokolu patří identifikace stroje a přístrojů, podmínky, metoda, kritéria, výsledky, vyhodnocení, datum a odpovědná osoba.</p>", "U zkoušky spojitosti uveď oba měřicí body, naměřenou hodnotu a způsob vyhodnocení. Prosté „vyhovuje“ neumožní později ověřit, kterou část někdo změřil."],
-  ["Jak chránit zakládání a vstup seřizovače do robotické buňky?", "robot", "<p>Rozděl přístupy podle činnosti a posuď také režim seřizování.</p><ul><li><b>Zakládací otvor.</b> Závora může chránit přístup, pokud vyhoví doběh, dosah a povaha rizika.</li><li><b>Servisní vstup.</b> U dveří řeš blokování a podle doběhu i jištění.</li><li><b>Vstup celým tělem.</b> Zajisti možnost úniku a zabraň restartu s člověkem uvnitř.</li></ul>", "Seřizovač prošel dveřmi a zůstal za robotem. Zavřený kontakt dveří ani volná závora jeho nepřítomnost nepotvrzují. Ověř, jak návrh brání spuštění zvenčí."]
- ]],
- ['Provoz a integrace',[
-  ["Kdo odpovídá za provozovaný stroj a co je normová hodnota?", "kontroly", "<p>Za bezpečné používání pracoviště odpovídá <b>zaměstnavatel</b>. Udržuje zařízení, vede provozní dokumentaci a zajišťuje kontroly. Normová hodnota je konkrétní technický požadavek příslušné české technické normy. Pokud průvodní dokumentace chybí, rozsah kontroly stanoví zaměstnavatel místním provozním bezpečnostním předpisem.</p>", "Při kontrole starého oplocení změř otvor a vzdálenost k pohyblivé části. Posuzuješ, zda jím lze dosáhnout nebezpečí. Stáří oplocení ani samotná přítomnost mříže odpověď nedávají."],
-  ["Jak zabezpečit starší stroj a kde končí oprava?", "uprava", "<p>Zmapuj skutečný stav a činnosti obsluhy, posuď rizika a porovnej ochrany s požadavky na provoz. Navrhni úpravy, ověř jejich účinek a aktualizuj dokumentaci i školení. Rozliš <b>obnovení původní funkce</b> od změny účelu, výkonu nebo rizik, která může založit povinnosti výrobce.</p>", "Rovnocenná náhrada vadného spínače zpravidla obnoví funkci. Přestavba ručního podávání na automatické může vytvořit nová místa sevření a vyžaduje nové posouzení."],
-  ["Jak často se kontroluje stroj a co mění podstatná změna?", "zmena", "<p>Podle NV č. 378/2001 Sb. se následná kontrola provádí <b>nejméně jednou za 12 měsíců</b>, pokud zvláštní předpis, průvodní dokumentace nebo normové hodnoty nestanoví jinak. Podle nařízení 2023/1230 může nepředvídaný zásah s novým nebo zvýšeným rizikem znamenat podstatnou změnu, vyžaduje-li úpravu bezpečnostního řízení kvůli novým ochranám nebo opatření pro stabilitu či pevnost.</p>", "Po zvýšení rychlosti může být nutný nový blokovaný kryt se změnou řízení. Při podstatné změně přebírá profesionální úpravce povinnosti výrobce pro dotčený rozsah. Před návratem do provozu musí doložit shodu."],
-  ["Jaké doklady patří k neúplnému zařízení a kdy smí pracovat?", "neuplne", "<p>V režimu směrnice 2006/42/ES připraví výrobce příslušnou technickou dokumentaci a předá <b>návod k montáži a prohlášení o zabudování</b>. Podle této směrnice se samotnému neúplnému zařízení CE nepřipojuje. Do provozu smí až po prokázání shody konečného stroje.</p>", "Integrátor převezme pohonnou jednotku určenou k zabudování. Podle montážních podmínek ji začlení, vyřeší přístup k pohyblivým částem a ověří bezpečnost výsledného stroje."],
-  ["Kdy tvoří stroje jeden soubor a kdo za něj odpovídá?", "soubor", "<p>Posuď <b>společný účel, funkční vazby a společné řízení</b>. Jestliže stroje pracují jako jeden celek a ovlivňují navzájem svou bezpečnost, výrobce souboru posoudí i rozhraní a doloží shodu celku. Tuto roli může mít integrátor i provozovatel sestavující linku pro vlastní použití.</p>", "Podavač tlačí další kusy do zastaveného lisu. Při integraci musíš vyřešit společnou reakci na zastavení. Po výměně podavače znovu posuď, které části a ochranné funkce změna ovlivnila."]
- ]]
-],
+exam:[],
 cardTopics:{
   "shoda": "Shoda a normy",
   "rizika": "Posouzení rizik",
@@ -105,28 +62,20 @@ cards:[
 ]
 };
 
-/* Keep the engine's chapter links and the original exam order. */
+/* Use the numbered chapters as the single source for the exam index. */
+const examChapters=Array.from(document.querySelectorAll('section.exam-question'));
+const examGroups=['Spolehlivost a vzdálenost','Rizika a bezpečnostní funkce','Kryty a ochranná opatření','Dokumentace a shoda','Elektro a robotická buňka','Provoz a integrace'];
+Studovna.guide.exam=examGroups.map((title,index)=>[
+ title,examChapters.slice(index*5,index*5+5).map(section=>[
+  section.querySelector('.exam-prompt').textContent.trim(),section.id
+ ])
+]);
 document.addEventListener('DOMContentLoaded',()=>{
- const template=document.getElementById('exam-answer');
- let number=0;
- document.querySelectorAll('#qList > div > ol').forEach((list,group)=>{
-  list.start=number+1;
-  Array.from(list.children).forEach((item,index)=>{
-   const [title,,answer,example]=Studovna.guide.exam[group][1][index];
-   const link=item.querySelector('a');
-   const entry=template.content.firstElementChild.cloneNode(true);
-   entry.id='otazka-'+(++number);
-   entry.querySelector('summary b').textContent=String(number).padStart(2,'0');
-   entry.querySelector('summary span').textContent=title;
-   entry.querySelector('.answer').innerHTML=answer;
-   entry.querySelector('.sample span').textContent=example;
-   link.textContent='Podrobný výklad →';
-   link.setAttribute('aria-label','Podrobný výklad k otázce '+number);
-   entry.lastElementChild.append(link);
-   item.replaceChildren(entry);
-   Studovna.typeset(entry);
-  });
- });
+ let first=1;
+ for(const list of document.querySelectorAll('#qList ol')){
+  list.start=first;
+  first+=list.children.length;
+ }
 });
 
 {
