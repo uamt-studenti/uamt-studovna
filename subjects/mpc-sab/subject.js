@@ -3,12 +3,12 @@ Studovna.defineSubject({
   id: 'mpc-sab',
   code: 'MPC-SAB',
   name: 'Funkční bezpečnost v průmyslové automatizaci',
-  status: 'empty',
-  description: 'Legislativa strojních zařízení (CE), posouzení rizik podle ČSN EN 12100, metodiky PL (ISO 13849-1) a SIL (IEC 62061), vývoj bezpečnostního softwaru a nástroje SISTEMA. (rozpracováno – obsah zatím není zpracovaný)',
+  status: 'done',
+  description: 'Od posouzení rizik k ověření stroje. Kryty a závory, PL a SIL, SISTEMA, bezpečnostní PLC, dokumentace a provoz.',
   exam: {
-    scope: 'summary',                // 'required' | 'topics' | 'summary'
-    format: 'zápočet a zkouška: projekt až 15 b (min. 10 b), test až 15 b, ústní zkouška až 70 b (min. 35 b)',
-    note: 'Posuzování rizik a bezpečnost podle ČSN EN ISO 13849-1 a IEC 62061.'
+    scope: 'topics',
+    format: 'Zápočet 30 b (min. 15 b), ústní zkouška 70 b (min. 35 b).',
+    note: '30 otázek od vyučujících s odpověďmi a příklady.'
   },
   required: false,
   group: 'industrial-automation',
@@ -20,5 +20,5 @@ Studovna.defineSubject({
     acc2:   ['#087d65', '#12edc1'],
     onAcc2: ['#ffffff', '#10191e']
   },
-  updated: '2026-12'
+  updated: '2027-01'
 });

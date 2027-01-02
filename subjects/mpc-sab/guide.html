@@ -7,6 +7,24 @@
 <link rel="stylesheet" href="../../engine/tokens.css">
 <link rel="stylesheet" href="../../engine/guide.css">
 <link rel="stylesheet" href="../../engine/content.css">
+<style>
+#retezec ~ [data-blocks] .dg-txt{font-style:normal}
+.lvl>div{grid-template-columns:7em minmax(0,1fr)}
+.proc li,.g2 li{margin-block:.35em}
+.proc ul,.g2 ul{padding-inline-start:1.2em}
+#otazky .q{columns:2 340px;column-gap:2em}
+#otazky li{padding-left:.2em;margin:.4em 0}
+#otazky li::marker{font-weight:700;color:var(--red)}
+#otazky .q h4{color:var(--ink);font-size:1.04em}
+#otazky ol{padding-left:1.8em}
+.exam-question h2{text-wrap:balance}
+.exam-title{display:block;color:var(--red);font:700 17px/1.5 Inter,system-ui,sans-serif;margin-bottom:8px}
+.exam-links{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 16px;margin-top:20px;font-weight:600}
+.exam-links a{padding:10px 0}
+@media print{.exam-links{display:none}.exam-question{break-before:page}}
+
+@media(max-width:540px){.lvl>div{grid-template-columns:1fr;gap:2px}}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <script src="../../engine/core.js"></script>
@@ -17,23 +35,1008 @@
 <header id="top" class="band" style="padding-top:0">
 <div class="in">
 <span class="tab" data-no-gloss>MPC-SAB · Funkční bezpečnost v průmyslové automatizaci</span>
-<h1>Funkční bezpečnost v průmyslové automatizaci</h1>
-<div class="hero">
-<div>
-<p style="font-size:18px">Legislativa strojních zařízení (CE), posouzení rizik podle ČSN EN 12100, metodiky PL (ISO 13849-1) a SIL (IEC 62061), vývoj bezpečnostního softwaru a nástroje SISTEMA.</p>
-<div class="warn"><b>Zakončení:</b> zápočet a zkouška: projekt až 15 b (min. 10 b), test až 15 b, ústní zkouška až 70 b (min. 35 b). Posuzování rizik a bezpečnost podle ČSN EN ISO 13849-1 a IEC 62061.</div>
-<p class="src">Zdroje: obsah předmětu zatím není zpracovaný – základní údaje vycházejí ze sylabů předmětu MPC-SAB (FEKT VUT, program MPC-KAM).</p>
-</div>
-<div>
-<div class="card"><h4>Stav příručky</h4><p>Tento předmět je zatím založený jako rozpracovaná kostra. Kapitoly příručky, slovníček i otázky do drillu teprve přibudou.</p></div>
-</div>
-</div>
+<h1>30 vypracovaných otázek ke zkoušce</h1>
+<p>Otázky jsou seřazené podle seznamu vyučujících. Začni <a href="#otazka-1">první otázkou</a> nebo vyber číslo v seznamu. Za otázkou 30 najdeš <a href="#software">bezpečnostní PLC</a>, <a href="#validace">validaci</a>, <a href="#zabezpeceni">kybernetickou bezpečnost</a> a <a href="#kviz">kartičky</a>.</p>
+<details id="otazky"><summary>Seznam otázek 1–30</summary>
+<div class="q" id="qList"></div>
+</details>
+<details><summary>Jak probíhá zápočet a ústní zkouška</summary><div>
+<div class="warn"><b>Zápočet</b> vyžaduje alespoň 15 z 30 bodů. Za projekt s prezentací ve stanoveném termínu můžeš získat až 15 bodů, potřebuješ alespoň 10. Test má deset otázek po bodu a příklad za pět bodů.<br><b>Ústní zkouška</b> má sedm otázek po deseti bodech. Potřebuješ nejméně 35 ze 70 bodů.</div>
+</div></details>
 </div>
 </header>
-<nav class="sec" aria-label="Kapitoly"></nav>
+<nav class="sec" aria-label="Otázky a doplňující výklad">
+<a href="#otazky">Seznam otázek</a>
+<a href="#otazka-1">1. Kategorie B, 1, 2, 3 a 4</a>
+<a href="#otazka-2">2. Diagnostické pokrytí</a>
+<a href="#otazka-3">3. Úroveň vlastností PL</a>
+<a href="#otazka-4">4. Integrita bezpečnosti SIL</a>
+<a href="#otazka-5">5. Bezpečná vzdálenost</a>
+<a href="#otazka-6">6. Posouzení rizik</a>
+<a href="#otazka-7">7. Povinnosti výrobce</a>
+<a href="#otazka-8">8. Povinnosti provozovatele</a>
+<a href="#otazka-9">9. Kategorie zastavení</a>
+<a href="#otazka-10">10. Bezpečnostní funkce</a>
+<a href="#otazka-11">11. Nouzové zastavení</a>
+<a href="#otazka-12">12. Blokování a jištění</a>
+<a href="#otazka-13">13. Kryty a optická závora</a>
+<a href="#otazka-14">14. Metoda tří kroků</a>
+<a href="#otazka-15">15. Snímače krytů</a>
+<a href="#otazka-16">16. Technická dokumentace</a>
+<a href="#otazka-17">17. ES prohlášení o shodě</a>
+<a href="#otazka-18">18. Harmonizované normy</a>
+<a href="#otazka-19">19. Strojní zařízení</a>
+<a href="#otazka-20">20. Předpisy ES a EU</a>
+<a href="#otazka-21">21. Elektromagnetická kompatibilita</a>
+<a href="#otazka-22">22. Elektrická bezpečnost a LVD</a>
+<a href="#otazka-23">23. Ochranný obvod</a>
+<a href="#otazka-24">24. Elektrické zkoušky</a>
+<a href="#otazka-25">25. Robotické pracoviště</a>
+<a href="#otazka-26">26. Provozované zařízení</a>
+<a href="#otazka-27">27. Úprava staršího stroje</a>
+<a href="#otazka-28">28. Kontroly a změny</a>
+<a href="#otazka-29">29. Neúplné strojní zařízení</a>
+<a href="#otazka-30">30. Soubor strojů</a>
+<a href="#software">Bezpečnostní PLC</a>
+<a href="#validace">Validace</a>
+<a href="#zabezpeceni">Zabezpečení</a>
+<a href="#kviz">Kartičky</a>
+</nav>
 
-<footer class="band" style="border-top:1px solid var(--line)"><div class="in"><p class="src">Studijní pomůcka pro předmět MPC-SAB (obsah zatím není zpracovaný). Při rozporu mají přednost oficiální podklady a vyhláška garanta.</p></div></footer>
+<section id="otazka-1" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>1. otázka</span> <span class="exam-prompt">Jaké jsou kategorie dle ČSN EN ISO 13849-1 a čím se liší?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Rozlišujeme <b>pět kategorií – B, 1, 2, 3 a 4</b>. Popisují, jak je bezpečnostní část řízení uspořádaná, které poruchy odhalí a zda při poruše dokáže dál plnit bezpečnostní funkci.</div>
+<h3 id="pl-kategorie">Co se stane při poruše jednoho prvku?</h3>
+<p>U každé kategorie si polož dvě otázky. Co dokáže stroj po první závadě a jak se o závadě dozví řízení?</p>
+<div class="lvl">
+<div><b>Kat. B</b><span><b>Jeden kanál, základní bezpečnostní zásady a odolnost vůči prostředí.</b> Svaření jediného kontaktu může zmařit zastavení.</span></div>
+<div><b>Kat. 1</b><span><b>Navíc osvědčené součásti a bezpečnostní zásady, vysoká spolehlivost kanálu.</b> Porucha je méně pravděpodobná, stále může vyřadit funkci.</span></div>
+<div><b>Kat. 2</b><span><b>Jeden funkční kanál a samostatná kontrola ve vhodných intervalech.</b> Mezi testy lze funkci ztratit. Musí být vyřešena i reakce na nález.</span></div>
+<div><b>Kat. 3</b><span><b>Dva funkční kanály, detekce jednotlivých závad v prakticky proveditelném rozsahu.</b> Jedna závada funkci nevyřadí. Hromadění neodhalených závad ji vyřadit může.</span></div>
+<div><b>Kat. 4</b><span><b>Dva kanály a vysoké diagnostické pokrytí.</b> Jediná závada funkci nevyřadí. Kde je to možné, systém ji odhalí nejpozději při příštím požadavku. Pokud závadu nelze včas zjistit, nesmí ani uvažovaná kombinace neodhalených závad způsobit ztrátu funkce.</span></div>
+</div>
 
+<h3>Jak se stejná porucha projeví ve třech zapojeních</h3>
+<p>Uvažuj vodorovný dopravník, který se po odpojení motoru včas zastaví. Při požadavku na zastavení se hlavní kontakt stykače K1 svaří. Cívka ztratí napájení, ale kontakt zůstane sepnutý.</p>
+<div class="proc">
+<div class="card"><h4>Jeden kanál</h4><p>Motor napájí jediný stykač. Svařený kontakt nechá motor v chodu.</p><p><b>B a 1.</b> Osvědčená součást může poruchu učinit méně pravděpodobnou. Druhá cesta k zastavení tím nevznikne.</p></div>
+<div class="card"><h4>Kanál s testem</h4><p>Kontrola porovná povel k vypnutí se skutečnou polohou kontaktů. Neshoda vyvolá předepsanou reakci.</p><p><b>2.</b> Záleží na okamžiku testu. Poslední úspěšný test nezaručí funkčnost po pozdější závadě.</p></div>
+<div class="card"><h4>Dva kanály</h4><p>Silové kontakty K1 a K2 jsou v sérii. K2 dokáže proud přerušit, i když K1 zůstane sepnutý.</p><p><b>3 a 4.</b> O výsledku rozhodne také diagnostika a chování při další poruše.</p></div>
+</div>
+
+<div class="box example" data-t="Dva stykače ve výkonové větvi"><p>Když se K1 svaří, K2 může stále přerušit napájení. Zrcadlový kontakt K1 nedá očekávanou zpětnou vazbu, takže logika zablokuje další spuštění. Pro určení kategorie ještě prověř oba kanály, způsob sledování, zkraty mezi vodiči a reakci při kombinaci poruch.</p></div>
+
+<div class="box warning" data-t="Kategorie a PL"><p>Kategorie popisuje architekturu a chování při poruše. Pro určení dosažené PL potřebuješ také spolehlivost prvků, účinnost diagnostiky a další údaje. Například společné přepětí může poškodit obě větve současně.</p></div>
+<details><summary>Kontrolní otázka. Stačí k prokázání kategorie 4 dva stykače?</summary><div><p>Nestačí. Projdi celou bezpečnostní funkci od snímače přes logiku k výstupům. Prověř, které jednotlivé poruchy odhalíš do příštího požadavku včetně, co dokáže zastavit pohyb při jedné závadě a jak se projeví kombinace závad, které zůstaly skryté.</p></div></details>
+<ul class="take"><li>U B a 1 může funkci vyřadit jediná závada. U 2 rozhoduje i okamžik posledního testu.</li><li>U 3 a 4 vysvětli, co se stane při hromadění neodhalených závad.</li></ul>
+<div class="exam-links" data-no-search><a href="#top">← Úvod</a><a href="#otazky">Seznam otázek</a><a href="#otazka-2">2. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-2" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>2. otázka</span> <span class="exam-prompt">Co je diagnostické pokrytí a jak se vypočítá?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> <b>Diagnostické pokrytí DC</b> vyjadřuje, jakou část nebezpečných poruch odhalí diagnostika. Důležité je, jak často jednotlivé poruchy nastávají. Pouhé spočítání druhů závad by všem přisoudilo stejnou váhu.</div>
+<h3 id="pl-diagnostika">Jakou část nebezpečných poruch zachytíme?</h3>
+<p>Diagnostické pokrytí DC porovnává intenzitu odhalených nebezpečných poruch \(\lambda_{DD}\) s intenzitou všech nebezpečných poruch. Index DU označuje neodhalené nebezpečné poruchy.</p>
+\[ \mathrm{DC}=\frac{\lambda_{DD}}{\lambda_{DD}+\lambda_{DU}} \]
+
+<div class="box example" data-t="Zpětná vazba stykače"><p>Zrcadlový kontakt dovolí logice zjistit, že stykač neodpadl. V modelu mají odhalené nebezpečné poruchy intenzitu \(9\cdot10^{-7}\,\mathrm{h}^{-1}\), neodhalené \(1\cdot10^{-7}\,\mathrm{h}^{-1}\). Po vykrácení stejného řádu vyjde \(DC=9/(9+1)=0{,}90\), tedy <b>90 %</b>.</p></div>
+
+<h3>Jak výsledek zařadit</h3>
+
+<div class="lvl">
+<div><b>Žádné</b><span>Pod 60 %.</span></div>
+<div><b>Nízké</b><span>Od 60 % do méně než 90 %.</span></div>
+<div><b>Střední</b><span>Od 90 % do méně než 99 %. Sem spadá stykač z příkladu.</span></div>
+<div><b>Vysoké</b><span>Od 99 % včetně.</span></div>
+</div>
+
+<h3>Proč se pokrytí několika prvků váží</h3>
+
+<p>Porucha pravděpodobnějšího prvku ovlivňuje výsledek víc. Váhou každého prvku je jeho intenzita nebezpečných poruch \(\lambda_{D,i}\). Stejné hranice tříd použij i pro průměrné pokrytí.</p>
+
+\[ \mathrm{DC}_{\mathrm{avg}}=\frac{\sum_i \mathrm{DC}_i\,\lambda_{D,i}}{\sum_i \lambda_{D,i}} \]
+<p>Je-li intenzita nebezpečných poruch prvního prvku trojnásobná oproti druhému, při pokrytích 60 % a 100 % vychází \((3\cdot60+100)/4=70\) %. Prostý průměr 80 % by přecenil účinnost diagnostiky.</p>
+
+<div class="box warning"><p>DC popisuje schopnost poruchu <b>odhalit</b>. Z údaje 90 % nelze odvodit, že devět z deseti požadavků na zastavení dopadne dobře. Po detekci musí následovat odpovídající reakce.</p></div>
+<ul class="take"><li>Do výpočtu DC vstupují jen nebezpečné poruchy.</li><li>Při výpočtu průměrného pokrytí dej větší váhu prvku s větší intenzitou nebezpečných poruch.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-1">← 1. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-3">3. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-3" class="band exam-question" data-req="0">
+<div class="in" id="pl">
+<h2><span class="exam-title" data-no-gloss>3. otázka</span> <span class="exam-prompt">Z jakých parametrů určujeme úroveň vlastností PL?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> <b>Performance Level</b> vyjadřuje schopnost bezpečnostních částí řízení plnit funkci za předvídatelných podmínek. Stupnice sahá od PL a do PL e. Požadavek PLr odvodíš z rizika, dosaženou PL doložíš pro celý řetězec.</div>
+<h3>Od požadavku na lis k ověření návrhu</h3>
+<div class="lvl">
+<div><b>Požadavek</b><span><b>Otevření krytu lisu.</b> Urči, jak velké snížení rizika má zabezpečit právě tato funkce.</span></div>
+<div><b>Návrh</b><span><b>Bezpečnostní části řízení (SRP/CS).</b> Posuď zapojení, poruchovost, diagnostiku i odolnost proti společné příčině.</span></div>
+<div><b>Výsledek</b><span><b>Porovnej \(PL\) a \(PL_r\).</b> Na stupnici a až e je e nejvyšší. Musí platit \(PL\geq PL_r\). Chování stroje pak ještě ověř při validaci.</span></div>
+</div>
+
+<h3 id="pl-uroven">Od rizika k požadované a dosažené úrovni</h3>
+<p>Nejdřív prověř, zda pro danou funkci nestanoví požadavek použitelná norma typu C. Při použití grafu rizika posuzuj situaci bez účinku právě navrhované funkce. Jinak bys ochranu započítal dvakrát.</p>
+<div class="proc">
+<div class="card"><h4>S · závažnost</h4><p><b>S1</b> znamená lehké, zpravidla vratné zranění. <b>S2</b> zahrnuje vážné, zpravidla nevratné zranění či smrt.</p></div>
+<div class="card"><h4>F · expozice</h4><p><b>F1</b> odpovídá řídkému až méně častému a krátkému vystavení. <b>F2</b> častému až trvalému nebo dlouhému vystavení.</p></div>
+<div class="card"><h4>P · vyhnutí se újmě</h4><p>U <b>P1</b> lze za určitých podmínek újmě předejít nebo ji omezit. U <b>P2</b> je to sotva možné. Zvaž rychlost děje i prostor k úniku.</p></div>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Základní graf bez korekcí</th><th>P1</th><th>P2</th></tr></thead><tbody>
+<tr><td>S1, F1</td><td>a</td><td>b</td></tr>
+<tr><td>S1, F2</td><td>b</td><td>c</td></tr>
+<tr><td>S2, F1</td><td>c</td><td>d</td></tr>
+<tr><td>S2, F2</td><td>d</td><td>e</td></tr>
+</tbody></table></div>
+<p>Při častém ručním zakládání s hrozbou amputace vede větev S2, F2 při P1 na d. Pokud je sevření příliš rychlé na únik a vychází P2, požadavek stoupne na e. Volby včetně případných úprav podle přílohy A zdůvodni v posouzení rizika.</p>
+<p><b>Dosaženou úroveň</b> určíš až z návrhu. Pro určenou architekturu spojíš kategorii, střední dobu do nebezpečné poruchy každého kanálu a průměrné diagnostické pokrytí v grafu nebo tabulce K.1 normy. Prověříš opatření proti společné příčině, systematickým chybám i požadavky na software. Pro celou funkci zohledníš meze subsystémů a součet jejich příspěvků k četnosti nebezpečných poruch za hodinu (PFH).</p>
+<details><summary>Jaká pásma PFH přísluší jednotlivým úrovním?</summary><div>
+<p>Dolní mez do pásma patří, horní už patří do horšího pásma. Nižší četnost při jinak stejných podmínkách znamená lepší výsledek.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>PL</th><th>PFH v \(\mathrm{h}^{-1}\)</th></tr></thead><tbody>
+<tr><td>a</td><td>\(10^{-5} \leq \mathrm{PFH} &lt; 10^{-4}\)</td></tr>
+<tr><td>b</td><td>\(3\cdot10^{-6} \leq \mathrm{PFH} &lt; 10^{-5}\)</td></tr>
+<tr><td>c</td><td>\(10^{-6} \leq \mathrm{PFH} &lt; 3\cdot10^{-6}\)</td></tr>
+<tr><td>d</td><td>\(10^{-7} \leq \mathrm{PFH} &lt; 10^{-6}\)</td></tr>
+<tr><td>e</td><td>\(10^{-8} \leq \mathrm{PFH} &lt; 10^{-7}\)</td></tr>
+</tbody></table></div>
+<p>Samotná hodnota PFH doloží jen číselnou část hodnocení. Například chybné řešení resetu tímto výpočtem neodhalíš.</p>
+</div></details>
+
+<div class="box example" data-t="Výsledek výpočtu a požadavek"><p>Je-li požadavek PLr d a celý řetězec dosáhne PL c, požadavek nesplní. Ani relé s PL e samo o sobě výsledek nezaručí.</p></div>
+
+<div class="box warning" data-t="Společná příčina poruch (CCF)"><p>Oba kanály může zasáhnout totéž přepětí. Pomáhá fyzické oddělení, různé principy snímání či ochrana před rušením. Pro kategorie 2, 3 a 4 vyžaduje bodové posouzení podle přílohy F alespoň 65 ze 100 bodů. Za dílčí splnění opatření nepřičítej poměrnou část bodů.</p></div>
+
+<h3 id="pl-cykly">Kolikrát za rok stykač opravdu sepne?</h3>
+<p>Výrobce udává \(B_{10D}\), počet cyklů, při kterém nebezpečně selže 10 % sledované populace. Použij hodnotu pro skutečné zatížení. Pokud prvek pracuje \(d_\mathrm{op}\) dní za rok, \(h_\mathrm{op}\) hodin denně a jeden jeho pracovní cyklus trvá \(t_\mathrm{cyklus}\) sekund, dostaneš roční počet cyklů a odhad střední doby do nebezpečné poruchy v letech.</p>
+\[ n_\mathrm{op}=\frac{d_\mathrm{op}\,h_\mathrm{op}\,3600}{t_\mathrm{cyklus}} \]
+\[ \mathrm{MTTF}_D=\frac{B_{10D}}{0{,}1\,n_\mathrm{op}} \]
+<p>Pro 250 dní po 8 hodinách a jedno sepnutí za minutu vychází 120 000 cyklů ročně. Při \(B_{10D}=600\,000\) vychází 50 let. Změň interval spínání a sleduj, co udělá s oběma výsledky.</p>
+<div id="cycles-demo"></div>
+<p>Poloviční interval znamená dvojnásobný počet cyklů a poloviční střední dobu. Produkční takt použij jen tehdy, když stykač v každém taktu skutečně spíná. Počítej i testovací a provozní cykly, které na něj působí.</p>
+<details><summary>Proč 50 let není termín výměny a jak složit kanál?</summary><div>
+<p>Počet cyklů \(B_{10D}\) se při uvedeném používání vyčerpá za \(T_{10D}=B_{10D}/n_\mathrm{op}=5\) let. Ověř plánovanou dobu používání a interval výměny podle výrobce. Statistická střední doba nezaručuje životnost konkrétního kusu.</p>
+<p>Pro sériové prvky s nezávislými poruchami v jednom kanálu sčítej intenzity. Označ \(M_i\) jednotlivé hodnoty \(\mathrm{MTTF}_D\) ve stejných jednotkách.</p>
+\[ M_\mathrm{kan}=\frac{1}{\sum_i 1/M_i} \]
+<p>U prvků s 30 a 60 lety vyjde 20 let. Základní třídy kanálu mají dolní meze 3 roky pro krátkou, 10 pro střední a 30 pro dlouhou dobu. Respektuj horní omezení výpočtové hodnoty podle kategorie. Každý redundantní kanál posuzuj zvlášť.</p>
+</div></details>
+
+<h3 id="pl-sistema">Jak sestavit model v nástroji SISTEMA</h3>
+<ol class="steps">
+<li>V projektu vytvoř samostatnou bezpečnostní funkci pro otevření krytu. Zapiš reakci, režimy, dobu zastavení, bezpečný stav a zdůvodněné \(PL_r\). Pro nouzové zastavení založ další funkci, i kdyby sdílela výstupy.</li>
+<li>Rozděl funkci na subsystémy podle skutečného zapojení. Použiješ-li pro logiku hotový subsystém výrobce, ověř variantu, PL, PFH, dobu použití a podmínky zapojení. Jeho vnitřní prvky již do výpočtu znovu nepřidávej.</li>
+<li>U vlastního výstupu modeluj kanály K1 a K2 podle schématu. Do bloků zadej prvky s provozními daty, přepočítej cykly a dolož DC zpětné vazby. U kategorie 2 rozlišuj funkční a testovací kanál.</li>
+<li>Dolož kategorii, opatření proti CCF i každé vyloučení závady. Vyřeš varování modelu, porovnej výsledek s požadavkem a ulož zprávu s verzemi knihoven a zdroji hodnot.</li>
+</ol>
+<p>Pokud vyšlo d při požadavku e, najdi omezující subsystém a příčinu. Změnu zapojení promítni do modelu i zkoušek. Samotné přepsání kategorie v programu chování obvodu nezmění.</p>
+<ul class="take"><li>Vysvětli rozdíl mezi požadavkem z grafu rizika a výsledkem výpočtu.</li><li>Kategorii spoj s \(MTTF_d\), diagnostikou, společnou příčinou poruch a opatřeními proti systematickým chybám.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-2">← 2. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-4">4. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-4" class="band exam-question" data-req="0">
+<div class="in" id="sil">
+<h2><span class="exam-title" data-no-gloss>4. otázka</span> <span class="exam-prompt">Co je SIL a jaké parametry ji určují?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> <b>Safety Integrity Level</b> vyjadřuje integritu bezpečnostní funkce. U strojů podle IEC 62061 pracujeme se SIL 1 až SIL 3. Čím vyšší požadovaná úroveň, tím přísnější jsou požadavky na omezení nebezpečných selhání.</div>
+<h3>Co musíš doložit u každé funkce</h3>
+<div class="proc">
+<div class="card"><h4>Požadavek</h4><p>Urči ho pro každou funkci zvlášť. Zastavení při otevření krytu může vyžadovat jinou úroveň než hlídání rychlosti při seřizování.</p></div>
+<div class="card"><h4>Hardware</h4><p>Prověř součet četností nebezpečných poruch za hodinu a maximální SIL jednotlivých subsystémů.</p></div>
+<div class="card"><h4>Systematické chyby</h4><p>Chybná specifikace může vyřadit i dva bezporuchové kanály. Potřebuješ řízený vývoj, ověřování a validaci.</p></div>
+</div>
+
+<h3>Jak odvodit požadavek z nebezpečné situace</h3>
+<p>U otočného stolu posuď závažnost možného poranění \(Se\). Dále ohodnoť četnost a trvání expozice \(Fr\), pravděpodobnost nebezpečné události \(Pr\) a možnost vyhnout se újmě \(Av\). V příkladové metodě z přílohy A se počítá třída</p>
+\[ Cl=Fr+Pr+Av. \]
+<p>V příslušné matici najdi průsečík třídy \(Cl\) se závažností \(Se\). Při hodnotách 4, 3 a 5 dostaneš třídu 12. Bez závažnosti a matice z ní konkrétní SIL nevyčteš. Do specifikace bezpečnostních požadavků (SRS) zapiš také spouštěcí podmínku, povolenou dobu reakce, bezpečný stav a provozní režimy.</p>
+
+<h3 id="sil-architektury">Co vydrží hardware a co zjistí diagnostika?</h3>
+<p>Odolnost hardwaru proti poruchám (HFT) udává, kolik relevantních poruch snese architektura bez ztráty funkce. Při HFT = 0 může stačit jediná porucha. Při HFT = 1 musí funkce zůstat zachována i po jedné poruše.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Základní architektura</th><th>HFT</th><th>Diagnostika</th></tr></thead><tbody>
+<tr><td>A</td><td>0</td><td>bez diagnostiky</td></tr>
+<tr><td>B</td><td>1</td><td>bez diagnostiky</td></tr>
+<tr><td>C</td><td>0</td><td>s diagnostikou</td></tr>
+<tr><td>D</td><td>1</td><td>s diagnostikou</td></tr>
+</tbody></table></div>
+<p>Uvažuj intenzity bezpečných poruch \(\lambda_S\), nebezpečných odhalených \(\lambda_{DD}\) a nebezpečných neodhalených \(\lambda_{DU}\). Do podílu bezpečných poruch (SFF) se v čitateli započítají také nebezpečné poruchy, které diagnostika včas odhalí a systém bezpečně zvládne.</p>
+\[ \mathrm{SFF}=\frac{\lambda_S+\lambda_{DD}}{\lambda_S+\lambda_{DD}+\lambda_{DU}} \]
+<div class="box example" data-t="Stejný soubor poruch, dva různé ukazatele"><p>Pro intenzity 50, 40 a 10 ve stejných jednotkách vychází SFF = 90/100 = 90 %. Diagnostické pokrytí DC uvažuje pouze nebezpečné poruchy, takže vychází 40/50 = 80 %. U architektonických omezení posuzuj SFF společně s HFT a dalšími podmínkami použité metody.</p></div>
+<details><summary>Jak se v modelu projeví společná příčina a doba testu?</summary><div>
+<p>U redundantních větví vyjadřuje faktor \(\beta\) podíl poruch spojených se společnou příčinou. Vliv společného přepětí nezmizí přidáním druhého shodného prvku. U diagnostikované architektury D je důležitý také interval diagnostiky \(T_2\). Doba, po kterou zůstává skrytá porucha neodhalena, ovlivňuje možnost souběhu s další poruchou. Pro zbývající skryté poruchy se v tomto modelu používá \(T_1\), kratší z intervalu kontrolní zkoušky a doby života.</p>
+</div></details>
+
+<h3 id="sil-vypocet">Jak sečíst příspěvky a posoudit výsledek</h3>
+<p>V režimu častého nebo nepřetržitého vyžádání sleduj průměrnou četnost nebezpečných poruch za hodinu \(\mathrm{PFH}_D\). Pro sériový řetězec nezávislých subsystémů se započtenými vnitřními závislostmi se příspěvky sčítají. Indexy I, L a O označují vstup, logiku a výstup.</p>
+\[ \mathrm{PFH}_D=\mathrm{PFH}_{D,I}+\mathrm{PFH}_{D,L}+\mathrm{PFH}_{D,O} \]
+<div class="scroll"><table class="stack"><thead><tr><th>Pásmo</th><th>Dolní mez včetně</th><th>Horní mez bez ní</th></tr></thead><tbody>
+<tr><td>SIL 1</td><td>\(10^{-6}\,\mathrm{h}^{-1}\)</td><td>\(10^{-5}\,\mathrm{h}^{-1}\)</td></tr>
+<tr><td>SIL 2</td><td>\(10^{-7}\,\mathrm{h}^{-1}\)</td><td>\(10^{-6}\,\mathrm{h}^{-1}\)</td></tr>
+<tr><td>SIL 3</td><td>\(10^{-8}\,\mathrm{h}^{-1}\)</td><td>\(10^{-7}\,\mathrm{h}^{-1}\)</td></tr>
+</tbody></table></div>
+<div class="box example" data-t="Když má výstup nižší mez než snímač"><p>Snímač, logika a výstup mají příspěvky 2, 1 a 5 v jednotkách \(10^{-8}\,\mathrm{h}^{-1}\). Součet \(8\cdot10^{-8}\,\mathrm{h}^{-1}\) spadá do pásma SIL 3. Subsystémy mají ale doložená maxima 3, 3 a 2. Pro funkci tak připadá v úvahu nejvýše SIL 2. Požadavek SIL 3 nesplní ani další snížení četnosti poruch snímače.</p></div>
+<p>Starší označení meze subsystému je SILCL. Vydání IEC 62061:2021 používá <b>maximální SIL subsystému</b>. Úrovně SIL se nesčítají. Před započtením každé hodnoty prověř podmínky výrobce, rozhraní a případné další příspěvky, například přenos bezpečnostních dat.</p>
+<details><summary>Co má doložit plán funkční bezpečnosti?</summary><div>
+<p>Plán určí činnosti a odpovědnosti, způsob správy dokumentace a verzí, pravidla pro změny a postupy ověřování a validace. Při změně programu se podle něj dohledá dotčená funkce, nová verze specifikace i zkoušky, které je nutné zopakovat.</p>
+</div></details>
+<ul class="take"><li>Pro požadovanou SIL popiš riziko, pro dosaženou SIL dolož vlastnosti návrhu.</li><li>Zkontroluj číselné pásmo, meze subsystémů i zvládnutí systematických chyb.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-3">← 3. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-5">5. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-5" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>5. otázka</span> <span class="exam-prompt">U kterých ochranných zařízení se používá bezpečná vzdálenost a jak se počítá?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Mezi místem detekce člověka a nebezpečným místem musí být <b>dost prostoru pro zastavení stroje</b>. Počítá se i pohyb člověka během mechanického doběhu.</div>
+<h3>Který způsob ochrany posuzuji?</h3>
+
+<div class="lvl">
+<div><b>Závora</b><span>U světelné závory nebo bezpečnostního skeneru sleduj cestu od hranice detekce k nebezpečnému místu.</span></div>
+<div><b>Ovládání</b><span>U dvouručního ovládání musí poloha ovládačů zohlednit cestu ruky po uvolnění tlačítka. Použij postup určený pro tento způsob ochrany.</span></div>
+<div><b>Kryt</b><span>Při posouzení dosahu otvorem v pevném krytu rozhoduje geometrie podle ISO 13857. U dveří s blokováním porovnej dobu přístupu s doběhem.</span></div>
+</div>
+
+<h3 id="vzdalenost">Kolik prostoru potřebuje stroj na zastavení?</h3>
+<p>Od přerušení pole po zánik nebezpečí člověk stále postupuje. V modelu ISO 13855:2024 pro pevnou polohu nebezpečné zóny se k jeho dráze přičte dosah a další vzdálenost daná aplikací.</p>
+\[ S=K\,T+D_{\mathrm{DS}}+Z \]
+<ul>
+<li>\(S\) je požadovaná vzdálenost v mm. \(K\) je parametr rychlosti přiblížení člověka v mm/s. Volbu například 1 600 nebo 2 000 mm/s určuje konkrétní postup pro daný způsob přístupu.</li>
+<li>\(T\) je celková doba do bezpečného stavu v sekundách. Sečti navazující časy detekce, logiky, výstupu a mechanického zastavení. Pokud měření již zahrnuje celý řetězec, jednotlivé části nepřičítej znovu.</li>
+<li>\(D_{\mathrm{DS}}\) v mm zohlední dosah spojený s ochranným zařízením. Zvaž relevantní směry dosahu, například skrz pole a přes horní okraj. \(Z\) v mm zahrnuje přídavnou vzdálenost podle aplikace, například kvůli nejistotám.</li>
+</ul>
+<div class="box example" data-t="Kontrola polohy závory"><p>Závora reaguje za 18 ms, logika za 12 ms a výstup za 20 ms. Od zásahu výstupu k zastavení zbývá 300 ms. Celkem je to 350 ms, tedy 0,35 s. Pro zadanou geometrii uvažuj \(K=1\,600\) mm/s, \(D_{\mathrm{DS}}=100\) mm a \(Z=40\) mm.</p>
+\[ S=1\,600\cdot 0{,}35+100+40=700\ \mathrm{mm} \]
+<p>Instalace ve vzdálenosti 650 mm by v tomto modelu byla o 50 mm příliš blízko. Změň dobu zastavení a sleduj, o kolik se posune požadovaná mez.</p></div>
+<div id="distance-demo"></div>
+<p>Při stejných přídavcích prodlouží každých dalších 10 ms při rychlosti 1 600 mm/s potřebnou vzdálenost o 16 mm. Výpočet jedné cesty nenahrazuje ověření ostatních přístupů, geometrických mezí a skutečného doběhu stroje.</p>
+<details><summary>Proč má starší model člen C a někdy jinou rychlost?</summary><div>
+<p>U starších úloh podle ISO 13855:2010 se používá \(S=K\,T+C\). Například při kolmém přístupu skrz svislé pole s rozlišením \(14\le d\le40\) mm se pro tuto cestu uvažuje \(C=8(d-14)\) mm, když \(d\) dosadíš v mm. Nejdřív se počítá s \(K=2\,000\) mm/s a minimem 100 mm. Vyjde-li přes 500 mm, lze za podmínek této metody přepočítat s \(K=1\,600\) mm/s a minimem 500 mm.</p>
+<p>Pro \(d=20\) mm a \(T=0{,}30\) s je přídavek 48 mm. První výsledek je 648 mm, přepočet dává 528 mm. Ještě ověř dosah přes pole. Ve starším zadání může klíč uvádět jen první, konzervativnější výsledek. Drž se jedné edice a jejích podmínek. Ke starému \(C\) nepřičítej znovu \(D_{\mathrm{DS}}\) a \(Z\).</p>
+</div></details>
+<ul class="take"><li>Celková doba zahrnuje snímač, logiku, výstup i mechanický doběh.</li><li>Ověř všechny možné směry dosahu. Použij vztah a přídavky z jedné edice normy.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-4">← 4. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-6">6. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-6" class="band exam-question" data-req="0">
+<div class="in" id="rizika">
+<h2><span class="exam-title" data-no-gloss>6. otázka</span> <span class="exam-prompt">Co zahrnuje posouzení rizik a jak lze odhadnout míru rizika?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Posuzujeme <b>konkrétní činnost člověka u stroje</b>. Analýza vymezí stroj, určí nebezpečí a odhadne riziko. Hodnocení pak rozhodne, zda je třeba riziko dále snížit.</div>
+<h3>Jak popsat vtažení ruky mezi válečky</h3>
+<div class="lvl">
+<div><b>Nebezpečí</b><span><b>Protiběžné válečky.</b> Mezi povrchy vzniká místo vtahování.</span></div>
+<div><b>Situace</b><span><b>Ruka mezi válečky.</b> Obsluha se snaží vytáhnout zaseknutý obal.</span></div>
+<div><b>Událost</b><span><b>Náhlé uvolnění obalu.</b> Válečky se roztočí a zachytí ruku.</span></div>
+<div><b>Újma</b><span><b>Poranění člověka.</b> Vtažení může vést až k rozdrcení prstů.</span></div>
+</div>
+
+<h3 id="posouzeni">Od vymezení stroje k rozhodnutí o riziku</h3>
+<p><b>Analýza rizika</b> zahrnuje první tři kroky. Přidáním hodnocení dostaneš celé <b>posouzení rizika</b>.</p>
+<ol class="steps">
+<li><b>Vymez stroj.</b> Popiš režimy, určené použití i rozumně předvídatelné nesprávné použití. Zjisti, kdo má přístup, kam dosáhne, jaké jsou hranice pohybu, životnost, servisní intervaly a vlivy prostředí.</li>
+<li><b>Identifikuj nebezpečí.</b> Projdi dopravu, montáž, seřízení, výrobu, čištění, údržbu i vyřazení. Kromě pohybu hledej například zbytkový tlak, horké povrchy, hluk nebo nevhodnou pracovní polohu.</li>
+<li><b>Odhadni riziko.</b> Spoj závažnost možné újmy s pravděpodobností jejího vzniku. Tu ovlivňuje vystavení člověka nebezpečí, možnost vzniku události a možnost újmě zabránit nebo ji omezit.</li>
+<li><b>Hodnoť.</b> Rozhodni, zda je nutné další snížení rizika. Zvaž použitelné požadavky a proveditelná opatření. Po změně ověř účinek a zkontroluj, zda nevzniklo další nebezpečí.</li>
+</ol>
+
+<h3>Jak odhadnout míru rizika a co zaznamenat</h3>
+<p><b>Matice</b> přiřadí dvojici závažnost a pravděpodobnost do pásma. <b>Graf</b> vede po větvích podle zvolených parametrů. <b>Bodová metoda</b> spojuje jednotlivé faktory v index. Každá vyžaduje vlastní škálu a zdůvodnění volby. Nulový počet hlášených úrazů sám o sobě bezpečnost nedokazuje.</p>
+<p>Zapiš hranice stroje, podklady, předpoklady, konkrétní scénář, odhad před úpravou i po ní, zvolená opatření, způsob ověření a zbytková rizika. Rozlišíš tak skutečnou změnu konstrukce od pouhé změny odhadu.</p>
+
+
+<div class="box example" data-t="Bodový odhad HRN">
+<p>Metoda HRN přiřadí riziku číselný index. U válečků jsou ohroženi dva lidé. Pro ilustraci uvažuj závažnost DPH = 4, pravděpodobnost události LO = 2 a denní četnost FE = 2,5. Pro jednu až dvě osoby použij NP = 1, pro tři až sedm osob NP = 2.</p>
+\[ \mathrm{HRN}=\mathrm{DPH}\cdot\mathrm{LO}\cdot\mathrm{NP}\cdot\mathrm{FE} \]
+\[ 4\cdot 2\cdot 1\cdot 2{,}5=20 \]
+<p>V této stupnici spadá výsledek 20 do pásma významného rizika. Při stejné expozici čtyř lidí by NP vzrostlo na 2 a výsledek na 40. Index slouží ke srovnání v rámci zvolené metody. Nelze jej přímo převést na požadovanou spolehlivost řídicího systému.</p>
+</div>
+<ul class="take"><li>Rozliš zdroj nebezpečí, událost a možnou újmu.</li><li>U použité metody vysvětli význam vstupů a zopakuj posouzení po úpravě.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-5">← 5. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-7">7. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-7" class="band exam-question" data-req="0">
+<div class="in" id="shoda">
+<h2><span class="exam-title" data-no-gloss>7. otázka</span> <span class="exam-prompt">Jaké povinnosti má výrobce stroje na území EU?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Výrobce odpovídá za to, že <b>stroj při uvedení na trh nebo do provozu splňuje použitelné požadavky</b>. Musí umět vysvětlit, jak rizika snížil, a předložit důkazy o výsledku.</div>
+<h3 id="vyrobce">Co musí zajistit výrobce</h3>
+<ol class="steps"><li>Vymez výrobek, předpokládané použití a rozumně předvídatelné nesprávné použití. Urči použitelné předpisy a požadavky.</li>
+<li>Posuď a sniž rizika v celém životním cyklu. Připrav technickou dokumentaci, důkazy z ověření a návod.</li>
+<li>Zvol a proveď odpovídající postup posouzení shody. U některých kategorií je nutná účast oznámeného subjektu.</li>
+<li>Pro hotový vyhovující stroj vypracuj a podepiš prohlášení o shodě, připoj CE, zajisti předání dokumentů i shodu dalších vyrobených kusů.</li></ol>
+<details><summary>Jak zvolit postup podle nařízení 2023/1230?</summary><div><p>V příloze I části A vyžadují postupy účast oznámeného subjektu. V části B je interní řízení výroby možné jen při splnění podmínek čl. 25 odst. 3, zejména úplném pokrytí všech příslušných požadavků použitými harmonizovanými normami nebo společnými specifikacemi. Mimo seznam přílohy I určuje čl. 25 odst. 4 interní řízení výroby. U starší směrnice rozhoduje její vlastní příloha IV a čl. 12.</p></div></details>
+
+<h3>Kdo odpovídá za propojení dopravníku a baličky?</h3>
+<div class="lvl">
+<div><b>Výrobek</b><span><b>Vymez hranice souboru.</b> Které části plní společný účel a které stroje lze používat samostatně?</span></div>
+<div><b>Výrobce</b><span><b>Urči odpovědnost za celek.</b> Kdo ověřil, že se při čištění baličky neočekávaně nerozběhne přísun dílů?</span></div>
+<div><b>Shoda</b><span><b>Dolož splnění požadavků.</b> Urči použitelný předpis podle data a ke každému opatření přiřaď výsledek ověření.</span></div>
+</div>
+
+<div class="box example" data-t="Předávací místo na balicí lince"><p>Výrobce balicí linky musí posoudit i místo, kde podavač předává výrobek svářečce. Prohlášení obou dodavatelů nepokrývají nově vzniklé místo sevření.</p></div>
+<ul class="take"><li>Vymez výrobek, předpisy a odpovědnou osobu.</li><li>Uveď postup posouzení shody, technickou dokumentaci, návod, prohlášení a CE.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-6">← 6. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-8">8. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-8" class="band exam-question" data-req="0">
+<div class="in" id="provoz">
+<h2><span class="exam-title" data-no-gloss>8. otázka</span> <span class="exam-prompt">Za co odpovídá provozovatel stroje v EU a co platí v ČR?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Zaměstnavatel musí udržet <b>bezpečné podmínky používání po celou dobu provozu</b>. Záleží na instalaci, skutečných činnostech pracovníků, jejich školení i stavu stroje.</div>
+<h3 id="zamestnavatel">Povinnosti po převzetí</h3>
+<p>Směrnice 2009/104/ES řeší používání pracovních zařízení zaměstnanci. Zaměstnavatel vybírá vhodné vybavení, posuzuje rizika pracoviště, zajišťuje ochrany, údržbu, kontroly, informace a školení. Zvlášť rizikové úkony vyhradí určeným pracovníkům. Nestačí převzít štítek CE a založit návod.</p>
+
+<h3>Co se může změnit po předání stroje</h3>
+<div class="lvl">
+<div><b>Pracoviště</b><span><b>Nový způsob zakládání.</b> Změnila se poloha obsluhy nebo přístup k pohyblivým částem?</span></div>
+<div><b>Kontrola</b><span><b>Opotřebení brzdy.</b> Porovnej skutečný doběh s mezí, ze které vychází poloha závory.</span></div>
+<div><b>Úprava</b><span><b>Zvýšení rychlosti.</b> Posuď změnu rizika, potřebná opatření i případné převzetí povinností výrobce.</span></div>
+</div>
+
+<h3>Co se v ČR dokládá při provozu</h3>
+
+<p>Podle NV č. 378/2001 Sb. se před uvedením do provozu kontroluje bezpečnost zařízení. Provozní dokumentace zahrnuje průvodní dokumentaci a záznamy o kontrolách. Když podklady chybějí, vymezí zaměstnavatel rozsah kontroly v místním provozním bezpečnostním předpisu.</p>
+
+<div class="box example" data-t="Přesun stroje do jiné haly"><p>Po přestěhování stroje může nová stěna omezit únikovou cestu nebo výhled při resetu. Provozovatel musí posoudit nové pracoviště, i když se konstrukce stroje nezměnila.</p></div>
+
+<details><summary>Stačí běžné zastavení při údržbě?</summary><div><p>Povel stop sám neodděluje zdroje energie. Pro zásah do nebezpečného prostoru vymez všechny zdroje včetně tlaku, elektrické energie a gravitace. Podle stanoveného postupu je odpoj, zajisti proti obnovení, odstraň nebo bezpečně zajisti akumulovanou energii a ověř bezpečný stav před zahájením práce.</p></div></details>
+<ul class="take"><li>Provozovatel posuzuje konkrétní pracoviště včetně obsluhy a údržby.</li><li>Při změně pracoviště znovu prověř přístup, ochrany a bezpečný návrat do provozu.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-7">← 7. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-9">9. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-9" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>9. otázka</span> <span class="exam-prompt">Která norma popisuje kategorie zastavení a jak se liší?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> ČSN EN 60204-1 rozlišuje <b>kategorie zastavení 0, 1 a 2</b>. Při výběru sleduj dva okamžiky – jak pohon brzdí a zda mu po dosažení klidu zůstává energie.</div>
+<h3 id="zastaveni">Kategorie zastavení podle IEC 60204-1</h3>
+<p>Ptej se, zda pohon během zastavování aktivně řídí pohyb a zda mu po zastavení zůstává energie. Kategorie popisuje průběh zastavení. Odolnost řídicí části proti poruchám se posuzuje zvlášť.</p>
+<div class="lvl">
+<div><b>Kat. 0</b><span><b>Neřízené zastavení.</b> Energie pro pohyb se odebere ihned. Motor po rozepnutí stykačů dobíhá setrvačností.</span></div>
+<div><b>Kat. 1</b><span><b>Řízené zastavení s následným odebráním energie.</b> Měnič nejprve zabrzdí a pak přejde do stavu bez hnacího momentu. Příkladem je SS1 zakončené funkcí STO.</span></div>
+<div><b>Kat. 2</b><span><b>Řízené zastavení se zachováním energie.</b> Servo po zastavení může aktivně držet polohu. Tento způsob se nepoužívá pro nouzové zastavení.</span></div>
+</div>
+<div class="box warning" data-t="Co zůstane po zastavení"><p>Funkce STO zabrání pohonu vytvářet moment. Ve svislé ose může dál působit tíha břemene. Pro tuto situaci řeš i zajištění břemene. STO současně nezaručuje elektrické odpojení pro údržbu.</p></div>
+
+<div class="box example" data-t="Vřeteno s velkou setrvačností"><p>Vřeteno by po vypnutí dlouho dobíhalo. Jestliže pohon nejprve řízeně zabrzdí a po zastavení se mu odebere energie, jde o kategorii 1.</p></div>
+
+<h3>Které zastavení připadá v úvahu při nouzi?</h3><p>Nouzové zastavení využívá kategorii 0 nebo 1. U stroje s dlouhým doběhem může ponechání energie během řízeného brzdění zkrátit nebezpečný pohyb. Po zastavení kategorie 1 se energie pohonům odebere.</p>
+<ul class="take"><li>U kategorie 0 se energie odebere hned, u 1 po zabrzdění a u 2 zůstává.</li><li>Kategorie zastavení a kategorie řídicí části podle ISO 13849-1 popisují různé vlastnosti.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-8">← 8. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-10">10. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-10" class="band exam-question" data-req="0">
+<div class="in" id="funkce">
+<h2><span class="exam-title" data-no-gloss>10. otázka</span> <span class="exam-prompt">Z jakých prvků se skládá bezpečnostní funkce? Uveďte příklad.</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Selhání bezpečnostní funkce může bezprostředně zvýšit riziko. Popiš <b>vstup, logiku a výstup</b> a vysvětli, co se po zásahu skutečně stane s nebezpečným pohybem.</div>
+<h3 id="retezec">Co musí umět vstup, logika a výstup</h3>
+<p>U dopravníku s vodorovným pásem předpokládej, že odpojení pohonu a následný doběh vedou včas k bezpečnému stavu. Sleduj cestu povelu od optické závory.</p>
+<div data-blocks='{"w":450,"h":84,"nodes":{"input":{"x":75,"y":42,"label":"Závora"},"logic":{"x":225,"y":42,"label":"Relé"},"output":{"x":375,"y":42,"label":"Stykače"}},"edges":[["input","logic"],["logic","output"]]}'></div>
+<div class="proc">
+<div class="card"><h4>Vstup · závora</h4>
+<p><b>Úkol.</b> Rozpoznat narušení pole.</p>
+<ul><li>Při přerušení paprsků přejdou bezpečnostní výstupy OSSD do vypnutého stavu.</li><li>Volné pole samo nepotvrzuje, že uvnitř buňky nikdo nezůstal.</li></ul></div>
+<div class="card"><h4>Logika · relé</h4>
+<p><b>Úkol.</b> Vyhodnotit oba kanály.</p>
+<ul><li>Relé rozepne výstupní kontakty a zablokuje opětovné spuštění.</li><li>Při nesouhlasu kanálů musí logika reagovat podle specifikace.</li></ul></div>
+<div class="card"><h4>Výstup · stykače</h4>
+<p><b>Úkol.</b> Přerušit napájení motoru.</p>
+<ul><li>Stykače K1 a K2 odpadnou. Pás ještě dobíhá.</li><li>Zpětná vazba EDM přes zrcadlové kontakty pomáhá odhalit svařený kontakt před dalším spuštěním.</li></ul></div>
+</div>
+<h3>Jak ze zadání udělat ověřitelnou specifikaci SRS</h3>
+<p>Urči chráněnou zónu, činnosti a režimy, které funkce pokrývá. Popiš spouštěcí podmínku, chování při poruše, bezpečný stav, nejdelší přípustnou dobu reakce, způsob návratu do provozu a požadovanou úroveň bezpečnosti PLr nebo SIL. Každý požadavek spoj se zkouškou.</p>
+<div class="box example" data-t="Přejímací kritérium"><p>Pro modelový dopravník je stanoven limit 380 ms od přerušení pole do úplného klidu. Naměřených 340 ms splní časovou podmínku v daném pokusu. Zbývá ověřit nejhorší zatížení, změny doběhu, reakci na poruchy i blokování startu. Samotné měření do odpadnutí stykače by minulo pohyb pásu po odpojení.</p></div>
+
+
+<h3>Jak má řezačka reagovat na přerušení světelné závory?</h3>
+<div class="lvl">
+<div><b>Podnět</b><span><b>Narušení ochranného pole.</b> Ruka obsluhy přeruší paprsky před nožem.</span></div>
+<div><b>Reakce</b><span><b>Zastavení a zajištění.</b> Nůž se musí zastavit v určeném čase a zůstat zajištěný proti pádu.</span></div>
+<div><b>Obnovení</b><span><b>Reset a nový start.</b> Po uvolnění pole obsluha zkontroluje prostor, potvrdí reset a samostatným povelem spustí další cyklus.</span></div>
+</div>
+
+<div class="card">
+<h4>Co se stane po uvolnění závory?</h4>
+<p>V této buňce má obsluha po kontrole prostoru potvrdit reset a potom zvlášť spustit stroj. Změň chování řízení a sleduj poslední řádek.</p>
+<div id="restart-demo"></div>
+<p>Rozlišuj zastavení a nové spuštění. Každý sloupec ukazuje jeden krok děje. Mechanický doběh tu pro přehlednost vynecháváme.</p>
+</div>
+<ul class="take"><li>Pojmenuj podnět, bezpečný stav a nejdelší dovolený čas reakce.</li><li>Ověř chování při poruše i podmínky dalšího spuštění.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-9">← 9. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-11">11. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-11" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>11. otázka</span> <span class="exam-prompt">Jak se realizuje nouzové zastavení a jakých parametrů může dosáhnout?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> <b>Nouzové zastavení podle ISO 13850</b> umožní člověku jediným úkonem odvrátit nebo omezit hrozící nebezpečí. Při návrhu se zvlášť volí průběh zastavení a požadovaná spolehlivost celé funkce.</div>
+<h3 id="nouzove-zastaveni">Nouzové zastavení má přednost ve všech režimech</h3>
+<p>Člověk jediným úkonem aktivuje například červené aretované tlačítko na žlutém pozadí nebo lankový spínač. E-STOP je doplňkové opatření. Kryt nebo závora chrání i tehdy, když nikdo nestačí reagovat. <b>Nouzové vypnutí</b> naproti tomu řeší nebezpečí elektrického původu odpojením napájení.</p>
+<p>Podle rizika zvol zastavení <b>0 nebo 1</b>. U velké setrvačnosti může řízené brzdění zkrátit doběh. Zastav i navazující části, pokud by jejich chod dál ohrožoval člověka. Povel zůstává aktivní až do úmyslného odblokování. To samo nesmí způsobit rozběh.</p>
+
+<h3>Co doložit u dvoukanálového nouzového zastavení</h3>
+<p>Dva rozpínací kontakty s nuceným rozpínáním předají požadavek bezpečnostnímu relé. Sleduj nesouhlas kanálů, možnosti rozpoznání zkratů i zpětnou vazbu stykačů. Po odstranění příčiny a kontrole prostoru odaretuj ovladač, proveď předepsaný reset a spusť stroj samostatným povelem.</p>
+<p>Podle ISO 13850 je minimem PLr c nebo SIL 1. Posouzení rizika či norma pro daný stroj mohou požadavek zvýšit. Při odpovídajícím návrhu a doložení celé funkce lze dosáhnout až PL e nebo SIL 3. Pouhý počet kontaktů ani údaj na relé takový závěr neumožňují.</p>
+
+
+<div class="box example" data-t="Dopravník s lankovým spínačem"><p>Lankový spínač podél dopravníku umožní zastavit pás z více míst. U místa vtahování je přesto potřeba zabránit přístupu k válcům.</p></div>
+<ul class="take"><li>Zdůvodni kategorii zastavení 0 nebo 1 a rozliš minimální požadavek a dosažitelnou úroveň.</li><li>Odblokování ovladače smí pouze umožnit nový start.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-10">← 10. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-12">12. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-12" class="band exam-question" data-req="0">
+<div class="in" id="kryty">
+<h2><span class="exam-title" data-no-gloss>12. otázka</span> <span class="exam-prompt">Jak zabránit přístupu pohyblivým krytem a jakých parametrů lze dosáhnout?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Porovnej <b>čas přístupu člověka s dobou do zániku nebezpečí</b>. Když člověk může dosáhnout na pohybující se část ještě během doběhu, musí ochrana udržet kryt zavřený.</div>
+<h3 id="blokovani">Blokování hlídá stav, jištění drží dveře</h3>
+<p><b>Blokování</b> zabrání spuštění nebezpečné funkce s otevřeným krytem a při otevření vyvolá její zastavení. Jestliže člověk může dosáhnout zdroje dřív, než nebezpečí pomine, doplň <b>jištění ochranného krytu</b>. Dveře pak zůstanou uzamčené až do splnění bezpečné podmínky, například ověřeného klidu vřetena.</p>
+<p>Rozliš dohled nad zavřením, dohled nad zajištěním a povel k odjištění. Každé požadované bezpečnostní funkci přiřaď vlastní požadavek na spolehlivost. Správně navržený řetězec může dosáhnout až PL e nebo SIL 3. U konkrétního zámku zkontroluj zvlášť údaje výrobce pro sledování polohy a pro jištění osob.</p>
+
+<h3>Od žádosti o vstup po nový cyklus</h3>
+
+<ol class="steps">
+<li>Obsluha požádá o vstup. Řízení zastaví nebezpečný pohyb a zatím drží kryt zajištěný.</li>
+<li>Po ověření bezpečného stavu logika dovolí odjištění. Otevření dveří blokuje nebezpečný pohyb.</li>
+<li>Před obnovením automatiky se ověří volnost prostoru, uzavření a zajištění dveří. V tomto příkladu následuje reset a samostatný start.</li>
+</ol>
+
+<div class="box example" data-t="Víko odstředivky"><p>Po vypnutí odstředivky se buben dále točí. Zámek smí uvolnit víko až po spolehlivém potvrzení bezpečného stavu.</p></div>
+
+<details><summary>Co se stane při výpadku napájení nebo uvěznění?</summary><div>
+<p>Pružinou jištěné dveře s elektrickým odjištěním mohou zůstat při výpadku zamčené i během doběhu. Pokud lze do prostoru vstoupit celým tělem, řeš možnost úniku, přehled při resetu a prevenci opětovného startu s osobou uvnitř. U jištění, které po výpadku povolí, musí návrh prokázat, že tím nevznikne nebezpečný přístup.</p>
+</div></details>
+<ul class="take"><li>Odliš sledování polohy dveří od sledování jejich zajištění.</li><li>Ověř celou funkci včetně poruchy, výpadku napájení a případného úniku osoby.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-11">← 11. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-13">13. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-13" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>13. otázka</span> <span class="exam-prompt">Kdy použít pevný kryt, pohyblivý kryt nebo optickou závoru?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Pevný kryt omezuje přístup trvale, pohyblivý dovoluje pravidelné otevírání a optická závora pozná průchod ochranným polem. Rozhoduje i to, <b>zda musí ochrana zadržet vymrštěný předmět</b>.</div>
+<h3>Tři otázky před volbou ochrany frézky</h3>
+<div class="proc">
+<div class="card"><h4>Přístup</h4><p>Kdo potřebuje vstoupit, kudy a jak často?</p></div>
+<div class="card"><h4>Čas</h4><p>Kdy nejdřív člověk dosáhne nebezpečí a kdy nejpozději nebezpečí pomine?</p></div>
+<div class="card"><h4>Další účinky</h4><p>Může ze stroje vyletět nástroj nebo horká tříska?</p></div>
+</div>
+
+<h3 id="volba-krytu">Pevný kryt, pohyblivý kryt, nebo optická závora?</h3>
+<div class="proc">
+<div class="card"><h4>Pevný kryt</h4><p>Zakrytování převodu, ke kterému se chodí jen při servisu.</p>
+<ul class="pros"><li>Fyzicky brání dosahu. Při odpovídající pevnosti zadrží i úlomky.</li></ul>
+<ul class="cons"><li>K odstranění potřebuješ nástroj. Častá demontáž komplikuje obsluhu.</li></ul></div>
+<div class="card"><h4>Pohyblivý kryt</h4><p>Dveře frézky pro pravidelnou výměnu obrobku.</p>
+<ul class="pros"><li>Snadný přístup a mechanická ochrana proti třískám.</li></ul>
+<ul class="cons"><li>Je nutné řešit blokování a při dlouhém doběhu také jištění.</li></ul></div>
+<div class="card"><h4>Světelná závora</h4><p>Časté ruční zakládání, kde lze pohyb včas zastavit.</p>
+<ul class="pros"><li>Každý díl lze založit bez otevírání dveří.</li></ul>
+<ul class="cons"><li>Nezachytí vymrštěnou část. Člověk může polem projít a zůstat za ním.</li></ul></div>
+</div>
+<details><summary>Jak se může člověk dostat kolem ochrany?</summary><div>
+<p>U krytu prověř dosah skrz otvory, nad hranou i pod ní podle ISO 13857. U závory zvaž navíc obejití pole ze strany a přístup celým tělem. Při návrhu porovnej všechny možné cesty, včetně místa, odkud obsluha potvrzuje reset.</p></div></details>
+
+<div class="box example" data-t="Převod a pracovní prostor frézky"><p>Řemenový převod zakryješ pevným krytem. Pro obrábění s odletujícími třískami zvolíš u zakládacích dveří mechanickou bariéru i při časté obsluze.</p></div>
+<ul class="take"><li>Uveď četnost přístupu, dobu zastavení a povahu nebezpečí.</li><li>Zvaž dosah nad krytem, pod ním, otvorem i možnost obejít ochranu.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-12">← 12. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-14">14. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-14" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>14. otázka</span> <span class="exam-prompt">Jak funguje metoda tří kroků podle ISO 12100? Uveďte příklady.</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Riziko snižujeme <b>v pořadí konstrukce, ochranná opatření a informace pro používání</b>. V každém kroku řešíme rizika, která po předchozím kroku ještě zůstala.</div>
+<h3 id="tri-kroky">Tři kroky snižování rizika v pořadí přednosti</h3>
+<div class="proc">
+<div class="card"><h4>1 · Konstrukce</h4><p>Odstraň zdroj nebo sniž riziko konstrukcí. Uprav vedení obalu tak, aby se u vstupu nevytvářelo místo vtahování.</p></div>
+<div class="card"><h4>2 · Ochrana</h4><p>Pokud místo vtahování zůstane, zabraň dosahu krytem. Pro častý přístup zvaž blokované dveře. Podle potřeby přidej doplňková opatření.</p></div>
+<div class="card"><h4>3 · Informace</h4><p>Popiš zbytkové riziko, bezpečný postup odstranění poruchy a potřebné vybavení. Upozorni na energii, která zůstane i po vypnutí.</p></div>
+</div>
+<p>Po doplnění dveří prověř i jejich zavírací hranu. Pokud může sevřít prsty, vrať se k analýze nového scénáře. Výstražný štítek nemůže nahradit dostupnou konstrukční ochranu.</p>
+
+<div class="box example" data-t="Druhá situace – seřizování těžkého přípravku"><p>Při výměně přípravku hrozí pád na nohu. Konstruktér nejdřív zmenší hmotnost oddělitelných dílů. Pokud zůstane těžký celek, navrhne mechanické zachycení proti pádu. V návodu pak uvede přípustnou hmotnost, místa uchopení a bezpečný sled úkonů při výměně.</p></div>
+
+<details><summary>Proč nezačít školením obsluhy?</summary><div><p>Školení pomáhá zvládnout zbytkové riziko. Pokud lze místo sevření odstranit změnou geometrie, zůstává pracovník chráněný i při chvilkové nepozornosti.</p></div></details>
+<ul class="take"><li>Ke každému kroku uveď konkrétní změnu na stejném stroji.</li><li>Po zavedení opatření prověř zbytkové riziko i případná nová nebezpečí.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-13">← 13. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-15">15. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-15" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>15. otázka</span> <span class="exam-prompt">Jaké typy snímačů sledují polohu krytu a jak se liší?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> U blokovacího zařízení rozliš <b>princip ovládání a kódování protikusu</b>. První určuje, jak zařízení pozná polohu dveří. Druhé říká, jak dobře odliší správný ovládač od náhrady.</div>
+<h3 id="snimace-krytu">Typ snímače určuje princip a kódování ovládače</h3>
+<p>Kódovaný spínač rozpoznává určený protikus nebo skupinu protikusů. Čím snáze ho lze napodobit, tím důležitější je prevence obejití. Nejprve odstraň motivaci k obcházení, například špatný výhled na seřizovaný díl.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Typ podle ISO 14119</th><th>Princip</th><th>Příklad</th></tr></thead><tbody>
+<tr><td>1</td><td>Mechanický, nekódovaný</td><td>Vačka na dveřích působí na spínač.</td></tr>
+<tr><td>2</td><td>Mechanický, kódovaný</td><td>Tvarovaný jazýček zapadne do hlavy spínače.</td></tr>
+<tr><td>3</td><td>Bezkontaktní, nekódovaný</td><td>Indukční snímač reaguje na vhodný kov.</td></tr>
+<tr><td>4</td><td>Bezkontaktní, kódovaný</td><td>Čtečka ověří kód RFID nebo snímač rozpozná kódovaný magnet.</td></tr>
+<tr><td>5</td><td>Systém chyceného klíče</td><td>Klíč k přístupu se uvolní až po splnění předchozí podmínky.</td></tr>
+</tbody></table></div>
+<p>Při výběru zohledni i vůli dveří, dovolené vzdálenosti sepnutí a rozepnutí, prostředí, montáž a způsob diagnostiky. Typ 4 neznamená automaticky kategorii 4 řídicího systému.</p>
+
+<div class="box example" data-t="Dvoje dveře s různými snímači"><p>Vačka působící na mechanický spínač odpovídá typu 1. Bezkontaktní čtečka s kódovaným protikusem RFID je typ 4. Samotné kódování dveře nezamyká.</p></div>
+
+<h3>Co mění systém chyceného klíče</h3><p>V modelovém uspořádání je klíč při provozu zadržen v prvním zámku. Teprve po splnění stanovené podmínky jej lze vyjmout a použít k otevření krytu. Dokud je klíč zadržen u otevřeného krytu, nelze ho vrátit do polohy pro provoz. Vazba je dána pořadím manipulace s klíčem.</p>
+<ul class="take"><li>U typů 1 až 4 vysvětli kombinaci mechanického nebo bezkontaktního principu a kódování.</li><li>Uveď příklad chyceného klíče a odliš kontrolu polohy od mechanického jištění.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-14">← 14. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-16">16. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-16" class="band exam-question" data-req="0">
+<div class="in" id="dokumentace">
+<h2><span class="exam-title" data-no-gloss>16. otázka</span> <span class="exam-prompt">Co musí obsahovat technická dokumentace strojního zařízení?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Technická dokumentace musí umožnit <b>posoudit shodu konkrétního stroje</b>. Pro každé významné riziko má být dohledatelné rozhodnutí výrobce, provedení ochrany a výsledek ověření.</div>
+<h3>Kdo s dokumentací pracuje</h3>
+<div class="proc">
+<div class="card"><h4>Výrobní</h4><p>Výrobce dokládá, proč řešení splňuje požadavky.</p></div>
+<div class="card"><h4>Průvodní</h4><p>Uživatel se dozví, jak stroj bezpečně instalovat, používat a udržovat.</p></div>
+<div class="card"><h4>Provozní</h4><p>Provozovatel uchovává průvodní dokumentaci i záznamy o kontrolách a zásazích.</p></div>
+</div>
+
+<h3 id="spis">Jak sestavit technický spis</h3>
+<p>Vyjdi z konkrétního výrobního provedení. U každého nebezpečí potřebuješ dohledat požadavek, opatření a způsob, jak bylo přezkoušeno.</p>
+<ul>
+<li><b>Identifikace a konstrukce.</b> Popis stroje, určení a meze použití, celkový výkres, řídicí obvody, potřebné detailní výkresy, popis funkce a výpočty.</li>
+<li><b>Rizika a řešení.</b> Použitelné základní požadavky, posouzení rizik, ochranná opatření, zbytková rizika a konkrétní použité normy či jiné specifikace.</li>
+<li><b>Důkazy.</b> Protokoly o zkouškách, měření doběhu, ověření elektrické výzbroje, validace funkcí včetně identifikace softwaru. Rozsah vychází z návrhu.</li>
+<li><b>Návaznosti.</b> Návod, příslušná prohlášení dodavatelů, návody k montáži zabudovaných zařízení a kopie vlastního prohlášení. U série také opatření k udržení shody.</li>
+</ul>
+<div class="box example" data-t="Důkaz pro ochranné dveře"><p>Při otevření nesmí obsluha dosáhnout na běžící nůž. Ze záznamu rizika přejdi na specifikaci funkce, výkres dveří, verzi programu a zkoušku s nejdelším doběhem. Po výměně brzdy přezkoumej, zda důkaz stále platí. Podpis na starém protokolu novou brzdu nepopisuje.</p></div>
+<details><summary>Co má obdržet obsluha a co zůstává u výrobce?</summary><div>
+<p>Návod v požadovaném jazyce popíše přepravu, instalaci, připojení, první spuštění, režimy, zakázané použití, zbytková rizika, potřebné ochranné prostředky, odstranění poruch, údržbu a vyřazení. Uveď relevantní údaje o emisích, například hluku. Zákazník běžně nepřebírá kompletní výrobní spis.</p>
+<p>Podle směrnice musí být technická dokumentace dostupná alespoň deset let od výroby, u série od výroby posledního kusu. Podle nařízení výrobce uchovává dokumentaci a EU prohlášení alespoň deset let od uvedení na trh nebo do provozu. Hlídej počátek lhůty.</p>
+</div></details>
+<ul class="take"><li>Popiš návaznost od výkresu a analýzy rizik až po protokol.</li><li>Rozliš dokumentaci výrobce, návod pro uživatele a provozní záznamy.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-15">← 15. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-17">17. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-17" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>17. otázka</span> <span class="exam-prompt">Kdo vydává ES prohlášení o shodě, kdy a s jakým obsahem?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> V režimu směrnice 2006/42/ES vystaví výrobce nebo jeho zplnomocněný zástupce prohlášení <b>po úspěšném posouzení shody a před uvedením stroje na trh nebo do provozu</b>. Předmětem prohlášení je jednoznačně určený stroj.</div>
+<h3 id="prohlaseni">Kdo podepisuje a co podpis pokrývá</h3>
+<p>Po úspěšném posouzení shody výrobce vystaví prohlášení na svou odpovědnost. Podepisuje oprávněná osoba jeho jménem, případně jedná zplnomocněný zástupce v mezích pověření. Pro stroj podle směrnice 2006/42/ES jde o <b>ES prohlášení o shodě</b>, podle nařízení 2023/1230 o <b>EU prohlášení o shodě</b>. Směrnice EMC používá EU prohlášení již ve starším období.</p>
+
+<h3>Co na prohlášení zkontrolovat</h3>
+
+<div class="lvl">
+<div><b>Osoby</b><span>Výrobce a jeho adresa, případný zplnomocněný zástupce a osoba v EU pověřená sestavením technické dokumentace včetně adresy.</span></div>
+<div><b>Výrobek</b><span>Popis, funkce, model, typ, výrobní číslo a obchodní název stroje.</span></div>
+<div><b>Shoda</b><span>Výslovné prohlášení o splnění příslušných předpisů. Podle použitého postupu se doplní oznámený subjekt, příslušný certifikát, odkazy na použité harmonizované normy a další specifikace.</span></div>
+<div><b>Podpis</b><span>Místo a datum vystavení, jméno, funkce a podpis osoby oprávněné jednat za výrobce nebo jeho zástupce.</span></div>
+</div>
+
+<div class="box example" data-t="Lis dodaný s pohonem"><p>U konkrétního lisu musí být z typu a výrobního čísla jasné, na který stroj se podpis vztahuje. Prohlášení k zabudovanému pohonu samo nepokrývá lis.</p></div>
+
+<details><summary>Proč nestačí prohlášení o zabudování?</summary><div><p>Jmenuje splněné požadavky pro neúplné zařízení a obsahuje závazek předat příslušným orgánům na odůvodněnou žádost potřebné informace. Výslovně podmiňuje uvedení do provozu shodou výsledného stroje. Ochranu na rozhraní s linkou dokládá až její výrobce.</p></div></details>
+<ul class="take"><li>Uveď výrobce, identifikaci výrobku, předpisy, příslušné doklady a podpis.</li><li>Osoba pověřená sestavením dokumentace nemusí být osobou oprávněnou podepsat prohlášení.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-16">← 16. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-18">18. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-18" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>18. otázka</span> <span class="exam-prompt">Jak se používají harmonizované normy? Kdy je lze nahradit jiným řešením?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Použití harmonizované normy je zpravidla <b>dobrovolné</b>. Výrobce však musí splnit závazné požadavky předpisů a jejich splnění doložit i tehdy, když použije vlastní technické řešení.</div>
+<h3 id="normy">Co lze doložit harmonizovanou normou</h3>
+<div class="proc">
+<div class="card"><h4>A · obecné zásady</h4><p>EN ISO 12100 popisuje postup posouzení a snížení rizik napříč stroji.</p></div>
+<div class="card"><h4>B · společný problém</h4><p>Typ B1 řeší bezpečnostní hledisko, například vzdálenosti. B2 se věnuje ochranným prostředkům, například krytům.</p></div>
+<div class="card"><h4>C · druh stroje</h4><p>Specifické řešení pro konkrétní stroje, například lisy. V rozsahu působnosti má při odlišných požadavcích přednost před A a B.</p></div>
+</div>
+<p>Ověř přesné vydání, odkaz v Úředním věstníku EU pro daný předpis, případná omezení a pokryté požadavky. Jen pro ně může vzniknout předpoklad shody. Harmonizované normy se obecně používají dobrovolně. Jiné řešení musí výrobce doložit vlastní analýzou, výpočty a zkouškami. Volba může změnit přípustný postup posouzení shody.</p>
+
+<details><summary>Kterou normu otevřít při návrhu ochrany?</summary><div>
+<p>Začni posouzením rizik podle ISO 12100 a vyhledej použitelnou normu typu C. Pak si polož konkrétní technickou otázku.</p>
+<ul>
+<li><b>Jak postavím kryt?</b> ISO 14120 řeší jeho konstrukci, ISO 14119 blokovací zařízení spojená s krytem.</li>
+<li><b>Dosáhne člověk za ochranu?</b> ISO 13857 pracuje s dosahem končetin. ISO 13855 řeší polohu ochranných zařízení vzhledem k přiblížení člověka.</li>
+<li><b>Co musí udělat stroj?</b> ISO 13850 řeší nouzové zastavení. IEC 60204-1 se věnuje elektrickému zařízení stroje včetně kategorií zastavení.</li>
+<li><b>Jak prokážu vlastnosti řízení?</b> Pro návrh podle ISO 13849-1 využiješ také přehledy bezpečnostních zásad a závad v ISO 13849-2. Další metodiku návrhu bezpečnostních řídicích systémů nabízí IEC 62061.</li>
+</ul></div></details>
+
+<div class="box example" data-t="Volba normy pro lis"><p>ISO 12100 je norma typu A. Při návrhu konkrétního lisu hledej také příslušnou normu typu C a ověř, zda její citovaná edice pokrývá daný lis a nebezpečí.</p></div>
+
+<h3>Jak obhájit vlastní řešení</h3><p>Pokud se výrobce odchýlí od řešení v normě, pojmenuje dotčený požadavek a riziko. Popíše vlastní opatření a doloží jeho účinnost výpočtem nebo zkouškou. U nekonvenčního krytu tak doloží například odolnost proti předpokládanému nárazu a nemožnost dosáhnout na pohybující se nástroj.</p>
+<ul class="take"><li>Rozliš obecné normy A, skupinové B a normy C pro konkrétní stroje.</li><li>Zkontroluj citovanou edici, omezení a rozsah předpokladu shody.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-17">← 17. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-19">19. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-19" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>19. otázka</span> <span class="exam-prompt">Co je strojní zařízení, jaké má podskupiny a čím se liší úplný a neúplný stroj?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Při zařazení výrobku rozhoduje <b>zamýšlené použití a schopnost plnit konkrétní funkci</b>. Ptej se, co může dodaná sestava po běžné instalaci sama vykonat a co teprve vznikne zabudováním.</div>
+<h3 id="stroj">Co už je stroj</h3>
+<p>Typický stroj má spojené části, alespoň jednu pohyblivou, konkrétní účel a pohon jiný než přímo působící lidskou nebo zvířecí sílu. Zákonná definice pamatuje i na další případy včetně ručně poháněných zdvihacích zařízení. Chybí-li u hotové baličky jen připojení k síti, stále jde o stroj.</p>
+
+<h3>Které další výrobky řeší strojní směrnice?</h3>
+
+<p>Rozlišuj také vyměnitelná přídavná zařízení, samostatně dodávané bezpečnostní součásti, příslušenství pro zdvihání, řetězy, lana a popruhy pro zdvihání i odnímatelná mechanická převodová zařízení. U každého výrobku ověř definici a výjimky z působnosti. Samotný náhradní šroub se tím, že patří do stroje, strojem nestane.</p>
+
+<h3>Jak posoudit dodanou sestavu</h3>
+
+<div class="lvl">
+<div><b>Úplný stroj</b><span>Balička po běžné instalaci a připojení balí výrobky. Výrobce dokládá shodu stroje a dodává návod k používání.</span></div>
+<div><b>Neúplné zařízení</b><span>Pohonná jednotka určená výhradně k zabudování sama výrobek nezabalí. Dodavatel vymezí podmínky zabudování a splněné požadavky.</span></div>
+<div><b>Soubor</b><span>Podavač a balička mohou společně tvořit jeden funkčně a bezpečnostně provázaný celek. Posoudit je třeba i předávací místo.</span></div>
+</div>
+
+<div class="box example" data-t="Pila dodaná bez krytu"><p>Samostatně použitelná pila bez potřebného krytu je vadně zabezpečený stroj. Chybějící ochrana z ní automaticky neudělá neúplné zařízení.</p></div>
+<ul class="take"><li>Vysvětli základní znaky stroje a uveď další skupiny výrobků ve strojním předpisu.</li><li>Odliš chybějící připojení, nutnost zabudování a chybějící ochranu hotového stroje.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-18">← 18. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-20">20. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-20" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>20. otázka</span> <span class="exam-prompt">Jak souvisejí evropské směrnice, česká nařízení vlády a prohlášení ES a EU?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Nejdřív urči <b>výrobek, jeho použití a rozhodné datum</b>. Směrnici stát převádí do národního práva. Nařízení Evropské unie se používá přímo. Označení prohlášení vychází z příslušného předpisu.</div>
+<h3 id="predpisy">Směrnici provádí stát, nařízení EU se použije přímo</h3>
+<p>Pro nový stroj poprvé uvedený na trh EU do <b>19. 1. 2027</b> platí obecně směrnice 2006/42/ES, v ČR provedená nařízením vlády č. 176/2008 Sb. Od <b>20. 1. 2027</b> se obecně použije nařízení (EU) 2023/1230. Některá jeho ustanovení mají vlastní termíny. U vlastní výroby bez dodání na trh sleduj první uvedení do provozu.</p>
+<p>Rozhodné datum nelze vyčíst jen z roku výroby nebo objednávky. U výrobků řádně uvedených na trh podle směrnice před přechodem umožňuje čl. 52 jejich další dodávání. Vedle strojního předpisu zvaž elektromagnetickou kompatibilitu a podle určení třeba prostředí s nebezpečím výbuchu. Elektrická rizika stroje mají zvláštní pravidlo popsané v kapitole o elektrické bezpečnosti.</p>
+
+<h3>Jak přiřadit evropský a český předpis</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Oblast</th><th>Směrnice</th><th>České provedení</th><th>Prohlášení při shodě</th></tr></thead><tbody>
+<tr><td>Stroje ve směrnicovém režimu</td><td>2006/42/ES</td><td>NV č. 176/2008 Sb.</td><td>ES</td></tr>
+<tr><td>EMC přístrojů</td><td>2014/30/EU</td><td>NV č. 117/2016 Sb.</td><td>EU</td></tr>
+<tr><td>Elektrická zařízení v rozsahu LVD</td><td>2014/35/EU</td><td>NV č. 118/2016 Sb.</td><td>EU</td></tr>
+</tbody></table></div>
+<h3>Co se v prohlášeních opakuje</h3>
+<p>Výrobce identifikuje sebe a výrobek, prohlásí splnění požadavků, uvede použité předpisy a případně normy nebo informace o oznámeném subjektu. Dokument opatří datem a podpisem oprávněné osoby. Přesné náležitosti stanoví příslušný předpis. U strojní směrnice patří mezi údaje také osoba pověřená sestavením technické dokumentace.</p>
+
+<div class="box example" data-t="Rozhodné datum"><p>Při prvním uvedení nového stroje na trh EU v prosinci 2026 vycházíš obecně ze strojní směrnice. V únoru 2027 u nového stroje už vycházíš z nařízení.</p></div>
+<ul class="take"><li>Uveď příklady pro stroje, elektromagnetickou kompatibilitu a elektrická zařízení.</li><li>Nezaměň nařízení vlády ČR s přímo použitelným nařízením EU.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-19">← 19. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-21">21. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-21" class="band exam-question" data-req="0">
+<div class="in" id="elektro">
+<h2><span class="exam-title" data-no-gloss>21. otázka</span> <span class="exam-prompt">Co je EMC, jak omezit rušení a jak prokázat shodu?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> <b>Elektromagnetická kompatibilita</b> znamená, že zařízení ve svém prostředí funguje a zároveň nepůsobí nepřípustné rušení ostatních zařízení. Sleduj oba směry působení.</div>
+<h3 id="emc">Elektromagnetická kompatibilita je obousměrná</h3>
+<p>Směrnice 2014/30/EU (ČR, NV č. 117/2016 Sb.) řeší <b>emise</b>, tedy rušení přenášené vedením nebo vyzařované do okolí, i <b>odolnost</b>, tedy schopnost při očekávaném rušení pracovat bez nepřijatelného zhoršení funkce.</p>
+
+<h3>Jak rozlišit rušení a poruchu izolace</h3>
+<div class="lvl">
+<div><b>EMC</b><span><b>Čidlo při rozběhu vypadává.</b> Sleduj zdroj rušení, cestu přenosu a odolnost přijímače.</span></div>
+<div><b>Ochrana</b><span><b>Izolace vodiče je poškozená.</b> Prověř ochranu před dotykem živých částí i před nebezpečným napětím na kostře.</span></div>
+<div><b>Ověření</b><span><b>Každá ochrana potřebuje vlastní důkaz.</b> Měření spojitosti ochranného obvodu neřekne, jak bude čidlo reagovat na rušení.</span></div>
+</div>
+
+<h3>Kde zasáhnout proti rušení</h3>
+
+<div class="lvl">
+<div><b>Zdroj</b><span>Zjisti, při kterém ději vzniká rušení. U měniče posuď vhodný filtr a podmínky montáže.</span></div>
+<div><b>Cesta</b><span>Rozliš přenos vedením a vyzařování. Zkontroluj vedení kabelů, jejich stínění a pospojování.</span></div>
+<div><b>Přijímač</b><span>Prověř odolnost vstupu čidla nebo řídicí jednotky vůči očekávanému rušení.</span></div>
+</div>
+
+<div class="box example" data-t="Měnič a čidlo"><p>U zdroje zvaž filtr dle dokumentace pohonu. Omez souběh motorového kabelu se signálním, řeš stínění, pospojování a vstupní rozhraní čidla. Prověř výsledek při spínání a v provozních režimech celé sestavy. Jednotlivé vyhovující komponenty se mohou po propojení rušit.</p></div>
+
+<h3>Jak prokázat shodu</h3>
+
+<p>U přístroje v působnosti EMC výrobce vyhodnotí kompatibilitu pro určené prostředí, doloží ji v technické dokumentaci, po posouzení vystaví EU prohlášení o shodě a připojí CE. Pevná instalace má zvláštní režim s doložením správné technické praxe a respektováním určení součástí.</p>
+<ul class="take"><li>Pojmenuj zdroj rušení, přenosovou cestu a citlivý obvod.</li><li>U přístroje vysvětli vazbu mezi posouzením, dokumentací a EU prohlášením o shodě.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-20">← 20. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-22">22. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-22" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>22. otázka</span> <span class="exam-prompt">Co požaduje LVD a jak souvisí se strojní směrnicí?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Směrnice pro elektrická zařízení nízkého napětí <b>LVD</b> stanoví bezpečnostní cíle. U samostatného výrobku a u elektrické výzbroje celého stroje se může lišit předpis, podle kterého se posuzuje shoda.</div>
+<h3 id="lvd">Rozsah nízkého napětí sám neurčí postup pro stroj</h3>
+<p>Směrnice LVD 2014/35/EU (ČR, NV č. 118/2016 Sb.) se týká elektrických zařízení pro jmenovitá napětí <b>50 až 1 000 V AC</b> nebo <b>75 až 1 500 <span data-no-gloss>V DC</span></b> s výjimkami dle přílohy II. Chrání před úrazem proudem, nebezpečným zahříváním, obloukem i dalšími riziky včetně vlivu prostředí. Výrobce samostatného zařízení v působnosti LVD provádí interní řízení výroby, dokládá shodu, vystavuje EU prohlášení a připojuje CE.</p>
+<p>U stroje v působnosti strojního předpisu platí bezpečnostní cíle LVD, ale posouzení shody pro jeho elektrická rizika řeší strojní předpis (bod 1.5.1 přílohy I směrnice 2006/42/ES, obdobně příloha III nařízení 2023/1230). Pouhých 400 V na štítku stroje proto není důvod přidat LVD jako další předpis pro celý stroj.</p>
+
+<h3>Co ověřit v návrhu elektrického zařízení</h3>
+
+<div class="lvl">
+<div><b>Dotyk</b><span>Ověř přístup k živým částem a ochranu při poruše izolace. Zvaž izolaci, kryt, ochranné pospojování a odpojení podle zvoleného způsobu ochrany.</span></div>
+<div><b>Teplo</b><span>Posuď oteplení při předpokládaném zatížení a nebezpečí požáru nebo popálení.</span></div>
+<div><b>Prostředí</b><span>Zohledni vlhkost, prach i mechanické namáhání. Dokumentace má uvádět podmínky bezpečného použití.</span></div>
+</div>
+
+<div class="box example" data-t="Samostatný zdroj a hotový stroj"><p>Samostatně prodávaný napájecí zdroj může spadat pod LVD. Napájení hotového stroje ze sítě 400 V samo neznamená, že se na celý stroj samostatně vztahuje i LVD.</p></div>
+<ul class="take"><li>Ověř druh zařízení, jmenovité napětí a výjimky z působnosti.</li><li>U stroje rozliš bezpečnostní cíle LVD a postup posouzení shody.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-21">← 21. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-23">23. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-23" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>23. otázka</span> <span class="exam-prompt">Co zahrnuje ochranný obvod podle EN 60204-1 a jaké podmínky musí splnit?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Při poruše izolace se může kovová část stroje dostat pod napětí. <b>Ochranné pospojování</b> pomáhá omezit rozdíly potenciálů a při ochraně automatickým odpojením zajistit cestu poruchového proudu.</div>
+<h3 id="pospojovani">Jakou cestu má poruchový proud</h3>
+<p>Kryt nebo izolace brání přímému dotyku živých částí. Při poruše se napětí může objevit i na běžně neživé kostře. V síti TN musí při ochraně automatickým odpojením vzniknout poruchová smyčka, jejíž parametry spolu s ochranným přístrojem zajistí včasné odpojení.</p>
+<p>Ochranný obvod zahrnuje svorku PE, ochranné vodiče, příslušné neživé části a vodivé části konstrukce. Zajisti průřez odpovídající namáhání, označení a spoje chráněné před uvolněním. Do ochranné cesty nevkládej spínač ani pojistku. Demontáž jedné části nesmí přerušit ochranu zbývajících částí. Pracovní pospojování pro EMC má jiný účel.</p>
+
+<h3>Co musí zůstat funkční při demontáži</h3>
+
+<div class="box example" data-t="Dveře rozváděče"><p>U dveří rozváděče s elektrickou výzbrojí je potřeba ověřit spolehlivost ochranného spojení s kostrou. Samotný pohled na kovový závěs spojitost nedokazuje.</p></div>
+
+<p>Představ si dvě skříně na jednom rámu. Pokud ochranná cesta druhé skříně vede přes demontovatelný panel první skříně, odstraněním panelu se cesta přeruší. Posuď proto i stav po sejmutí dílu a dolož spojitost zbývající části ochranného obvodu.</p>
+
+<div class="box warning"><p>Stínění kabelu omezuje rušení. Jeho přítomnost sama o sobě nedokládá, že je splněn požadavek na ochranný vodič a ochranu při poruše.</p></div>
+<ul class="take"><li>Popiš cestu od místa poruchy přes ochranný obvod zpět ke zdroji.</li><li>Vysvětli, proč samotná spojitost ještě nedokazuje včasné odpojení.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-22">← 22. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-24">24. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-24" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>24. otázka</span> <span class="exam-prompt">Jak se ověřuje elektrické zařízení podle ČSN EN 60204-1 a co patří do protokolu?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Ověření porovná <b>skutečné provedení, výsledky měření a chování stroje</b> s požadavky. U každé zkoušky musí být zřejmé, co bylo předmětem ověření a podle čeho se rozhodlo o výsledku.</div>
+<h3 id="zkousky">Jak číst protokol podle EN 60204-1</h3>
+<p>Rozsah ověření určuje příslušná výrobková norma. Pokud pro daný stroj taková norma chybí, vycházej z článku 18 normy EN 60204-1. Vždy porovnej skutečné provedení s dokumentací a proveď funkční zkoušky. Při ochraně automatickým odpojením ověř i její podmínky.</p>
+<ol class="steps"><li><b>Spojitost v TN.</b> U každé dotčené části vyhodnoť odpor vůči svorce PE podle délky, průřezu a materiálu vodiče. Pro tuto zkoušku se používá proud od 0,2 A do přibližně 10 A z odděleného zdroje.</li>
+<li><b>Odpojení v TN.</b> Posuď impedanci poruchové smyčky a vypínací charakteristiku přiřazeného ochranného přístroje. Samotná spojitost neprokazuje dobu odpojení.</li>
+<li><b>Další ověření.</b> Podle příslušného rozsahu přidej zkoušku izolačního odporu, napěťovou zkoušku a ověření ochrany před zbytkovým napětím. Nakonec ověř funkci ovládání a ochranných prvků.</li></ol>
+
+<h3>Co má jít zpětně zjistit z protokolu?</h3><p>Identifikace stroje a verze schématu, síť a jištění, měřicí přístroje, zkoušené body, metoda, podmínky, výsledky, kritéria a vyhodnocení. Uveď závady, navazující ověření po opravě, datum a odpovědnou osobu. Skutečné zkoušky vyžadují odbornou způsobilost a bezpečný postup podle platné normy.</p>
+
+<div class="box example" data-t="Záznam o měření ochranného obvodu"><p>U zkoušky spojitosti uveď oba měřicí body, naměřenou hodnotu a způsob vyhodnocení. Prosté „vyhovuje“ neumožní později ověřit, kterou část někdo změřil.</p></div>
+<ul class="take"><li>Uveď kontrolu dokumentace, ochrany při poruše, další příslušné zkoušky a funkční ověření.</li><li>Ke každému výsledku přiřaď zkoušené místo, podmínky a kritérium.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-23">← 23. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-25">25. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-25" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>25. otázka</span> <span class="exam-prompt">Jak zabezpečit zakládací prostor obsluhy a samostatný vstup seřizovače robota?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Operátor potřebuje opakovaně zakládat díly, seřizovač vstupuje do pracovního prostoru. Navrhni <b>světelnou závoru u zakládání a blokované dveře pro seřizování</b>. Urči, které pohyby mohou zasáhnout člověka v každé zóně.</div>
+<h3 id="robot">Dvě zóny robotického pracoviště</h3>
+<div class="g2"><div class="card"><h4>Zakládání dílů</h4><p> U vstupu opatřeného světelnou závorou zastav při narušení pole všechny pohyby schopné zasáhnout obsluhu, včetně pohybu stolu. Boční oplocení brání obejití pole. Jestliže robot dál pracuje ve druhé zóně, musí být oddělení a omezení jeho dosahu bezpečnostně zajištěné i při poruše.</p>
+</div><div class="card"><h4>Seřizování robota</h4><p> Do buňky veď blokované dveře s jištěním podle doběhu. Vstup vyloučí automatický chod v dotčené zóně. Je-li při seřízení nutný pohyb, zvol chráněný ruční režim s bezpečně omezenou rychlostí, třípolohovým povolovacím zařízením a úmyslným povelem k pohybu. Po opuštění prostoru ověř jeho volnost, obnov ochrany, potvrď stav a teprve poté spusť automatiku.</p>
+</div></div>
+
+<h3>Co se stane při souběhu činností</h3>
+
+<div class="box example" data-t="Člověk za robotem"><p>Seřizovač prošel dveřmi a zůstal za robotem. Zavřený kontakt dveří ani volná závora jeho nepřítomnost nepotvrzují. Ověř, jak návrh brání spuštění zvenčí.</p></div>
+
+<p>Uvažuj ještě opačnou situaci. Seřizovač je uvnitř a operátor zvenčí potvrdí dokončené založení dílu. Tento povel nesmí obnovit automatický chod v obsazeném prostoru. Při ověřování proto vyzkoušej také povely přicházející z druhého pracoviště.</p>
+
+<details><summary>Co když závorou projíždí paleta?</summary><div>
+<p>Muting dočasně pozastaví ochrannou funkci za přesně vymezených podmínek průchodu materiálu. Bezpečnostní logika kontroluje například pořadí a časování signálů. Konstrukce musí zabránit vstupu člověka spolu s paletou. Při chybné sekvenci nesmí zůstat volná cesta k běžícímu stroji.</p>
+</div></details>
+<ul class="take"><li>Zahrň kromě robota i otočný stůl, přípravky a předávání dílů.</li><li>Prověř přechod do ručního režimu, možnost úniku a návrat do automatiky.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-24">← 24. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-26">26. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-26" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>26. otázka</span> <span class="exam-prompt">Kdo odpovídá za provozované zařízení a co znamená normová hodnota?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> U zařízení, které zaměstnanci používají při práci, za bezpečné podmínky provozu odpovídá <b>zaměstnavatel</b>. Posuzuje současný stav, dostupné doklady i způsob používání bez ohledu na stáří stroje.</div>
+<h3>Co znamená normová hodnota</h3>
+
+<p>Provozované zařízení může být i starý stroj bez původních podkladů. V ČR použij zejména NV č. 378/2001 Sb. a zohledni zvláštní předpisy. <b>Normová hodnota</b> je konkrétní technický požadavek příslušné české technické normy. Může určovat třeba požadavek na ochrannou vzdálenost.</p>
+
+<div class="box example" data-t="Kontrola dosahu skrz oplocení"><p>Při kontrole starého oplocení změř otvor a vzdálenost k pohyblivé části. Posuzuješ, zda jím lze dosáhnout nebezpečí. Stáří oplocení ani samotná přítomnost mříže odpověď nedávají.</p></div>
+
+<h3 id="kontroly">Kdy a podle čeho kontrolovat</h3>
+<ul>
+<li><b>Před uvedením do provozu</b> proveď kontrolu podle průvodní dokumentace. Když není k dispozici nebo výrobce není znám, zaměstnavatel vymezí rozsah místním provozním bezpečnostním předpisem (MPBP).</li>
+<li><b>Následná kontrola v ČR</b> se podle § 4 provádí nejméně jednou za 12 měsíců v rozsahu MPBP, pokud zvláštní právní předpis, průvodní dokumentace nebo normové hodnoty nestanoví rozsah a četnost jinak. Provozní dokumentaci uchovávej po celou dobu provozu.</li>
+<li><b>Mimořádné okolnosti</b> jako havárie, dlouhá odstávka či úprava ohrožující bezpečnost vyžadují zvláštní kontrolu. Událost, zjištění, nápravu a výsledek ověření zaznamenej.</li>
+</ul>
+
+<p>MPBP doplňuje místní pravidla pro bezpečné používání a kontrolu. U starého stroje zjisti, které podklady se dochovaly, jaké byly provedeny úpravy a zda jsou dohledatelné výsledky dosavadních kontrol.</p>
+<ul class="take"><li>Uveď konkrétní technický požadavek a vysvětli, jak ověříš jeho splnění.</li><li>Při chybějících podkladech popiš úlohu místního provozního bezpečnostního předpisu.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-25">← 25. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-27">27. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-27" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>27. otázka</span> <span class="exam-prompt">Jak postupovat při zabezpečení staršího stroje a co musí zůstat zachováno?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Při doplnění ochrany vycházej z <b>původního určení a dovolených provozních parametrů</b>. Zjisti, co obsluha dělá při běžné práci, poruše a údržbě. Každou změnu posuď podle jejího dopadu na rizika.</div>
+<h3>Od prohlídky k ověření úpravy</h3>
+
+<ol class="steps">
+<li><b>Popiš výchozí stav.</b> Zjisti účel, rychlost, zatížení a dosavadní úpravy. Porovnej dokumentaci se skutečností.</li>
+<li><b>Vyhledej místa ohrožení.</b> Posuď běžný chod, odstraňování poruch i zásahy údržby. V ČR zohledni NV č. 378/2001 Sb., příslušné zvláštní požadavky a dokumentaci.</li>
+<li><b>Vyber opatření.</b> Zvaž konstrukční změnu, vhodný kryt a způsob bezpečného zásahu. Prověř případné nové nebezpečí.</li>
+<li><b>Ověř výsledek.</b> Zaznamenej měření a zkoušky, uprav provozní dokumentaci a seznam obsluhu se změnou.</li>
+</ol>
+
+<h3 id="uprava">Jak zabezpečit starší zařízení</h3>
+<div class="box example" data-t="Přístup k převodu starého dopravníku">
+<p>Zjisti původní účel, rychlost a režimy. Pozoruj čištění a odstraňování záseků. Proti vtažení navrhni kryt s ohledem na četnost přístupu. Ověř dosah i možnost údržby a vyluč nové místo střihu mezi krytem a pohyblivou částí.</p>
+<p>Při pouhém doplnění ochrany zachovej určení, dovolené parametry a funkci ostatních ochran. Po zásahu zopakuj posouzení rizik, ověř změněné funkce, doplň dokumentaci a proškol obsluhu. Změnu výkonu nebo účelu posuzuj samostatně.</p></div>
+
+<div class="box warning"><p>Zrychlení dopravníku může prodloužit doběh. Původní vzdálenost závory pak nemusí stačit, i kdyby nová mechanická ochrana převodu byla bezchybná.</p></div>
+<ul class="take"><li>Porovnej původní a výsledný stav včetně ostatních bezpečnostních funkcí.</li><li>Změnu rychlosti nebo účelu posuď zvlášť, protože může změnit původní předpoklady návrhu.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-26">← 26. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-28">28. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-28" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>28. otázka</span> <span class="exam-prompt">Kdy se stroj kontroluje a jak se po úpravě vrací do provozu?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Rozliš <b>pravidelnou kontrolu, kontrolu po mimořádné události a posouzení dopadu úpravy</b>. O rozsahu povinností rozhodují důsledky změny pro bezpečnost a použitelný právní režim.</div>
+<h3>Kdy provést kontrolu podle NV č. 378/2001 Sb.</h3>
+
+<ul>
+<li><b>Před uvedením do provozu</b> proveď kontrolu podle průvodní dokumentace. Když není k dispozici nebo výrobce není znám, zaměstnavatel vymezí rozsah místním provozním bezpečnostním předpisem (MPBP).</li>
+<li><b>Následná kontrola v ČR</b> se podle § 4 provádí nejméně jednou za 12 měsíců v rozsahu MPBP, pokud zvláštní právní předpis, průvodní dokumentace nebo normové hodnoty nestanoví rozsah a četnost jinak. Provozní dokumentaci uchovávej po celou dobu provozu.</li>
+<li><b>Mimořádné okolnosti</b> jako havárie, dlouhá odstávka či úprava ohrožující bezpečnost vyžadují zvláštní kontrolu. Událost, zjištění, nápravu a výsledek ověření zaznamenej.</li>
+</ul>
+
+<h3 id="zmena">Kdy může úpravce převzít roli výrobce</h3>
+<p>Výměna poškozeného spínače za rovnocenný kus při zachování funkce bývá opravou. I tehdy ověř výsledek. Pro zásahy v režimu směrnice 2006/42/ES posuď, zda vzniká fakticky nový stroj. Následující výslovná definice patří k nařízení použitelnému obecně od 20. 1. 2027.</p>
+<p>Nařízení 2023/1230 řeší fyzický i digitální zásah po uvedení na trh nebo do provozu, který výrobce nepředvídal ani neplánoval. Musí vzniknout nové nebezpečí nebo vzrůst stávající riziko tak, že je zapotřebí alespoň jedna z těchto změn:</p>
+<ul><li>doplnit kryt nebo ochranné zařízení tak, že je nutná úprava stávajícího bezpečnostního řídicího systému,</li><li>přijmout dodatečná opatření k zajištění stability nebo mechanické pevnosti.</li></ul>
+
+<div class="box example" data-t="Zvýšení výkonu linky"><p>Příkladem může být nepředvídané zrychlení linky, kvůli kterému nově hrozí zásah výhozem a je nutné doplnit blokovaný kryt se změnou bezpečnostního řízení. Profesionální úpravce při podstatné změně přebírá povinnosti výrobce. Podle posouzení rizik vymezí dotčený rozsah, zajistí shodu, dokumentaci, prohlášení a CE před obnovením provozu.</p></div>
+
+<h3>Návrat do provozu po běžné opravě</h3><p>Po rovnocenné výměně spínače porovnej skutečné provedení s dokumentací. Ověř zastavení při otevření, reakci na zjištěnou poruchu a blokování nežádoucího restartu. Do záznamu uveď zásah, zkoušenou funkci, výsledek a odpovědnou osobu. Před předáním odstraň zjištěné závady a ověř nápravu.</p>
+<ul class="take"><li>K základní české lhůtě vždy doplň, co může změnit četnost nebo rozsah kontroly.</li><li>Porovnej opravu se změnou vyvolávající nová rizika. Uveď, kdo ověří výsledek a co doloží.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-27">← 27. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-29">29. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-29" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>29. otázka</span> <span class="exam-prompt">Jaké povinnosti má výrobce neúplného zařízení a kdy může být zařízení uvedeno do provozu?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Neúplné strojní zařízení samo nedokáže plnit konkrétní zamýšlené použití. Je určeno <b>k zabudování nebo spojení s dalšími částmi</b>. Výrobce dílčí sestavy a výrobce konečného stroje proto dokládají různý rozsah požadavků.</div>
+<h3 id="neuplne">Neúplné zařízení čeká na zabudování</h3>
+<p>Samostatný pohonný systém určený výhradně k zabudování sám ještě neumí plnit zamýšlenou výrobní funkci. Výrobce vypracuje příslušnou technickou dokumentaci, uvede splněné požadavky a dodá <b>návod k montáži a prohlášení o zabudování</b>. Podle strojního předpisu ho jako hotový stroj značkou CE neoznačí. Samostatně zvaž jiné předpisy.</p>
+<p>Integrátor zapracuje oba dokumenty do spisu konečného stroje. Do provozu se zařízení dostane až s celkem, u kterého byla posouzena a prohlášena shoda. Chybějící povinný kryt u funkčního lisu není důvod vydávat lis za neúplný.</p>
+
+<h3>Co předává výrobce podle směrnice 2006/42/ES</h3>
+
+<div class="lvl">
+<div><b>Dokumentace</b><span>Výrobce sestaví příslušné technické podklady. Musí být schopen doložit, které základní požadavky uplatnil a splnil.</span></div>
+<div><b>Montáž</b><span>Návod k montáži stanoví podmínky, za kterých lze sestavu bezpečně zabudovat, a požadavky na rozhraní.</span></div>
+<div><b>Zabudování</b><span>Prohlášení označí výrobce i zařízení, vymezí splněné požadavky a závazek poskytnout podklady orgánům na odůvodněnou žádost. Uvede podmínku pro uvedení do provozu.</span></div>
+</div>
+
+<div class="box example" data-t="Pohonná jednotka v podavači"><p>Integrátor převezme pohonnou jednotku určenou k zabudování. Podle montážních podmínek ji začlení, vyřeší přístup k pohyblivým částem a ověří bezpečnost výsledného stroje.</p></div>
+<ul class="take"><li>Odliš prohlášení o zabudování od prohlášení o shodě hotového stroje.</li><li>Do provozu může zařízení až v rámci výsledného stroje po prohlášení jeho shody.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-28">← 28. otázka</a><a href="#otazky">Seznam otázek</a><a href="#otazka-30">30. otázka →</a></div>
+</div>
+</section>
+
+<section id="otazka-30" class="band exam-question" data-req="0">
+<div class="in">
+<h2><span class="exam-title" data-no-gloss>30. otázka</span> <span class="exam-prompt">Kdy vzniká soubor strojů, kdo je výrobcem a jak posoudit integraci nebo změnu?</span></h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> U souboru strojů hledej <b>společný účel, přímé funkční vazby ovlivňující bezpečnost a společné řízení</b>. Rozhoduje, jak stroje spolupracují a jak se porucha nebo zastavení jedné části projeví u ostatních.</div>
+<h3 id="soubor">Kdy z více strojů vznikne soubor</h3>
+<p>Hledej společný výrobní účel, přímou funkční vazbu s dopadem na bezpečnost a společné řízení. Stroje stojící vedle sebe mohou zůstat samostatné. U propojené linky výrobce celku, obvykle integrátor, posoudí i předávací místa, vazby režimů, rozsah zastavení a podmínky restartu. Při integraci pro vlastní potřebu může tuto roli převzít provozovatel.</p>
+<div class="box example" data-t="Nový dopravník u baličky"><p>Po otevření krytu balička stojí, ale přísun dál tlačí krabice do rukou obsluhy. Zmapuj dosah ruky i pohyb materiálu, rozšiř ochrannou funkci na zdroj nebezpečí a ověř zastavení i opětovné spuštění. Při změně části linky dolož, kam až její vliv sahá.</p></div>
+
+<h3>Jaký rozsah má změna linky?</h3>
+
+<div class="lvl">
+<div><b>Samostatné stroje</b><span>Dva stroje stojí v hale vedle sebe a výrobky mezi nimi přenáší obsluha. Samotné sousedství neprokazuje vznik souboru.</span></div>
+<div><b>Nová integrace</b><span>Při automatickém předávání dílů vymez společnou funkci, řízení a nebezpečná rozhraní. Výrobce souboru ověří ochrany a doloží shodu výsledného celku včetně návodu, prohlášení a CE.</span></div>
+<div><b>Změna části</b><span>Po výměně podavače porovnej dosah, rychlost, návaznost povelů a chování při poruše. Pokud se mění bezpečnost sousedních částí, zahrň je do posouzení. Rozsah povinností odvoď z dopadu změny a příslušného právního režimu.</span></div>
+</div>
+<ul class="take"><li>Urči hranice souboru, odpovědnou osobu a rizika na rozhraních.</li><li>Při změně dolož, které části ovlivní, a zopakuj ověření dotčených funkcí.</li></ul>
+<div class="exam-links" data-no-search><a href="#otazka-29">← 29. otázka</a><a href="#otazky">Seznam otázek</a><a href="#software">Bezpečnostní PLC →</a></div>
+</div>
+</section>
+<section id="software" class="band" data-req="0">
+<div class="in">
+<h2>Bezpečnostní PLC rozlišuje zastavení a poruchu vstupu</h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Když při otevření dveří rozepne první kontakt, musí logika v tomto příkladu odebrat povolení k pohybu. Teprve podle druhého kontaktu pozná, zda má navíc ohlásit <b>poruchu kanálu</b>.</div>
+
+<h3>Co kontrolovat u dveřního spínače</h3>
+<div class="lvl">
+<div><b>Zadání</b><span><b>Chování dveří.</b> Co se má stát po otevření a za jakých podmínek se smí obnovit chod?</span></div>
+<div><b>Vstupy</b><span><b>Platnost a shoda kanálů.</b> Rozepnuly oba kontakty v povoleném intervalu? Odpovídá zpětná vazba povelu?</span></div>
+<div><b>Verze</b><span><b>Identita programu.</b> Jak poznáme, že v PLC běží právě ověřená konfigurace?</span></div>
+</div>
+<h3 id="vrstvy">Co mění programátor</h3>
+<div class="proc">
+<div class="card"><h4>Firmware</h4><p>Vestavěný software poskytuje prostředí řídicí jednotky. Při aktualizaci ověř kompatibilitu s konkrétní aplikací.</p></div>
+<div class="card"><h4>Aplikace</h4><p>Programátor propojí vstupy, logiku režimů a výstupy podle specifikace SRS. V ní najdeš i požadavky na reakci při chybě.</p></div>
+<div class="card"><h4>Parametry</h4><p>Změnou meze otáček lze změnit bezpečnostní funkci bez úpravy programu. Proto kontroluj oprávnění, jednotku, rozsah i hodnotu přečtenou zpět z cíle.</p></div>
+</div>
+<details><summary>Kdy stačí relé a co přidá bezpečnostní PLC?</summary><div><p>Pro jednu jednoduchou vazbu mezi tlačítkem a stykači se dobře kontroluje pevné zapojení relé. U více zón se společnými pohony a několika režimy usnadní bezpečnostní PLC členění programu a diagnostiku. Pro každou zónu stále potřebuješ určit reakci na ztrátu komunikace a ověřit čas celého řetězce.</p>
+<p>V prostředí s omezenou variabilitou (LVL) skládáš předem vymezené funkce. Jazyk s plnou variabilitou (FVL) dovoluje vytvářet obecné algoritmy. Při volbě posuzuj i povolenou podmnožinu jazyka, nástroje a knihovny. Schválený blok s nesprávnými vazbami může plnit úplně jinou funkci.</p></div></details>
+<h3 id="nesouhlas">Jak číst dva kanály</h3>
+<p>Uvažuj dva ekvivalentní vstupy A a B. Jednička znamená zavřený kryt. V časovém diagramu je každý dílek 10 ms a povolení padá s prvním rozepnutím. Diagnostika v modelu ohlásí chybu po 30 ms trvajícího nesouladu.</p>
+<div class="dia" data-wave='{"alt":"Krátký nesoulad při běžném otevření a trvalý nesoulad při poruše","cell":22,"labelW":82,"signals":[{"name":"A","d":"11000111100000"},{"name":"B","d":"11100111111111"},{"name":"Reset","d":"00000001000000","c":4},{"name":"Povolení","d":"11000001100000","c":2},{"name":"Porucha","d":"00000000000011","c":3}]}'></div>
+<p>Při prvním otevření B následuje za 10 ms. Po zavření přichází v sedmdesáté milisekundě samostatný reset. Při druhém otevření zůstává B v jedničce. Povolení zanikne dřív, než se rozsvítí porucha. Diagram ukazuje logické signály, mechanika má ještě vlastní <a href="#vzdalenost">doběh</a>.</p>
+<details><summary>Jak odlišit vstupní diagnostiku od kontroly stykačů?</summary><div><p>V příkladu GuardLogix sleduje instrukce DCS platnost dat, zvolenou vazbu kanálů a dobu nesouladu. U komplementární dvojice čeká opačné hodnoty. Ujasni si, zda dvojici vyhodnocuje vstupní modul, nebo program a které informace jsou pak dostupné diagnostice.</p>
+<p>Na výstupu porovnává CROUT povel s odezvou pomocných kontaktů. Při záporné zpětné vazbě má po odpadnutí stykačů a uplynutí povoleného času přijít jednička. Nesouhlas prověř před dalším spuštěním. Samotné nulové bity výstupů nedokazují rozpojení silové cesty.</p></div></details>
+<h3 id="verze">Od změny zadání k nové verzi</h3>
+<ol class="steps"><li>Zapiš změněný požadavek a označ dotčené funkce, režimy i rozhraní.</li><li>Uprav návrh, implementuj změnu a porovnej logiku s požadavkem. Ověř mezní hodnoty, poruchy a návrat napájení.</li><li>Ověř přenos do cílového zařízení. Proveď <a href="#validace">validaci</a> dotčených funkcí i regresní zkoušky souvisejících vazeb.</li><li>Propoj protokol s identifikátorem sestavy. U GuardLogix lze zaznamenat Safety Signature, která identifikuje obsah bezpečnostní úlohy v dané konfiguraci. Shoda podpisu sama nevypovídá o kvalitě zkoušek.</li></ol>
+<ul class="take"><li>Čas na rozpoznání neshody a dobu zastavení sleduj odděleně.</li><li>Ke změně parametru dohledávej stejné souvislosti jako ke změně logiky.</li><li>Kontroluj celý řetězec až po zpětnou vazbu z akčního členu.</li></ul>
+</div>
+</section>
+
+<section id="validace" class="band" data-req="0">
+<div class="in">
+<h2>Validace prověřuje chování celého stroje</h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Výpočet PL může vyjít správně i u stroje, který se po zavření dveří sám rozjede. Při validaci porovnej <b>skutečnou reakci stroje s požadavky</b> ve všech pracovních režimech.</div>
+
+<h3>Jak ověřit splnění požadavku</h3>
+<div class="proc">
+<div class="card"><h4>Verifikace</h4><p>Splňuje výsledek konkrétního kroku jeho vstupní požadavky?</p></div>
+<div class="card"><h4>Validace</h4><p>Plní realizovaná funkce v zamýšleném použití svou bezpečnostní úlohu?</p></div>
+<div class="card"><h4>Podklady</h4><p>Rizika, specifikace, zapojení, výpočty, verze softwaru a výsledky zkoušek.</p></div>
+</div>
+<h3 id="plan-zkousek">Nejdřív urči, co znamená „vyhovuje“</h3>
+<p>U zakládací stanice požaduje specifikace po narušení ochranného pole zastavení nejpozději za 320 ms. Po uvolnění pole má obsluha zvlášť potvrdit reset a zvlášť zadat start. Čas je zvolený pro tento příklad.</p>
+<ol class="steps">
+<li><b>Prověř zadání.</b> Popisuje i seřizování, výpadek napájení a člověka uvnitř buňky? Neúplný požadavek lze naprogramovat přesně a přesto špatně.</li>
+<li><b>Analyzuj návrh.</b> Přiřaď vstupy a výstupy ke schématu. Projdi příčiny poruch, diagnostiku, výpočet PL a rozpočet času od snímače po mechaniku.</li>
+<li><b>Naplánuj zkoušky.</b> Urči výchozí stav, podnět, očekávanou reakci a postup měření. Pokryj všechny pracovní režimy a předvídatelné odchylky včetně chybných signálů. Zkoušky doplňují analýzu.</li>
+<li><b>Porovnej a zaznamenej.</b> Uveď sestavu, verzi, osobu, podmínky, postup, přístroje, skutečný výsledek a závěr. Odchylku po opravě znovu prověř.</li>
+</ol>
+<div class="box example" data-t="Tři pozorování z jedné zkoušky">
+<p>Stanice zastavila za 294 ms, po uvolnění pole zůstala stát a při stisku resetu zahájila cyklus. Které požadavky splnila?</p>
+<details><summary>Vyhodnotit jednotlivé kroky</summary><div><p>Naměřený čas při této zkoušce leží o 26 ms pod mezí. Uvolnění pole také dopadlo správně. Třetí krok selhal, protože reset spustil pohyb bez povelu start. Funkci nelze přijmout. Ani čas z jednoho měření ještě nepokrývá nejhorší provozní podmínky a nejistotu měření.</p></div></details></div>
+<details><summary>Jak odůvodnit vyloučení závady?</summary><div><p>Uvažuj zkrat mezi vodiči dvou kanálů. Nejdřív popiš následek a možnosti detekce. Pokud chceš konkrétní závadu při analýze vyloučit, musíš doložit použitelné podmínky pro dané vedení a skutečné provedení po celou uvažovanou dobu. Samotná nízká četnost nebo fakt, že se závada při zkoušce neobjevila, nestačí.</p>
+<p>V přílohách ISO 13849-2 hledej podle technologie základní i osvědčené bezpečnostní zásady, seznamy závad a podmínky jejich vyloučení. Například u elektrické části zkoumej ochranu vedení před poškozením a u stykačů vhodnost kontaktů pro zpětnou vazbu.</p></div></details>
+<h3 id="odpovednost">Kdo potvrdí výsledek po změně?</h3>
+<p>Management funkční bezpečnosti (FSM) spojuje postupy, odpovědnosti, odbornou způsobilost, audity a řízení změn. Kontrolu svěř člověku s potřebnou odborností a nezávislostí na posuzovaném návrhu. Takovou roli může plnit i jiný člen organizace.</p>
+<p>Po výměně brzdy vyhledej všechny funkce závislé na době zastavení, přepočítej dotčené <a href="#vzdalenost">vzdálenosti</a> a naplánuj odpovídající ověření. Ulož důvod změny, výsledky a schválenou verzi. Auditor pak může dohledat cestu od rizika přes požadavek k výsledku.</p>
+<ul class="take"><li>Každý požadavek potřebuje předem dané kritérium a dohledatelný důkaz.</li><li>Úspěšný výpočet nezaručuje správnou reakci stroje.</li><li>Po změně sleduj také vazby na ostatní funkce.</li></ul>
+</div>
+</section>
+
+<section id="zabezpeceni" class="band" data-req="0">
+<div class="in">
+<h2>Zabezpečení chrání i nastavení bezpečnostních funkcí</h2>
+<div class="big idea"><b class="k">Hlavní myšlenka.</b> Při seřizování robota chrání člověka mimo jiné omezená rychlost. Změna jediné hodnoty může tuto ochranu znehodnotit. Sleduj <b>kdo smí měnit parametry, co se změnilo a jak se ověřil výsledek</b>.</div>
+
+<h3>Co prověřit při změně rychlosti robota</h3>
+<div class="lvl">
+<div><b>Safety</b><span><b>Následky pohybu.</b> Jak může robot poranit člověka a která funkce tomu má zabránit?</span></div>
+<div><b>Security</b><span><b>Přístup k nastavení.</b> Která rozhraní dovolují měnit mez rychlosti a kdo k nim má přístup?</span></div>
+<div><b>Integrita</b><span><b>Správnost uložených dat.</b> Odpovídá hodnota v pohonu schválené konfiguraci konkrétního robota?</span></div>
+</div>
+<h3 id="rozhrani">Od nebezpečí k rozhraní</h3>
+<ol class="steps">
+<li>Vyjdi z <a href="#rizika">posouzení rizik</a>. V režimu seřizování závisí omezení pohybu na správné hodnotě rychlosti a jejích jednotkách.</li>
+<li>Sepiš cesty k této hodnotě. Zvaž místní panel, servisní počítač, síťové spojení i obnovu ze zálohy. U každé cesty odliš čtení od zápisu a popiš, kdo ji používá.</li>
+<li>Odděl provozní a servisní role, omez přenosy mezi síťovými zónami a před přijetím hodnoty ověř původ, rozsah i jednotku. Při ztrátě komunikace požaduj reakci popsanou ve specifikaci funkce.</li>
+<li>Po zásahu porovnej skutečnou hodnotu se schválenou, prověř dotčené funkce a ulož záznam o změně. Chybná záloha může obsahovat platná data pro jinou sestavu.</li>
+</ol>
+<div class="box example" data-t="Servisní účet má oprávnění">
+<p>Autorizovaný technik nahraje konfiguraci sousední linky. Přihlášení i přenos proběhnou správně. Která kontrola ještě chybí?</p>
+<details><summary>Rozlišit identitu a správnost dat</summary><div><p>Ověření identity (autentizace) říká, kdo se přihlásil. Kontrola oprávnění (autorizace) určuje povolené operace. Teprve porovnání identifikace cíle, verze a hodnot s dokumentací odhalí záměnu. Záznam zásahu pomůže zpětně určit, které funkce potřebují nové ověření.</p></div></details></div>
+<details><summary>Jak spolu souvisejí předpisy, IEC 62443 a EN 50742?</summary><div><p>Bod 1.1.9 přílohy III nařízení (EU) 2023/1230 řeší ochranu před narušením. Týká se připojení zařízení, ochrany relevantního hardwaru, softwaru a dat před náhodnými i úmyslnými zásahy a uchování důkazů o zásazích. Časovou působnost najdeš v <a href="#predpisy">přehledu předpisů</a>.</p>
+<p>Pro orientaci v IEC 62443 si polož sedm otázek. Koho systém identifikuje a ověří? Co mu dovolí? Jak chrání integritu systému a důvěrnost dat? Kudy smějí data proudit? Jak rychle reaguje na události? Zůstanou dostupné potřebné zdroje?</p>
+<p>V rámci EN 50742 rozliš dvě cesty. Cesta A používá vlastní procesní a technické požadavky. Cesta B navazuje na již použitá opatření řady IEC 62443 a dokládá, které požadavky pokrývají. Model SRSL vztahuje požadavky na zabezpečení k rozhraní ovlivňujícímu funkci. Zohledňuje dostupnost rozhraní a schopnosti potřebné k zásahu. Číslo SRSL nelze přímo převést na <a href="#sil">SIL</a>.</p></div></details>
+<ul class="take"><li>Začni konkrétním následkem pro člověka a najdi data, na nichž závisí ochrana.</li><li>Prověř i legitimní servisní zásahy a obnovu ze zálohy.</li><li>Rozlišuj prevenci změny, její detekci a dohledání původu.</li></ul>
+</div>
+</section>
+
+<section id="kviz" class="band">
+<div class="in">
+<h2>Kartičky na opakování</h2>
+<p>Zkus odpovědět nahlas, pak odkryj. Co umíš, označ „Umím“ – karta zešedne (pamatuje se v tomto prohlížeči).</p>
+<div class="qf" id="qf" role="group" aria-label="Filtr témat"></div>
+<p class="src" id="qStat"></p>
+<div id="cards"></div>
+</div>
+</section>
+
+<footer class="band" style="border-top:1px solid var(--line)"><div class="in">
+<details data-no-search><summary>Zdroje a rozsah učiva</summary><div class="src">
+<p>FEKT VUT, Funkční bezpečnost v průmyslové automatizaci, 2026/27. Hodnocení vychází ze sylabu a úvodu do kurzu. Okruhy odpovídají seznamu 30 otázek vyučujících. Procvičování vychází také z témat zápočtu 2022 a příprav z roku 2026.</p>
+<ul>
+<li><b>Shoda, rizika a provoz.</b> Legislativa, Posouzení rizik a snižování rizika, Praktický postup, Dokumentace strojních zařízení a Legislativa pro používané stroje. ISO 12100, směrnice 2006/42/ES a 2009/104/ES, nařízení (EU) 2023/1230 a NV č. 378/2001 Sb.</li>
+<li><b>Bezpečnostní funkce.</b> R. Štohl, Bezpečnostní funkce a ČSN EN ISO 13849-1, ČSN EN 62061. Cvičení s nouzovým zastavením a nástrojem SISTEMA. ISO 13850, 13855, 13857, 14119 a 14120. IFA Report 1/2025, ABB Machinery Safety AN00209.</li>
+<li><b>Elektro a software.</b> Elektrická zařízení strojů, Programování bezpečnostních funkcí v safety PLC a Ověřování a management funkční bezpečnosti. EN 60204-1, ISO 13849-2, směrnice 2014/30/EU a 2014/35/EU, Rockwell Automation SAFETY-AT099A.</li>
+<li><b>Zabezpečení.</b> R. Foukal, Overview of Cyber Security &amp; Regulations in EU. ISA/IEC 62443 a ochrana podle přílohy III nařízení (EU) 2023/1230.</li>
+</ul></div></details>
+<p class="src">Studijní pomůcka vytvořená z podkladů k předmětu MPC-SAB. Příklady slouží k výuce. U konkrétního stroje vycházej z posouzení rizik, platného znění předpisů a norem a dokumentace výrobce.</p></div></footer>
+
+<!-- components (math, code, plots, simulations) – before the subject's guide.js and before the glossary -->
 <script src="../../engine/content.js"></script>
 <script src="../../engine/plot.js"></script>
 <script src="../../engine/sim.js"></script>
