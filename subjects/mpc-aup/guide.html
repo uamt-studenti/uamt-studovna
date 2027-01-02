@@ -836,17 +836,39 @@ nav.sec a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-s
 .nf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 #nfOut table{font-size:14px;margin:8px 0}#nfOut td,#nfOut th{padding:5px 7px}#nfOut h5{margin:12px 0 2px;font-size:14px;color:var(--sl)}
 .bad{background:var(--hi)}
+.dbt{font-size:14px;margin:4px 0 10px;table-layout:fixed}.dbt caption{text-align:left;font-weight:600;font-size:13px;color:var(--mut);padding:0 0 3px}
+.dbt th,.dbt td{padding:5px 7px;overflow-wrap:anywhere}.dbt td.nul{color:var(--warn);font-weight:700}
+.dbt tr.gone td{text-decoration:line-through;color:var(--mut);background:var(--bad)}.dbt tr.pickd td{background:var(--hi)}
+.dbv{min-height:3.2em}#delBtn{min-width:12.5em}#joinSt{min-height:3.2em;margin:.6em 0}
+.rc .cnt{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 8px}.rc ol{list-style:none;margin:0;padding:0}
+.rc li{border-left:3px solid var(--line);padding:6px 10px;margin:4px 0;color:var(--mut)}.rc li.past{color:var(--ink)}.rc li.now{color:var(--ink);border-color:var(--acc);background:var(--hi)}
+.rc .end{min-height:2em;margin:8px 0 0}#raceBar button:first-child{width:48px}
+#bpt{min-width:560px}#bpt .nd rect{fill:var(--bg);stroke:var(--mut)}#bpt .nd.on rect{stroke:var(--acc);stroke-width:2.5}#bpt .nd.on .hit{fill:var(--acc)}#bpt .nd.on .hit+text{fill:var(--on-acc);font-weight:700}
+#bpt .ed{stroke:var(--mut);stroke-width:1.2;fill:none}#bpt .ed.on{stroke:var(--acc);stroke-width:3}#bpt text{fill:var(--ink);font-size:13px}#bpt text.m{fill:var(--mut);font-size:12px}
 </style>
 <section id="db" class="band" data-req="0">
 <div class="in">
-<div class="sh"><span class="noreq">Mimo penzum, ale ve zkouškových otázkách</span><span class="src">Zdroj: slajdy Databázové systémy (2025)</span></div>
+<div class="sh"><span class="noreq">Mimo penzum, ale ve zkouškových otázkách</span><span class="src">Zdroj: slajdy Databázové systémy (2025). Doplněno mimo přednášku: NULL v podmínkách, zámky, SQL injection, databáze ve výrobě (dokumentace PostgreSQL a InfluxDB, OWASP).</span></div>
 <h2>Databáze: SŘBD, ER diagram a normální formy</h2>
 <div class="big"><b class="k">Hlavní myšlenka.</b> Dřív si každý program ukládal data do vlastních souborů: duplicity, nekonzistence, každá změna struktury = přepsat programy. <b>SŘBD</b> (DBMS) se postaví mezi aplikace a disk, hlídá integritu, souběh a transakce a dává <b>datovou nezávislost</b>. Data navrhujeme ve 3 krocích (konceptuální → logický → fyzický model) a <b>normalizací</b> odstraníme redundanci.</div>
 <div class="g3">
 <div class="card"><h4>SŘBD (DBMS)</h4><p>Specializovaný software pro efektivní a bezpečný provoz databáze: prostředník mezi aplikacemi a daty na disku. Garantuje správnost dat, víceuživatelský přístup, odstíní programátora od práce se soubory, optimalizuje dotazy, zotavuje z chyb (rollback, žurnál).</p></div>
 <div class="card"><h4>Jazyky SQL</h4><ul><li><b>DDL</b> – definice struktur: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code></li><li><b>DML/DQL</b> – data: <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></li><li><b>DCL</b> – práva: <code>GRANT</code>, <code>REVOKE</code></li><li><b>TCL</b> – transakce: <code>COMMIT</code>, <code>ROLLBACK</code></li></ul></div>
-<div class="card"><h4>Charakteristika dat v DB</h4><ul><li><b>perzistence</b> – přežijí konec aplikace</li><li><b>integrita</b> – referenční (FK), doménová (datum narození ne v budoucnu)</li><li><b>minimální redundance</b> – fakt právě jednou</li><li><b>sdílení a souběh</b>, <b>bezpečnost</b></li><li><b>datová nezávislost</b> – fyzická (jiný disk, index) i logická (nový sloupec, VIEW)</li><li><b>ACID</b>: atomicita, konzistence, izolace, trvalost</li></ul></div>
+<div class="card"><h4>Charakteristika dat v DB</h4><ul><li><b>perzistence</b> – přežijí konec aplikace</li><li><b>integrita</b> – referenční (FK), doménová (datum narození ne v budoucnu)</li><li><b>minimální redundance</b> – fakt právě jednou</li><li><b>sdílení a souběh</b>, <b>bezpečnost</b></li><li><b>datová nezávislost</b> – fyzická (jiný disk, index) i logická (nový sloupec, VIEW)</li><li><b>transakce</b> s vlastnostmi <a href="#acid">ACID</a></li></ul></div>
 </div>
+<h3 id="klice">Klíče: jak řádek poznat a jak se na něj odkázat</h3>
+<p>Dva zákazníci se jmenují Jan Novák. Komu patří objednávka? Jméno nestačí, každý řádek potřebuje něco, co má jen on. To je <b>primární klíč</b> (PK): nesmí se opakovat, nesmí chybět a neměl by se měnit, protože se na něj odkazují ostatní tabulky.</p>
+<table class="stack"><thead><tr><th>Typ klíče</th><th>Co to je</th><th>Příklad</th><th>Na co myslet</th></tr></thead><tbody>
+<tr><td data-l="Typ klíče"><b>Přirozený</b></td><td data-l="Co to je">údaj, který existuje i mimo databázi</td><td data-l="Příklad">IČO, EAN, katalogové číslo</td><td data-l="Na co myslet">nemáš ho pod kontrolou, může se změnit nebo chybět</td></tr>
+<tr><td data-l="Typ klíče"><b>Umělý</b></td><td data-l="Co to je">číslo, které přidělí databáze</td><td data-l="Příklad">ID 1, 2, 3…, UUID</td><td data-l="Na co myslet">nemění se, ale sám nezabrání dvojímu zadání téhož zákazníka, na to je <code>UNIQUE</code></td></tr>
+<tr><td data-l="Typ klíče"><b>Složený</b></td><td data-l="Co to je">jedinečná je až kombinace sloupců</td><td data-l="Příklad">(číslo objednávky, číslo řádku)</td><td data-l="Na co myslet">hlídej <a href="#nf">2. normální formu</a></td></tr>
+</tbody></table>
+<p><b>Cizí klíč</b> (FK) je sloupec, ve kterém je uložený klíč řádku z jiné tabulky. Objednávka si tak místo jména a adresy pamatuje jen číslo zákazníka. Databáze přitom hlídá, že takový zákazník opravdu existuje. Prázdný (<code>NULL</code>) smí být jen tam, kde je vztah nepovinný.</p>
+<h4 id="ondelete">Co se stane s objednávkami, když smažu zákazníka?</h4>
+<p>Objednávky by odkazovaly na někoho, kdo není. Proto si u cizího klíče předem zvolíš, co má databáze udělat. Tady je Jan Novák smazaný třemi způsoby, tlačítkem ho vrátíš a smažeš znovu.</p>
+<div class="sim-bar"><button type="button" id="delBtn"></button></div>
+<div class="g3" id="delDemo" data-no-gloss style="margin-top:10px"></div>
+<p><b>Jak vybírat:</b> <code>CASCADE</code> tam, kde část bez celku nemá smysl (položky objednávky). <code>RESTRICT</code> tam, kde nesmíš přijít o historii (objednávky zákazníka). <code>SET NULL</code> tam, kde záznam přežije i bez odkazu (objednávka bez obchodního zástupce). V provozu se často nemaže vůbec, řádek se jen označí jako neaktivní.</p>
 <h3>Úrovně databázového modelování</h3>
 <div class="g3">
 <div class="card"><h4>1 Konceptuální</h4><p><b>Co</b> systém eviduje: entity a vztahy „jak tomu rozumí byznys“. Neřeší klíče, typy, normalizaci.</p></div>
@@ -861,9 +883,27 @@ nav.sec a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-s
 </g></svg></div>
 <div><ol><li>Ze zadání vypiš <b>podstatná jména</b> → kandidáti na entity (Zákazník, Objednávka, Produkt).</li><li>Ke každé entitě <b>atributy</b> a <b>primární klíč</b> (PK).</li><li>Vztahy a <b>kardinality</b>: zákazník má N objednávek (1:N); objednávka obsahuje N produktů a produkt je v N objednávkách (<b>M:N</b>).</li><li><b>M:N rozbij vazební entitou</b> (Položka objednávky s množstvím a prodejní cenou v okamžiku nákupu).</li><li>Cizí klíč (FK) patří na stranu „N“.</li><li>Zkontroluj 3. NF.</li></ol><p class="src">Notace „vraní nožka“: jedna čárka = 1, rozvětvení = N, kroužek = nepovinné.</p></div>
 </div>
+<h3 id="anomalie">Proč data vůbec rozdělovat do více tabulek</h3>
+<p>Nejjednodušší by bylo mít všechno v jedné tabulce: na každém řádku objednávka, zákazník i jeho adresa. Jenže stejný údaj je pak zapsaný mnohokrát a dělá potíže při každé práci s daty. Říká se jim <b>anomálie</b>.</p>
+<div class="g3">
+<div class="card"><h4>Při změně</h4><p>Jan Novák se přestěhuje a má 50 objednávek. Opravíš 49 řádků, na jeden zapomeneš a databáze teď tvrdí, že bydlí na dvou místech.</p></div>
+<div class="card"><h4>Při vkládání</h4><p>Nový zákazník ještě nic neobjednal. Nemáš ho kam zapsat, protože řádek bez objednávky neexistuje.</p></div>
+<div class="card"><h4>Při mazání</h4><p>Eva Černá má jedinou objednávku. Zrušíš ji a s ní zmizí i to, že nějaká Eva Černá existuje.</p></div>
+</div>
+<p><b>Normalizace</b> všechny tři odstraní jednou myšlenkou: každý fakt zapiš jen na jedno místo.</p>
 <h3 id="nf">Normalizace krok za krokem (příklad ze slajdů)</h3>
 <div class="nf" id="nfBtns" role="group" aria-label="Normální forma"></div>
 <div id="nfOut" class="card" aria-live="polite"></div>
+<h3 id="join">JOIN: rozdělené tabulky zase spojit</h3>
+<p>Po normalizaci je jméno v jedné tabulce a objednávka v druhé. Na přehled „kdo co objednal“ je potřeba je složit zpátky: <b>JOIN</b> dá k sobě řádky, u kterých se cizí klíč rovná primárnímu. Liší se jen v tom, co udělá s řádkem, který protějšek nemá. Vyber zákazníka a sleduj, kde skončí.</p>
+<div class="nf" id="joinBtns" role="group" aria-label="Zákazník"></div>
+<div id="joinDemo" data-no-gloss><div class="g2" id="joinSrc"></div><div class="g2" id="joinRes" style="margin-top:12px"></div></div>
+<p id="joinSt" aria-live="polite"></p>
+<p><b>INNER JOIN</b> odpovídá na „ukaž objednávky i se jmény“, <b>LEFT JOIN</b> na „ukaž všechny zákazníky a k nim objednávky, pokud nějaké mají“. <code>RIGHT JOIN</code> je totéž zrcadlově a <code>FULL JOIN</code> nechá nespárované řádky z obou stran.</p>
+<div class="box warning" data-t="NULL není nula ani prázdný text"><p><code>NULL</code> znamená „hodnotu neznám“. Porovnání s neznámou hodnotou nemůže vyjít pravda, takže podmínka <code>= NULL</code> nikdy nic nenajde. Správně je <code>IS NULL</code>. Hodí se právě tady, třeba na zákazníky, kteří ještě nic neobjednali:</p>
+<pre><code class="language-sql" data-file="without-orders.sql">SELECT z.Jmeno
+FROM Zakaznik z LEFT JOIN Objednavka o ON o.ZakaznikID = z.ZakaznikID
+WHERE o.ID IS NULL;</code></pre><p class="src">Nad rámec přednášky.</p></div>
 <details><summary>Základní SQL (DDL a DML) na příkladu</summary><div><pre><code class="language-sql" data-file="customers.sql">CREATE TABLE Zakaznik (
   ZakaznikID INT PRIMARY KEY,
   Jmeno      VARCHAR(50) NOT NULL,
@@ -878,7 +918,69 @@ DELETE FROM Zakaznik WHERE ZakaznikID = 1;
 SELECT o.ID, z.Jmeno, SUM(p.Mnozstvi * p.Cena) AS Celkem
 FROM Objednavka o JOIN Zakaznik z ON o.ZakaznikID = z.ZakaznikID
 JOIN Polozka p ON p.ObjID = o.ID
-GROUP BY o.ID, z.Jmeno;</code></pre></div></details>
+GROUP BY o.ID, z.Jmeno;</code></pre>
+<p><b>SQL injection:</b> text od uživatele nikdy nelep přímo do dotazu, mohl by v něm poslat vlastní příkaz. Použij parametr (<code>WHERE Jmeno = ?</code>), databáze ho pak bere vždy jen jako hodnotu. <span class="src">Nad rámec přednášky.</span></p></div></details>
+<h3 id="acid">Transakce: všechno, nebo nic</h3>
+<p>Převádíš 500 Kč. Databáze je odečte z prvního účtu a než je stihne přičíst na druhý, vypadne proud. Peníze by zmizely. <b>Transakce</b> proto spojí víc příkazů do jednoho celku: buď platí všechny (<code>COMMIT</code>), nebo se vrátí stav před nimi (<code>ROLLBACK</code>). Dobrá transakce má čtyři vlastnosti, zkráceně ACID.</p>
+<table class="stack"><thead><tr><th>Vlastnost</th><th>Co slibuje</th><th>Co by se stalo bez ní</th></tr></thead><tbody>
+<tr><td data-l="Vlastnost"><b>A</b> – atomicita</td><td data-l="Co slibuje">proběhne celá, nebo vůbec</td><td data-l="Bez ní">peníze z jednoho účtu odejdou a na druhý nedorazí</td></tr>
+<tr><td data-l="Vlastnost"><b>C</b> – konzistence</td><td data-l="Co slibuje">na konci platí všechna nastavená pravidla</td><td data-l="Bez ní">účet skončí v mínusu, i když to pravidlo <code>CHECK (Zustatek &gt;= 0)</code> zakazuje</td></tr>
+<tr><td data-l="Vlastnost"><b>I</b> – izolace</td><td data-l="Co slibuje">souběžné transakce si nelezou do práce</td><td data-l="Bez ní">poslední kus se prodá dvakrát</td></tr>
+<tr><td data-l="Vlastnost"><b>D</b> – trvalost</td><td data-l="Co slibuje">co je potvrzené, přežije i výpadek</td><td data-l="Bez ní">zákazník má potvrzení, ale objednávka po restartu chybí</td></tr>
+</tbody></table>
+<p>Atomicitu a trvalost zajišťuje <b>žurnál</b> (WAL): databáze změnu nejdřív zapíše do něj a po pádu podle něj nedokončené transakce vrátí a potvrzené obnoví.</p>
+<h4 id="soubeh">Dva zákazníci a poslední kus na skladě</h4>
+<p>Izolace je nejméně samozřejmá, protože chyba vznikne jen při nešťastném načasování. Pusť si stejnou situaci dvakrát vedle sebe.</p>
+<div class="g2" id="race" data-no-gloss></div>
+<div class="sim-bar" id="raceBar"></div>
+<details id="zamek"><summary>Jak se to napíše v SQL</summary><div>
+<p>Samotné <code>BEGIN</code> a <code>COMMIT</code> tady nemusí stačit: při běžném nastavení (třeba v PostgreSQL) si oba pořád mohou přečíst stejnou jedničku. Pomůže jedna ze dvou cest:</p>
+<pre><code class="language-sql" data-file="last-item.sql">-- 1) zamknout řádek už při čtení, druhý počká
+BEGIN;
+SELECT Kusu FROM Sklad WHERE ProduktID = 7 FOR UPDATE;
+UPDATE Sklad SET Kusu = Kusu - 1 WHERE ProduktID = 7;
+COMMIT;
+
+-- 2) kontrolu i odečtení udělat jedním příkazem;
+--    když změní 0 řádků, je vyprodáno
+UPDATE Sklad SET Kusu = Kusu - 1
+WHERE ProduktID = 7 AND Kusu &gt; 0;</code></pre>
+<p class="src">Nad rámec přednášky. Zdroj: dokumentace PostgreSQL, Transaction Isolation.</p></div></details>
+<h3>Když chceš vědět víc</h3>
+<details id="indexy"><summary>Indexy: jak najít řádek bez čtení celé tabulky</summary><div>
+<p>V knize nehledáš pojem stránku po stránce, podíváš se do rejstříku. <b>Index</b> je takový rejstřík: seřazené hodnoty sloupce a u každé odkaz na řádek. Uložený bývá jako <b>B+ strom</b>. V každém uzlu se jen rozhodneš, kterou větví dál. Hýbej hledaným ID:</p>
+<div id="bptCtl"></div>
+<div class="dia" data-no-gloss><svg id="bpt" viewBox="0 0 680 222" width="100%" role="img" aria-label="B+ strom se zvýrazněnou cestou k hledanému ID"></svg></div>
+<p>Ať hledáš cokoli, cesta má vždy tři uzly. Uzel ve skutečnosti pojme stovky větví, takže i na miliony řádků stačí <b>3 až 4 úrovně</b>. Obyčejný binární strom by jich pro 10 milionů řádků měl asi 24 a každá úroveň může znamenat čtení z disku. Listy jsou navíc propojené, takže rozsah (<code>BETWEEN 5 AND 11</code>) najde začátek a dál jen čte doprava.</p>
+<div class="g2"><div class="card"><h4>Kdy index pomůže</h4><ul class="pros"><li>hledání a filtrování (<code>WHERE</code>)</li><li>spojování tabulek přes cizí klíč (<code>JOIN</code>)</li><li>řazení a seskupování (<code>ORDER BY</code>, <code>GROUP BY</code>)</li><li>hlídání jedinečnosti (<code>UNIQUE</code>)</li></ul></div>
+<div class="card"><h4>Co stojí</h4><ul class="cons"><li>zabírá místo</li><li>každý zápis musí upravit i všechny dotčené indexy</li><li>plný uzel se musí rozdělit na dva, hromadné vkládání proto zpomalí nejvíc</li></ul></div></div>
+<p>Primární klíč má index automaticky. Na cizí klíče a sloupce, podle kterých často hledáš, ho přidej. Na všechno ne.</p>
+<pre><code class="language-sql" data-file="index.sql">CREATE INDEX ix_objednavka_zakaznik ON Objednavka (ZakaznikID);</code></pre></div></details>
+<details id="triggery"><summary>Triggery: když se stane tohle, databáze sama udělá tamto</summary><div>
+<p>Někdo změnil teplotu v receptuře a nikdo neví kdy. Kdyby měl změny zapisovat každý program zvlášť, jeden na to zapomene. <b>Trigger</b> je kousek kódu uložený přímo v databázi, který se spustí sám při <code>INSERT</code>, <code>UPDATE</code> nebo <code>DELETE</code>, ať změnu udělal kdokoli.</p>
+<pre><code class="language-sql" data-file="audit-trigger.sql">CREATE TRIGGER zmena_teploty
+AFTER UPDATE ON Receptura
+FOR EACH ROW
+INSERT INTO HistorieZmen (RecepturaID, Stara, Nova, Kdy)
+VALUES (OLD.ID, OLD.Teplota, NEW.Teplota, NOW());</code></pre>
+<ul><li><b>Kdy:</b> <code>BEFORE</code> před zápisem (kontrola), <code>AFTER</code> po něm (záznam změny), <code>INSTEAD OF</code> místo něj (zápis do pohledu).</li><li><b>S čím pracuje:</b> <code>OLD</code> je řádek před změnou, <code>NEW</code> po ní. <code>INSERT</code> má jen <code>NEW</code>, <code>DELETE</code> jen <code>OLD</code>.</li><li><b>Kolikrát:</b> <code>FOR EACH ROW</code> pro každý řádek, <code>FOR EACH STATEMENT</code> jednou za celý příkaz.</li></ul>
+<div class="g2"><div class="card"><h4>Výhody</h4><ul class="pros"><li>spustí se vždy, žádný program na něj nemůže zapomenout</li><li>běží ve stejné transakci jako změna</li></ul></div><div class="card"><h4>Nevýhody</h4><ul class="cons"><li>v kódu aplikace není vidět, chyba se špatně hledá</li><li>trigger může spustit další trigger a zacyklit se</li></ul></div></div>
+<p class="src">Ukázka je v zápisu MySQL, jiné databáze se v syntaxi liší.</p></div></details>
+<details id="db-vyroba"><summary>Databáze ve výrobě: měření v čase a výpadek spojení</summary><div>
+<p class="src">Nad rámec přednášky.</p>
+<h4>Proč měření nepatří do běžné tabulky</h4>
+<p>200 snímačů po 100 ms je 2 000 řádků za sekundu, tedy přes <b>170 milionů za den</b>. Tahle data jsou ale zvláštní: jen přibývají na konci, nikdo je neopravuje a čtou se po úsecích času. Toho využívá <b>historian</b> nebo <b>časová databáze</b> (třeba InfluxDB): zapisuje rychle za sebe, podobné hodnoty zkomprimuje, ze starých dat nechá jen průměry a nejstarší smaže.</p>
+<table class="stack"><thead><tr><th></th><th>Relační databáze</th><th>Historian, časová databáze</th></tr></thead><tbody>
+<tr><td data-l="Oblast"><b>Co tam patří</b></td><td data-l="Relační">zakázky, receptury, šarže, zákazníci</td><td data-l="Časová">teploty, tlaky, průtoky, proudy</td></tr>
+<tr><td data-l="Oblast"><b>Typická otázka</b></td><td data-l="Relační">Ze které šarže je tahle zakázka?</td><td data-l="Časová">Jak se vyvíjela teplota mezi 8:00 a 9:00?</td></tr>
+<tr><td data-l="Oblast"><b>Typický zápis</b></td><td data-l="Relační">méně časté změny, které spolu souvisejí</td><td data-l="Časová">nepřetržitý proud hodnot s časem</td></tr>
+</tbody></table>
+<p>Obě se doplňují: MES v relační databázi najde, kdy šarže běžela, a z historianu si k tomu času vezme průběh teploty.</p>
+<h4>Co když vypadne spojení s databází</h4>
+<p>Stroj běží dál, jen nemá kam zapisovat. Když hodnoty zahodí, v historii zůstane díra. Proto se ukládají do <b>vyrovnávací paměti</b> u stroje a po obnovení spojení se dopošlou (anglicky <i>store and forward</i>).</p>
+<div class="g2" data-no-gloss><div id="sfA"></div><div id="sfB"></div></div>
+<p>Funguje to jen tehdy, když každá hodnota dostane čas <b>v okamžiku měření</b>, ne až při uložení do databáze. A paměť musí vydržet nejdelší výpadek, se kterým počítáš.</p></div></details>
+<ul class="take"><li>Primární klíč řádek pozná, cizí klíč na něj odkazuje a databáze hlídá, aby odkaz někam vedl.</li><li>Každý fakt zapiš jednou. Při čtení tabulky zase spojíš přes JOIN.</li><li>LEFT JOIN nechá i řádky bez protějšku, INNER JOIN je vynechá.</li><li>Transakce proběhne celá, nebo vůbec.</li></ul>
 </div>
 </section>
 

@@ -70,7 +70,12 @@ cards:[
 ['plm',0,'Digitální dvojče.','Virtuální obraz konkrétního fyzického objektu průběžně synchronizovaný daty z provozu; monitorování, prediktivní údržba, optimalizace, what-if.'],
 ['db',0,'DBMS, DDL, DML.','DBMS (SŘBD): software mezi aplikacemi a daty, integrita, souběh, transakce. DDL: CREATE/ALTER/DROP. DML: SELECT/INSERT/UPDATE/DELETE.'],
 ['db',0,'1., 2. a 3. normální forma.','1. NF atomické hodnoty, žádné opakující se skupiny. 2. NF + žádná závislost na části složeného klíče. 3. NF + žádné tranzitivní závislosti mezi neklíčovými atributy.'],
-['db',0,'ACID.','Atomicita (vše nebo nic), konzistence (z platného stavu do platného), izolace (souběžné transakce se neovlivní), trvalost (potvrzené se neztratí).']]
+['db',0,'ACID.','Atomicita (vše nebo nic), konzistence (z platného stavu do platného), izolace (souběžné transakce se neovlivní), trvalost (potvrzené se neztratí).'],
+['db',0,'Přirozený, umělý a složený primární klíč.','Přirozený: skutečný údaj (IČO, EAN). Umělý: číslo přidělené databází (ID, UUID). Složený: jedinečná je až kombinace sloupců (číslo objednávky, číslo řádku). PK se nesmí opakovat ani chybět a neměl by se měnit.'],
+['db',0,'Co udělá CASCADE, RESTRICT a SET NULL při smazání rodiče?','CASCADE smaže i závislé řádky. RESTRICT smazání odmítne, dokud závislé řádky existují. SET NULL řádky nechá, jen jim vyprázdní cizí klíč.'],
+['db',0,'Čím se liší INNER JOIN a LEFT JOIN?','INNER vrátí jen řádky, které mají protějšek v obou tabulkách. LEFT vrátí všechny řádky levé tabulky a kde protějšek chybí, doplní NULL.'],
+['db',0,'Tři anomálie, které odstraní normalizace.','Při změně: stejný údaj je na více řádcích a opraví se jen někde. Při vkládání: nový údaj nejde zapsat bez jiného. Při mazání: se záznamem zmizí i nesouvisející informace.'],
+['db',0,'K čemu je index a co stojí?','Seřazený „rejstřík“ sloupce, obvykle B+ strom se 3 až 4 úrovněmi. Zrychlí hledání, JOIN a řazení. Zabírá místo a zpomaluje zápis, protože se musí upravit i on.']]
 };
 
 /* MPC-AUP – interactive guide widgets (pyramid, calculators, diagrams…) */
@@ -277,5 +282,68 @@ const NF=[['Výchozí stav',()=>tb('',['ID','Datum','Zákazník','Město_PSČ','
 function nf(i){$$('#nfBtns button').forEach((b,k)=>b.classList.toggle('on',k===i));$('#nfOut').innerHTML=NF[i][1]()}
 $('#nfBtns').innerHTML=NF.map(n=>`<button type="button">${n[0]}</button>`).join('');
 $('#nfBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)nf([...b.parentNode.children].indexOf(b))});nf(0);
+
+/* ---------- Database demos: rows are built once, afterwards only classes and cell values change (nothing jumps) ---------- */
+const dbt=(cap,head,rows)=>`<table class="dbt"><caption>${cap}</caption><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(([k,...c])=>`<tr data-k="${k}">${c.map(x=>`<td${x==='NULL'?' class="nul"':''}>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+
+/* deleting a parent row: CASCADE, RESTRICT and SET NULL next to each other */
+{const V=[['CASCADE',true,'Objednávky zmizely s ním.'],['RESTRICT',false,'Databáze smazání odmítla, nic se nezměnilo.'],['SET NULL',true,'Objednávky zůstaly, jen nevíš čí.']];
+ const host=$('#delDemo'),btn=$('#delBtn');let del=true;
+ host.innerHTML=V.map(v=>`<div class="card"><h4>ON DELETE ${v[0]}</h4>${dbt('Zákazník',['ID','Jméno'],[['p1','1','Jan Novák'],['p2','2','Eva Černá']])}${dbt('Objednávka',['ID','ZákazníkID'],[['c1','1001','1'],['c1','1002','1'],['c2','1003','2']])}<p class="dbv" aria-live="polite"></p></div>`).join('');
+ const paint=()=>{btn.textContent=del?'Vrátit Jana zpět':'Smazat Jana Nováka';
+  [...host.children].forEach((c,i)=>{const [n,,txt]=V[i],gone=del&&i!==1;
+   c.querySelector('[data-k=p1]').classList.toggle('gone',gone);
+   c.querySelectorAll('[data-k=c1]').forEach(r=>{r.classList.toggle('gone',del&&n==='CASCADE');const td=r.lastElementChild,nul=del&&n==='SET NULL';td.textContent=nul?'NULL':'1';td.classList.toggle('nul',nul)});
+   c.querySelector('.dbv').textContent=del?txt:'Jan má dvě objednávky, Eva jednu.'})};
+ btn.addEventListener('click',()=>{del=!del;paint()});paint()}
+
+/* INNER and LEFT JOIN next to each other; the chosen customer is highlighted in every table */
+{const C=[['1','Jan Novák'],['2','Eva Černá'],['3','Petr Malý']],O=[['1001','1'],['1002','1'],['1003','2']];
+ const T=['Jan má dvě objednávky, v obou výsledcích je proto dvakrát.','Eva má jednu objednávku, v obou výsledcích je jednou.','Petr ještě nic neobjednal. INNER JOIN ho vynechá, LEFT JOIN ho nechá a místo objednávky doplní NULL.'];
+ const inner=O.map(([o,c])=>[c,C[c-1][1],o]),left=C.flatMap(([c,n])=>{const r=inner.filter(x=>x[0]===c);return r.length?r:[[c,n,'NULL']]});
+ $('#joinSrc').innerHTML='<div>'+dbt('Zákazník',['ID','Jméno'],C.map(c=>[c[0],...c]))+'</div><div>'+dbt('Objednávka',['ID','ZákazníkID'],O.map(o=>[o[1],...o]))+'</div>';
+ $('#joinRes').innerHTML=[['Zákazník INNER JOIN Objednávka',inner],['Zákazník LEFT JOIN Objednávka',left]].map(([n,r])=>`<div class="card"><h4>${n}</h4>${dbt('Výsledek',['Jméno','Objednávka'],r)}</div>`).join('');
+ const B=$('#joinBtns');B.innerHTML=C.map(c=>`<button type="button">${c[1]}</button>`).join('');
+ const sel=i=>{[...B.children].forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i)});$$('#joinDemo tbody tr').forEach(r=>r.classList.toggle('pickd',r.dataset.k===C[i][0]));$('#joinSt').textContent=T[i]};
+ B.addEventListener('click',e=>{const b=e.target.closest('button');if(b)sel([...B.children].indexOf(b))});sel(2)}
+
+/* two buyers and the last item: no lock × row lock, both run on the same clock */
+{const P=[
+  {n:'Bez zámku',ok:false,end:'prodáno 2× totéž',ev:[['Anna přečte: 1 kus',1,0],['Boris přečte: taky 1 kus',1,0],['Anna koupí a zapíše 0',0,1],['Boris koupí a zapíše 0',0,2]]},
+  {n:'Se zámkem řádku',ok:true,end:'prodáno jednou',ev:[['Anna přečte: 1 kus a řádek zamkne',1,0],['Boris chce číst, musí počkat',1,0],['Anna koupí, zapíše 0 a odemkne',0,1],['Boris přečte 0: vyprodáno',0,1]]}];
+ const host=$('#race'),bar=$('#raceBar'),N=4;let k=0,timer=0,vis=true;
+ host.innerHTML=P.map(p=>`<div class="card rc"><h4>${p.n}</h4><p class="cnt"><span>sklad <b class="nv"></b> ks</span><span>prodáno <b class="nv"></b> ks</span></p><ol>${p.ev.map(e=>`<li>${e[0]}</li>`).join('')}</ol><p class="end" aria-live="polite"></p></div>`).join('');
+ const paint=()=>[...host.children].forEach((c,i)=>{const p=P[i],e=k?p.ev[k-1]:[0,1,0],v=c.querySelectorAll('.nv');v[0].textContent=e[1];v[1].textContent=e[2];
+  [...c.querySelectorAll('li')].forEach((l,q)=>{l.classList.toggle('now',q===k-1);l.classList.toggle('past',q<k-1)});
+  c.querySelector('.end').innerHTML=k===N?Studovna.verdict(p.ok,p.end):''});
+ const B=(t,l,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',l);b.title=l;b.onclick=f;bar.appendChild(b);return b};
+ const stop=()=>{clearInterval(timer);timer=0;pb.textContent='▶';pb.title='Spustit';pb.setAttribute('aria-label','Spustit')};
+ const step=()=>{k=k===N?0:k+1;paint()};
+ const pb=B('▶','Spustit',()=>{if(timer)return stop();if(k===N)k=0;step();pb.textContent='❚❚';pb.title='Pozastavit';pb.setAttribute('aria-label','Pozastavit');timer=setInterval(()=>{if(!vis)return;step();if(k===N)stop()},1600)});
+ B('Krok','Krok',()=>{stop();step()});B('↺','Od začátku',()=>{stop();k=0;paint()});
+ if(window.IntersectionObserver)new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting}).observe(host);
+ paint()}
+
+/* B+ tree: 18 keys in 6 linked leaves, the path to the chosen key is highlighted */
+{const W=32,H=28,LY=150,IY=82,leaf=i=>({x:12+i*112,keys:[1,2,3].map(q=>i*3+q)}),cx=(n)=>n.x+n.keys.length*W/2;
+ const root={x:324,y:14,keys:[10]},inn=[{x:140,y:IY,keys:[4,7]},{x:476,y:IY,keys:[13,16]}],lv=[0,1,2,3,4,5].map(i=>({...leaf(i),y:LY}));
+ const nd=(n,id)=>`<g class="nd" data-n="${id}">`+n.keys.map((t,i)=>`<rect data-v="${t}" x="${n.x+i*W}" y="${n.y}" width="${W}" height="${H}"/><text x="${n.x+(i+.5)*W}" y="${n.y+19}" text-anchor="middle">${t}</text>`).join('')+'</g>';
+ const ed=(a,s,b,id)=>`<path class="ed" data-n="${id}" d="M${a.x+s*W} ${a.y+H} L${cx(b)} ${b.y}"/>`;
+ $('#bpt').innerHTML='<defs><marker id="bpa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" fill="var(--mut)"/></marker></defs>'+
+  inn.map((n,i)=>ed(root,i,n,'i'+i)).join('')+lv.map((n,i)=>ed(inn[i/3|0],i%3,n,'l'+i)).join('')+
+  lv.slice(1).map((n,i)=>`<path class="ed" marker-start="url(#bpa)" marker-end="url(#bpa)" d="M${lv[i].x+3*W} ${LY+H/2} H${n.x}"/>`).join('')+
+  nd(root,'r')+inn.map((n,i)=>nd(n,'i'+i)).join('')+lv.map((n,i)=>nd(n,'l'+i)).join('')+
+  '<text class="m" x="12" y="33">rozcestí: méně než 10 vlevo, ostatní vpravo</text><text class="m" x="12" y="206">listy: hodnoty a odkazy na řádky, navzájem propojené</text>';
+ const show=v=>{const l=Math.floor((v-1)/3),on=['r','i'+(l/3|0),'l'+l];$$('#bpt [data-n]').forEach(e=>e.classList.toggle('on',on.includes(e.dataset.n)));$$('#bpt rect').forEach(r=>r.classList.toggle('hit',+r.dataset.v===v&&r.parentNode.dataset.n==='l'+l));
+  /* narrow screens: keep the found leaf in view */
+  const d=$('#bpt').parentNode;if(d.scrollWidth>d.clientWidth)d.scrollLeft=(lv[l].x+48)/680*d.scrollWidth-d.clientWidth/2};
+ const c=Studovna.ui.controls($('#bptCtl'),[{id:'v',label:'Hledané ID',min:1,max:18,step:1,value:8,int:true}],p=>show(Math.round(p.v)));show(c.v)}
+
+/* lost connection: the same record without and with a buffer at the machine */
+Studovna.whenHot($('#sfA'),()=>{const f=t=>62+7*Math.sin(t*.9)+2*Math.sin(t*2.3),seg=(a,b)=>Studovna.linspace(a,b,80).map(t=>[t,f(t)]),A=4,B=6.5;
+ const base={h:210,left:46,x:{label:'t [min]',min:0,max:10,step:2},y:{label:'T [°C]',min:50,max:75,step:5},areas:[{x0:A,x1:B,y0:50,y1:75,c:4}],notes:[{x:(A+B)/2,y:73,text:'výpadek',anchor:'middle'}]};
+ const s=[{data:seg(0,A),c:1,label:'uloženo hned'},{data:seg(B,10),c:1}];
+ Studovna.plot($('#sfA'),{...base,title:'Bez vyrovnávací paměti: díra',legend:true,series:s});
+ Studovna.plot($('#sfB'),{...base,title:'S vyrovnávací pamětí: úplný záznam',legend:true,series:[...s,{data:seg(A,B),c:3,label:'doposláno později'}]})});
 
 }
