@@ -20,19 +20,594 @@
 <h1>Sběr, analýza a zpracování dat</h1>
 <div class="hero">
 <div>
-<p style="font-size:18px">Analýza digitálních signálů v časové a frekvenční oblasti, korelace a konvoluce, diskrétní Fourierova transformace (DFT), rychlé algoritmy FFT, waveletové transformace a digitální filtry FIR/IIR.</p>
-<div class="warn"><b>Zakončení:</b> zápočet a zkouška: počítačová cvičení až 30 b, písemná zkouška až 70 b. Podrobnosti organizace výuky stanoví vyhláška garanta.</div>
-<p class="src">Zdroje: obsah předmětu zatím není zpracovaný – základní údaje vycházejí ze sylabů předmětu MPC-ZPD (FEKT VUT, program MPC-KAM).</p>
+<p style="font-size:18px">Na motoru se objeví vibrace. Je to pravidelný kmit, krátký ráz, nebo chyba měření? Od prvního vzorku až po časově-frekvenční mapu sleduj, co se dá z naměřených dat skutečně vyčíst.</p>
+<div class="warn"><b>Zápočet a zkouška.</b> Za počítačová cvičení získáš až 30 bodů. K zápočtu potřebuješ alespoň 15 bodů a uznaná zadání ze všech hodin. Písemná zkouška je za 70 bodů, minimum je 35.</div>
+<p class="src">Zdroje výkladu a hodnocení · Stanislav Pikula, Penzum znalostí MZPD (verze 1.1, 2018) a přednášky MPC-ZPD (2026, organizace výuky na snímku 6 první přednášky). K výběru příkladů přispěly studentské poznámky ke zkoušce.</p>
 </div>
 <div>
-<div class="card"><h4>Stav příručky</h4><p>Tento předmět je zatím založený jako rozpracovaná kostra. Kapitoly příručky, slovníček i otázky do drillu teprve přibudou.</p></div>
+<h3 id="rozcestnik">Co chceš z měření zjistit?</h3>
+<div class="lvl">
+<div><b>Náčrt</b><span>Jak z grafu poznat původní signál? Procvič si <a href="#kresleni">čtení a kreslení spekter</a>.</span></div>
+<div><b>Vzorky</b><span>Proč se rychlý kmit jeví pomalý? Vyzkoušej <a href="#vzorkovani">vzorkování</a>.</span></div>
+<div><b>Posun</b><span>Kdy dorazila stejná vlna ke druhému snímači? Najdi <a href="#zpozdeni">maximum korelace</a>.</span></div>
+<div><b>Spektrum</b><span>Proč jeden tón obsadí víc čar? Porovnej <a href="#okna">dvě okna</a>.</span></div>
+<div><b>Ráz</b><span>V jakém okamžiku se změnil zvuk? Pomůže ti <a href="#stft">spektrogram</a>.</span></div>
+</div>
 </div>
 </div>
 </div>
 </header>
-<nav class="sec" aria-label="Kapitoly"></nav>
+<nav class="sec" aria-label="Kapitoly">
+<a href="#penzum" class="reql">Penzum</a><a href="#otazky">Okruhy</a>
+<a href="#signaly" class="reql">Signály</a><a href="#rady" class="reql">Časové řady</a>
+<a href="#konvoluce" class="reql">Konvoluce</a><a href="#korelace" class="reql">Korelace</a>
+<a href="#fourier" class="reql">Fourier a FFT</a><a href="#spektrum" class="reql">Spektrální analýza</a>
+<a href="#filtry" class="reql">Filtry</a><a href="#vlnky" class="reql">Vlnky a STFT</a><a href="#kresleni" class="reql">Čtení a kreslení</a><a href="#kviz">Kartičky</a>
+</nav>
 
-<footer class="band" style="border-top:1px solid var(--line)"><div class="in"><p class="src">Studijní pomůcka pro předmět MPC-ZPD (obsah zatím není zpracovaný). Při rozporu mají přednost oficiální podklady a vyhláška garanta.</p></div></footer>
+<section id="penzum" class="band">
+<div class="in">
+<h2>Penzum znalostí</h2>
+<p>Odškrtni si dovednosti, které zvládneš vysvětlit i spočítat. Odkaz vpravo tě zavede k výkladu. Pokrok zůstane uložený v tomto prohlížeči.</p>
+<p class="src">Výběr vychází z osmi kapitol penza z roku 2018. Aktuální požadavky vždy ověř v pokynech vyučujícího.</p>
+<div style="display:flex;gap:12px;align-items:center;margin:10px 0 18px"><div id="reqBar" style="flex:1"><i></i></div><b id="reqTxt">0 / 0</b></div>
+<div class="chk" id="chk"></div>
+</div>
+</section>
+<section id="otazky" class="band">
+<div class="in">
+<h2>Otázky k opakování a odkazy na výklad</h2>
+<p>Otázky rozvíjejí okruhy z penza. Zkus nejdřív odpovědět vlastními slovy a potom si v příslušné kapitole ověř postup.</p>
+<div class="q" id="qList"></div>
+</div>
+</section>
+
+<section id="signaly" class="band" data-req="1">
+<div class="in">
+<div class="sh"><span class="req">Penzum</span><span class="src">Penzum MZPD, kap. 1 · Přednášky 1 a 8 · Poznámky k signálům a vzorkování</span></div>
+<h2>1. Signál a jeho vlastnosti určí, jak měření zaznamenat</h2>
+<div class="big idea"><b class="k">Hlavní myšlenka</b>
+<p>Dvě různě rychlá kmitání mohou v počítači zanechat přesně stejnou řadu čísel. Co ze záznamu vyčteš, záleží už na nastavení měřicího řetězce.</p>
+<dl><dt>Čas</dt><dd>Vzorkování určuje okamžiky měření.</dd>
+<dt>Úroveň</dt><dd>Kvantování přiřazuje každému vzorku jednu z dostupných hodnot.</dd>
+<dt>Pásmo</dt><dd>Filtr před vzorkováním potlačí frekvence, které by zkreslily měření.</dd></dl></div>
+
+<h3 id="deleni">Podle čeho signály rozlišit</h3>
+<p>Na motoru měříš vibrace. V jednom záznamu se může sejít pravidelné kmitání hřídele, krátký ráz i šum snímače. Každou složku lze popsat zvlášť.</p>
+<div class="lvl">
+<div><b>Čas</b><span><b>Spojitý signál</b> \(x(t)\) má hodnotu v každém okamžiku. <b>Diskrétní signál</b> \(x[n]\) popisují hodnoty s celočíselným indexem \(n\).</span></div>
+<div><b>Úrovně</b><span><b>Spojitá amplituda</b> připouští všechny hodnoty z intervalu. <b>Kvantování</b> je zaokrouhlí na zvolené hladiny. Digitální záznam má diskrétní čas i úrovně.</span></div>
+<div><b>Průběh</b><span><b>Deterministický</b> průběh určuje předpis, třeba kosinus. <b>Stochastický</b> průběh popisuješ pomocí pravděpodobnosti. Příkladem je tepelný šum.</span></div>
+<div><b>Rozměr</b><span><b>Skalár</b> stačí pro teplotu ložiska. Tříosý akcelerometr dodá v každém okamžiku <b>vektor</b> tří složek zrychlení.</span></div>
+</div>
+<details id="tvary"><summary>Jak poznat periodu, přechodný děj a impulz</summary><div>
+<p>U periodického signálu najdeš dobu \(T_0>0\), pro kterou vždy platí \(x(t+T_0)=x(t)\). Jsou-li dvě frekvence v iracionálním poměru, součet obou harmonických kmitů společnou periodu nemá. Takový signál je kvaziperiodický.</p>
+<p>Skok představuje trvalou změnu úrovně. Rozdíl dvou časově posunutých skoků vytvoří obdélníkový pulz. Po úderu do konstrukce může následovat přechodný děj v podobě tlumeného kmitání. Ideální diskrétní impulz má jediný nenulový vzorek o hodnotě jedna.</p>
+</div></details>
+
+<h3 id="stacionarita">Co lze zjistit z jediného záznamu</h3>
+<div class="proc">
+<div class="card"><h4>Stacionarita</h4><p>U <b>slabě stacionárního</b> procesu je střední hodnota stálá a souvislost dvou vzorků měřená autokorelací závisí jen na jejich časovém odstupu. Nemění se ani rozptyl. Rozběh motoru s rostoucí amplitudou tuto podmínku poruší.</p></div>
+<div class="card"><h4>Ergodicita</h4><p>U procesu <b>ergodického ve střední hodnotě</b> se časový průměr jedné dlouhé realizace blíží střední hodnotě přes celý soubor realizací. Pro jiné statistiky se ergodicita posuzuje zvlášť.</p></div>
+</div>
+<p>Představ si snímač s náhodným posunutím nuly, které se po zapnutí už nemění. Proces je stacionární, ale z jediného dlouhého měření zjistíš pouze posunutí při tomto zapnutí.</p>
+
+<h3 id="energie">Energie, střední výkon a efektivní hodnota</h3>
+<p>Napětí může za periodu vyjít v průměru nulové, a přesto ohřívat odpor. Proto se při výpočtu výkonu sčítají čtverce hodnot. Pro \(N\) reálných vzorků používáme následující veličiny.</p>
+<div class="lvl">
+<div><b>Průměr</b><span>\(\bar x=\frac1N\sum_{n=0}^{N-1}x[n]\) vyjadřuje stejnosměrnou složku záznamu.</span></div>
+<div><b>Energie</b><span>\(E=\sum_{n=0}^{N-1}|x[n]|^2\) je diskrétní energie záznamu. U spojitého signálu integruješ \(|x(t)|^2\) přes sledovaný interval.</span></div>
+<div><b>Výkon</b><span>\(P=E/N\) je průměr čtverců vzorků. Pro napětí na odporu \(R\) vyděl tento průměr ještě odporem, aby vyšel výkon ve wattech.</span></div>
+<div><b>RMS</b><span><b>Efektivní hodnota</b> \(x_\mathrm{ef}=\sqrt{P}\) má stejnou jednotku jako měřená veličina.</span></div>
+</div>
+<div class="box example" data-t="Střídavé napětí"><p>Pro vzorky \(2,0,-2,0\) ve voltech je průměr nulový. Průměr čtverců je \((4+0+4+0)/4=2\,\mathrm{V^2}\), takže efektivní hodnota je přibližně \(1{,}41\,\mathrm V\).</p></div>
+<p>Co se stane, když budeš měřit déle? Po <b>jediném rázu</b> přibývají už jen nulové vzorky. Energie zůstane stejná a průměrný výkon se blíží nule. U <b>trvalého tónu</b> přidá každá perioda stejnou energii. Celková energie tak roste bez omezení, ale průměrný výkon přes celé periody zůstává stejný.</p>
+<details id="decibely"><summary>Jak vyjádřit poměr v decibelech</summary><div>
+<p>Poměr výkonů vyjádříš jako \(10\log_{10}(P_2/P_1)\) v dB. U napětí měřených na stejném odporu je výkon úměrný druhé mocnině efektivního napětí. Proto použiješ \(20\log_{10}(U_2/U_1)\). Dvojnásobek napětí odpovídá přibližně \(+6\,\mathrm{dB}\).</p>
+</div></details>
+
+<h3 id="retezec">Od snímače k číslům</h3>
+<div class="lvl">
+<div><b>Snímač</b><span>Převede fyzikální veličinu na elektrický signál. Zesílení přizpůsobí jeho rozsah převodníku. Při překročení rozsahu se špičky oříznou.</span></div>
+<div><b>Filtr</b><span>Analogová <b>antialiasingová dolní propust</b> omezí pásmo ještě před odběrem vzorků.</span></div>
+<div><b>Převod</b><span><b>A/D převodník</b> odebere vzorek, kvantuje jej a zakóduje. Při \(b\) bitech má k dispozici \(2^b\) kódů.</span></div>
+<div><b>Záznam</b><span>Spolu s hodnotami ulož jednotku, měřítko a čas mezi vzorky. Bez časové informace neurčíš frekvenci v hertzech.</span></div>
+</div>
+<h3 id="vzorkovani">Vzorkování a aliasing</h3>
+<p>Vzorkovací frekvence \(f_s\) udává počet vzorků za sekundu. Perioda vzorkování je \(T_s=1/f_s\) a pro rovnoměrný odběr platí \(x[n]=x(nT_s)\). Pro signál s pásmem od nuly do \(f_\mathrm{max}\) vol \(f_s>2f_\mathrm{max}\) a ponech rezervu na přechodové pásmo filtru.</p>
+<p>Vzorkováním vznikají kopie spektra s rozestupem \(f_s\). Když se překryjí, vysoká frekvence se může projevit jako nižší. Tomuto jevu se říká <b>aliasing</b>.</p>
+<p>Měň frekvenci kosinusu při pevném vzorkování \(100\,\mathrm{Hz}\). Porovnej vzorky pro \(30\) a \(70\,\mathrm{Hz}\).</p>
+<div id="demo-signaly"></div>
+<p>Oba kosinusy mají ve vzorkovacích okamžicích stejné hodnoty. Složka na \(70\,\mathrm{Hz}\) se tak jeví jako \(100-70=30\,\mathrm{Hz}\). Po převodu už je z těchto vzorků nerozlišíš.</p>
+<ul class="take"><li>Vzorkování omezuje časové rozlišení, kvantování rozlišení úrovní.</li><li>RMS získáš odmocněním průměru čtverců.</li><li>Před vzorkováním omez pásmo analogovým filtrem.</li></ul>
+</div>
+</section>
+
+<section id="rady" class="band" data-req="1">
+<div class="in">
+<div class="sh"><span class="req">Penzum</span><span class="src">Penzum MZPD, kap. 2 · Přednášky 2 a 8 · Poznámky k časovým řadám a náhodným signálům</span></div>
+<h2>2. Časová řada ukáže trend, opakování i nepravidelné změny</h2>
+<div class="big idea"><b class="k">Hlavní myšlenka</b>
+<p>Když odběr stroje každé ráno stoupne, nemusí to znamenat poruchu. Nejprve odděl běžný denní cyklus od dlouhodobé změny.</p>
+<dl><dt>Trend</dt><dd>Jak se mění základní úroveň odběru?</dd>
+<dt>Perioda</dt><dd>Jak dlouho trvá jeden opakující se cyklus?</dd>
+<dt>Reziduum</dt><dd>Kolik z měření zbývá po odečtení odhadu?</dd></dl></div>
+
+<h3 id="rozklad">Druhy řad a rozklad na složky</h3>
+<div class="proc">
+<div class="card"><h4>Okamžiková řada</h4><p>Teplota pece vždy v celou hodinu. Součet dvanácti teplot nevyjadřuje teplotu za směnu.</p></div>
+<div class="card"><h4>Intervalová řada</h4><p>Spotřeba energie v každé hodině. Součet za navazující hodiny dává spotřebu za směnu.</p></div>
+<div class="card"><h4>Odvozená řada</h4><p>Rozdíl dvou sousedních stavů elektroměru udává spotřebu mezi odečty. Dalším příkladem je klouzavý průměr.</p></div>
+</div>
+<p>Označ trend \(T\), periodickou složku \(P\) a zbytek \(R\). O tvaru modelu rozhoduje, jak se s úrovní řady mění velikost výkyvů.</p>
+<div class="lvl">
+<div><b>Součet</b><span><b>Aditivní model</b> \(y=T+P+R\). Zapnutí osvětlení vždy přidá přibližně stejný příkon.</span></div>
+<div><b>Součin</b><span><b>Multiplikativní model</b> \(y=T\cdot P\cdot R\). Spotřeba o víkendu klesá přibližně na polovinu běžné hodnoty.</span></div>
+</div>
+<p>Pokud se v reziduu pravidelně opakuje stejný průběh, model zřejmě některou složku přehlédl.</p>
+
+<h3 id="regrese">Regrese odhaduje trend z jednotlivých měření</h3>
+<p>V časech \(t_i\) měříš hodnoty \(y_i\). Přímka \(\hat y_i=a t_i+b\) má směrnici \(a\) a počáteční hodnotu \(b\). Svislá odchylka měření od přímky je reziduum \(e_i=y_i-\hat y_i\). Metoda nejmenších čtverců hledá takové \(a,b\), aby součet \(\sum_i e_i^2\) byl nejmenší.</p>
+<p>První dvě měření jsou \((0,1)\) a \((1,2)\). Měň poslední hodnotu v čase \(2\) a sleduj, jak se jí přizpůsobí celá přímka.</p>
+<div id="demo-rady"></div>
+<p>Při poslední hodnotě \(3\) leží všechna měření na přímce \(\hat y=t+1\). Jinak se chyba rozdělí mezi body. Velká odchylka má kvůli umocnění silný vliv na výsledek.</p>
+<details id="modely"><summary>Klouzavý průměr, diference a modely AR, MA, ARMA</summary><div>
+<p><b>Klouzavý průměr</b> posledních tří hodnot \((y[n]+y[n-1]+y[n-2])/3\) vyhlazuje krátkodobé výkyvy, ale zpomaluje reakci na změnu. <b>První diference</b> \(y[n]-y[n-1]\) naopak potlačí konstantní posun a zvýrazní rychlé změny i šum.</p>
+<div class="lvl">
+<div><b>AR</b><span>Autoregresní model vysvětluje aktuální hodnotu pomocí minulých hodnot řady a nové náhodné odchylky.</span></div>
+<div><b>MA</b><span>Model klouzavých průměrů kombinuje současnou a minulé náhodné odchylky. Běžné vyhlazení řady výše pracuje přímo s měřeními.</span></div>
+<div><b>ARMA</b><span>Kombinuje obě závislosti. U modelu <b>ARIMA</b> se navíc pracuje s diferencovanou řadou. Písmeno I označuje integraci potřebnou k návratu na původní úroveň.</span></div>
+</div>
+</div></details>
+
+<h3 id="statistika">Poloha, proměnlivost a tvar rozdělení</h3>
+<p>Ze čtyř měření doby odezvy vyšlo \(2,2,4,12\,\mathrm{ms}\). Jak dlouho trvá typická odezva a jak moc se časy liší?</p>
+<div class="proc">
+<div class="card"><h4>Poloha</h4><p><b>Průměr</b> je \(5\,\mathrm{ms}\), <b>medián</b> leží mezi prostředními hodnotami na \(3\,\mathrm{ms}\). Nejčastější hodnota, <b>modus</b>, je \(2\,\mathrm{ms}\). Dlouhá odezva zvedla hlavně průměr.</p></div>
+<div class="card"><h4>Variabilita</h4><p><b>Rozpětí</b> je \(12-2=10\,\mathrm{ms}\). Rozptyl popisuje průměrnou čtvercovou odchylku od průměru. Odmocněním dostaneš <b>směrodatnou odchylku</b> v milisekundách.</p></div>
+<div class="card"><h4>Tvar</h4><p><b>Šikmost</b> zachytí nesouměrnost. Zde dlouhá odezva vede ke kladné šikmosti. <b>Špičatost</b> je citlivá na výskyt hodnot daleko od průměru.</p></div>
+</div>
+<details id="momenty"><summary>Jak odvodit statistiky z momentů a kdy dělit počtem měření minus jedna</summary><div>
+<p>Obecný moment řádu \(r\) je průměr mocnin \(x_i^r\). První moment tedy dává aritmetický průměr. <b>Centrální moment</b> používá odchylky od průměru.</p>
+\[m_r=\frac1N\sum_{i=1}^{N}(x_i-\bar x)^r\]
+<p>Druhý centrální moment je rozptyl popisovaného souboru. V příkladu vyjde \(m_2=(9+9+1+49)/4=17\,\mathrm{ms^2}\). Pro nestranný odhad rozptylu z nezávislého stejně rozděleného výběru s odhadnutým průměrem dělíš součet čtverců \(N-1\).</p>
+<p>Pro \(m_2>0\) je momentová šikmost \(m_3/m_2^{3/2}\) a špičatost \(m_4/m_2^2\). Odečtením trojky od špičatosti vzniká exces, pro normální rozdělení nulový.</p>
+<p>Kvartily \(Q_1,Q_2,Q_3\) odpovídají 25., 50. a 75. percentilu. \(Q_2\) je medián a mezikvartilové rozpětí \(Q_3-Q_1\) popisuje šířku prostřední poloviny dat.</p>
+</div></details>
+<ul class="take"><li>Než hodnoty sečteš, rozliš stav v okamžiku od přírůstku za interval.</li><li>Pravidelnost v reziduu je důvod znovu prověřit model.</li><li>Rozptyl má čtvercovou jednotku, směrodatná odchylka původní.</li></ul>
+</div>
+</section>
+
+<section id="konvoluce" class="band" data-req="1">
+<div class="in">
+<div class="sh"><span class="req">Penzum</span><span class="src">Penzum MZPD, kap. 3 · Přednášky 3 a 4 · Poznámky ke konvoluci</span></div>
+<h2>3. Konvoluce skládá výstup z odezev na jednotlivé vzorky</h2>
+<div class="big idea"><b class="k">Hlavní myšlenka</b>
+<p>Pokud znáš odezvu lineárního časově invariantního systému na jediný impulz, umíš předpovědět jeho odezvu na celou posloupnost.</p>
+<dl><dt>Vstup</dt><dd>Každý vzorek představuje jinak velký a posunutý impulz.</dd>
+<dt>Odezva</dt><dd>Každý impulz vyvolá stejně posunutou a přenásobenou kopii impulzní charakteristiky.</dd>
+<dt>Výstup</dt><dd>V každém okamžiku sečti příspěvky všech kopií.</dd></dl></div>
+
+<h3 id="lti">Proč stačí jedna impulzní charakteristika</h3>
+<p>Zkratka <b>LTI</b> označuje lineární časově invariantní systém. Uvažujeme systém v počátečním klidu.</p>
+<div class="proc">
+<div class="card"><h4>Linearita</h4><p>Vstupy \(x_1,x_2\) vyvolají výstupy \(y_1,y_2\). Kombinace \(a x_1+b x_2\) proto vyvolá \(a y_1+b y_2\). Tomu říkáme superpozice.</p></div>
+<div class="card"><h4>Časová invariance</h4><p>Pošli stejný vstup o pět vzorků později. Výstup se také opozdí o pět vzorků a zachová si tvar i velikost.</p></div>
+</div>
+<p>Diskrétní jednotkový impulz \(\delta[n]\) má v nule hodnotu jedna a jinde nulu. Odezva na něj je <b>impulzní charakteristika</b> \(h[n]\). Vzorek \(x[n]\) přispěje k výstupu v čase \(k\) hodnotou \(x[n]h[k-n]\).</p>
+
+<h3 id="vypocet-konvoluce">Lineární konvoluce krok za krokem</h3>
+<p>Vezmi filtr, který od aktuálního vzorku odečte předchozí. Jeho impulzní charakteristika je \(h=[1,-1]\). Vstup \(x=[1,2,1]\) i filtr začínají na indexu nula a mimo uvedené hodnoty doplňujeme nuly.</p>
+\[y[k]=(x*h)[k]=\sum_n x[n]\,h[k-n]\]
+<p>Pro každý index \(k\) otoč druhou posloupnost v čase, posuň ji o \(k\), v překryvu vynásob dvojice vzorků a sečti součiny.</p>
+<div id="demo-konvoluce"></div>
+<p>Pro \(k=2\) vyjde \(2\cdot(-1)+1\cdot1=-1\). Poslední vstup ještě ovlivní následující okamžik, proto dostaneš čtyři vzorky \(y=[1,1,-1,-1]\). Při délkách \(N\) a \(M\) má úplný výsledek <b>\(N+M-1\) vzorků</b>.</p>
+<details id="vlastnosti-konvoluce"><summary>Proč lze zaměnit pořadí dvou LTI filtrů</summary><div>
+<p>Konvoluce je komutativní, \(x*h=h*x\), a asociativní, \((x*h_1)*h_2=x*(h_1*h_2)\). Dva sériové filtry tedy můžeš sloučit do jednoho s odezvou \(h_1*h_2\) a jejich pořadí výsledek nezmění. Pro součet výstupů rovnoběžných větví platí \(x*(h_1+h_2)=x*h_1+x*h_2\). Jednotkový impulz je neutrální prvek, \(x*\delta=x\).</p>
+</div></details>
+
+<h3 id="periodicka">Proč se konec výsledku někdy přičte k začátku</h3>
+<p>V kmitočtové oblasti reprezentuje signál jeho spektrum. <b>Konvoluci v čase odpovídá násobení spekter</b> po jednotlivých frekvencích. U konečných bloků ale záleží na tom, jak se zachází s jejich okraji.</p>
+<div class="lvl">
+<div><b>Lineární</b><span>Za hranicemi posloupností jsou <b>nuly</b>. Ve výpočtu výše zůstane poslední hodnota \(-1\) na indexu \(3\).</span></div>
+<div><b>Kruhová</b><span>Obě posloupnosti se <b>periodicky opakují</b> po \(L\) vzorcích. Index do \(h\) je \((k-n)\bmod L\). Při \(L=3\) se poslední hodnota přičte k první a vyjde \([0,1,-1]\).</span></div>
+</div>
+<div class="box tip" data-t="Nepřímý výpočet"><p>Pro lineární výsledek doplň oba vstupy nulami na stejnou délku \(L\ge N+M-1\). Spočítej jejich diskrétní Fourierovy transformace (DFT), vynásob odpovídající složky a proveď inverzní DFT. Rychlý algoritmus FFT se vyplatí hlavně pro dlouhé posloupnosti.</p></div>
+<details id="dekonvoluce"><summary>Lze z výstupu obnovit vstup?</summary><div>
+<p>Označ spektra vstupu, filtru a výstupu \(X,H,Y\). Ze vztahu \(Y=XH\) plyne \(X=Y/H\) tam, kde \(H\ne0\). Tento obrácený postup se nazývá dekonvoluce. Pro velmi malé \(|H|\) dělení zesílí i malou chybu měření, při nule danou složku ze samotného výstupu nezískáš.</p>
+</div></details>
+<ul class="take"><li>Impulzní charakteristika popisuje odezvu LTI systému v počátečním klidu.</li><li>Úplná lineární konvoluce má \(N+M-1\) vzorků.</li><li>Součin dvou DFT po zpětné transformaci dává kruhovou konvoluci. Dostatečné doplnění nulami zabrání překryvu.</li></ul>
+</div>
+</section>
+
+<section id="korelace" class="band" data-req="1">
+<div class="in">
+<div class="sh"><span class="req">Penzum</span><span class="src">Penzum MZPD, kap. 4 · Přednášky 8 a 9 · Poznámky ke korelaci a kovarianci</span></div>
+<h2>4. Korelace odhalí časový posun podobných průběhů</h2>
+<div class="big idea"><b class="k">Hlavní myšlenka</b>
+<p>Dva snímače zachytí tentýž ráz v různém čase. Posouvej záznamy vůči sobě a hledej, kde se tvary rázu nejlépe překryjí.</p>
+<dl><dt>Dva signály</dt><dd>Vzájemná korelace pomůže odhadnout zpoždění.</dd>
+<dt>Jeden signál</dt><dd>Autokorelace ukáže, po jaké době se průběh opakuje.</dd>
+<dt>Odchylky</dt><dd>Kovariance porovná kolísání kolem středních hodnot.</dd></dl></div>
+
+<h3 id="zpozdeni">Z posunu ve vzorcích na dobu šíření</h3>
+<p>Pro konečné reálné záznamy \(x,y\) doplněné mimo své meze nulami použijeme nenormovanou vzájemnou korelaci. Při kladném posunu \(k\) porovnáváme vzorek z prvního snímače s pozdějším vzorkem z druhého.</p>
+\[r_{xy}[k]=\sum_n x[n]\,y[n+k]\]
+<p>První snímač zaznamenal \([1,2,1,0,0]\), druhý \([0,0,1,2,1]\). Projdi posuny od \(-4\) do \(4\) a najdi největší součet součinů.</p>
+<div id="demo-korelace"></div>
+<p>Při \(k=2\) dostaneš \(1\cdot1+2\cdot2+1\cdot1=6\). Druhý snímač zachytil ráz o dva vzorky později. Při \(f_s=1000\,\mathrm{Hz}\) je zpoždění \(2/f_s=2\,\mathrm{ms}\). Záměna snímačů obrátí znaménko posunu.</p>
+<div class="proc">
+<div class="card"><h4>Korelace</h4><p>V součinu \(x[n]y[n+k]\) běží oba indexy stejným směrem. Druhý průběh posouváš a hodnotíš podobnost. Pro délky \(N,M\) procházíš posuny od \(-(N-1)\) do \(M-1\), celkem \(N+M-1\) hodnot.</p></div>
+<div class="card"><h4>Konvoluce</h4><p>V součinu \(x[n]h[k-n]\) druhý index při růstu \(n\) klesá. Druhý průběh proto před posunem obracíš. Výsledek popisuje odezvu systému.</p></div>
+</div>
+
+<h3 id="autokorelace">Jak najít periodu v šumu</h3>
+<p>Dosadíš-li za \(y\) stejný signál \(x\), získáš <b>autokorelaci</b>. Pro reálný záznam je sudá, \(r_{xx}[-k]=r_{xx}[k]\). Při nulovém posunu se každý vzorek násobí sám sebou, takže součet je roven energii záznamu a je největší.</p>
+<div class="box example" data-t="Pravidelné rázy"><p>Vedle centrálního maxima se vrcholy opakují po 25 vzorcích. Při vzorkování \(1000\,\mathrm{Hz}\) odpovídá rozestup periodě \(25\,\mathrm{ms}\) a frekvenci \(40\,\mathrm{Hz}\). Samotný vrchol v nule periodu neurčuje.</p></div>
+
+<h3 id="kovariance">Co se změní odečtením střední hodnoty</h3>
+<p>U společně slabě stacionárních reálných procesů používáme místo prostého součtu střední hodnotu součinu. Značíme ji \(\mathrm E\) a střední hodnoty procesů označíme \(\mu_x,\mu_y\).</p>
+<div class="lvl">
+<div><b>Korelace</b><span>\(R_{xy}[k]=\mathrm E\{x[n]y[n+k]\}\) je <b>smíšený moment druhého řádu</b>. Zahrnuje i stálé složky obou signálů.</span></div>
+<div><b>Kovariance</b><span>\(C_{xy}[k]=R_{xy}[k]-\mu_x\mu_y\) je <b>centrální</b> smíšený moment druhého řádu. Stejný výsledek dá porovnání odchylek obou signálů od jejich průměru v celém souboru realizací.</span></div>
+<div><b>V nule</b><span><b>Autokorelace</b> \(R_{xx}[0]\) udává střední kvadrát, tedy normovaný výkon. <b>Autokovariance</b> \(C_{xx}[0]\) je rozptyl \(\sigma_x^2\).</span></div>
+</div>
+<details id="sum-korelace"><summary>Proč má bílý šum ploché výkonové spektrum</summary><div>
+<p>Autokorelace ideálního diskrétního bílého šumu s nulovou střední hodnotou je nulová pro každý nenulový posun. V nule má hodnotu rozptylu. Fourierova transformace této impulzní posloupnosti je konstantní, což odpovídá rovnoměrné výkonové spektrální hustotě. V konečném měření mohou být i mimo nulu malé náhodné vrcholy.</p>
+</div></details>
+
+<h3 id="pearson">Pearsonův koeficient měří sílu lineární závislosti</h3>
+<p>Kovariance závisí na jednotkách. Vyděl ji součinem směrodatných odchylek obou veličin a dostaneš bezrozměrný Pearsonův koeficient. Obě odchylky musejí být nenulové.</p>
+\[\rho=\frac{C_{xy}[0]}{\sigma_x\sigma_y},\qquad -1\le\rho\le1\]
+<p>Hodnota \(+1\) znamená přesnou rostoucí přímku, \(-1\) přesnou klesající přímku. Nula vylučuje lineární souvislost, ale připouští jinou závislost. Například pro vstupy \(-1,0,1\) a výstupy \(1,0,1\) vyjde nula, přestože \(y=x^2\).</p>
+<details id="spearman"><summary>Kdy použít pořadí místo hodnot</summary><div>
+<p>Spearmanův koeficient je Pearsonův koeficient vypočtený z pořadí hodnot. Zachytí i monotónní zakřivenou závislost. Jestliže obě veličiny rostou s teplotou, může jejich společnou změnu vysvětlit právě teplota. Parciální korelací lze posoudit, kolik lineární souvislosti po odstranění jejího lineárního vlivu zbude.</p>
+</div></details>
+<ul class="take"><li>Znaménko zpoždění čti podle pořadí signálů a definice posunu.</li><li>Kovariance odstraňuje vliv středních hodnot. Pearsonův koeficient navíc odstraňuje měřítko.</li><li>Samotná korelace nedokazuje příčinnou souvislost.</li></ul>
+</div>
+</section>
+
+<section id="fourier" class="band" data-req="1">
+<div class="in">
+<div class="sh"><span class="req">Penzum</span><span class="src">Penzum MZPD, kap. 5 · Přednášky 3, 4, 10 a 12 · Poznámky k oboustrannému spektru</span></div>
+<h2>5. Fourierova transformace oddělí frekvence, které v časovém průběhu splývají</h2>
+<div class="big idea"><b class="k">Hlavní myšlenka</b>
+<p>Akcelerometr na motoru měří součet mnoha kmitů. Porovnáním záznamu se sadou jednoduchých vln zjistíš, jak silně je každý kmit zastoupený a jakou má fázi.</p>
+<dl><dt>Frekvence</dt><dd>Kolikrát za sekundu se kmit opakuje.</dd><dt>Amplituda</dt><dd>Jak velká je výchylka této složky od její střední hodnoty.</dd><dt>Fáze</dt><dd>Na kterém místě periody kmit začíná vzhledem ke zvolenému počátku času.</dd></dl></div>
+
+<h3 id="baze">Proč funguje rozklad na harmonické složky</h3>
+<p><b>Báze</b> je sada nezávislých průběhů, z nichž lze složit každý signál v uvažovaném prostoru. Shodu dvou průběhů měří skalární součin. U reálných vzorků vynásobíš odpovídající hodnoty a výsledky sečteš. U komplexních vzorků přitom druhý průběh komplexně sdružíš.</p>
+<div class="lvl">
+<div><b>Kolmost</b><span>V <b>ortogonální bázi</b> má každá dvojice různých prvků nulový skalární součin. Když hledáš jednu složku, ostatní do jejího koeficientu nepřispívají.</span></div>
+<div><b>Norma</b><span>V <b>ortonormální bázi</b> má navíc každý prvek normu jedna. Koeficient dostaneš přímo skalárním součinem, u jiné ortogonální báze ještě dělíš druhou mocninou normy prvku.</span></div>
+<div><b>V praxi</b><span>Vektory \((1,1)\) a \((1,-1)\) jsou kolmé, protože \(1-1=0\). Vydělením každého z nich číslem \(\sqrt{2}\) získáš ortonormální dvojici. Tu využije i <a href="#cwt-dwt">Haarova transformace</a>.</span></div>
+</div>
+<h3 id="dvojice">Fourierova řada a transformace pro různé typy signálu</h3>
+<p>Fourierův rozklad používá komplexní exponenciály. Vztah \(e^{\j\theta}=\cos\theta+\j\sin\theta\) ukazuje, že jediným komplexním koeficientem zachytíš kosinovou i sinovou část kmitu.</p>
+<div class="proc">
+<div class="card"><h4>Fourierova řada</h4><p>Pro periodický průběh s periodou \(T_0\) stačí čáry na celých násobcích základní frekvence \(1/T_0\). Nultý koeficient je průměr za periodu.</p></div>
+<div class="card"><h4>Fourierova transformace</h4><p>U časově omezeného spojitého impulzu počítáš shodu pro plynule se měnící frekvenci \(f\). Výsledkem je spojité spektrum.</p></div>
+<div class="card"><h4>Diskrétní čas</h4><p>Transformace posloupnosti (DTFT) má spojitou frekvenční osu a periodické spektrum. U konečného záznamu vybere diskrétní Fourierova transformace (DFT) rovnoměrně rozložené body tohoto spektra.</p></div>
+</div>
+<details id="integral-ft"><summary>Jak zapsat přímou a zpětnou transformaci</summary><div>
+<p>Pro čas \(t\) v sekundách a frekvenci \(f\) v hertzích platí při obvyklé volbě znamének</p>
+\[X(f)=\int_{-\infty}^{\infty} x(t)e^{-\j 2\pi ft}\,\mathrm{d}t,\]
+\[x(t)=\int_{-\infty}^{\infty} X(f)e^{\j 2\pi ft}\,\mathrm{d}f.\]
+<p>Pokud místo \(f\) použiješ úhlovou frekvenci \(\omega=2\pi f\), zmizí z exponentu faktor \(2\pi\) a před zpětný integrál přibude \(1/(2\pi)\).</p>
+</div></details>
+
+<h3 id="dft">Jak přečíst frekvenci, amplitudu a fázi z DFT</h3>
+<p>Ulož \(N\) vzorků \(x[n]\) při vzorkovací frekvenci \(f_s\). Index \(n\) čísluje vzorky v čase, index \(k\) čísluje frekvenční body neboli biny. Pro běžnou nenormovanou přímou DFT platí</p>
+\[X[k]=\sum_{n=0}^{N-1}x[n]\,e^{-\j 2\pi kn/N}.\]
+<p>Každý bázový průběh vykoná přes blok celý počet period, takže jsou tyto průběhy navzájem kolmé. Blok má dobu \(T=N/f_s\), rozteč binů je \(\Delta f=1/T=f_s/N\) a bin \(k\) odpovídá frekvenci \(k\Delta f\) modulo \(f_s\).</p>
+<p>V ukázce má kosinus amplitudu jedna. Za sekundu pořídíš 64 vzorků. Měň počet celých period za sekundu a sleduj polohu čáry v jednostranném spektru.</p>
+<div id="demo-fourier"></div>
+<p>Každá další perioda v záznamu posune čáru o jeden bin, zde o 1 Hz. Výška zůstává stejná, protože se amplituda kosinu nemění.</p>
+<div class="lvl">
+<div><b>Modul</b><span>Pro \(X[k]=a+\j b\) je velikost \(\sqrt{a^2+b^2}\). V oboustranném spektru vyděl její hodnotu počtem vzorků \(N\).</span></div>
+<div><b>Fáze</b><span>Úhel \(\arg X[k]\) spočítáš funkcí \(\operatorname{atan2}(b,a)\), která rozliší kvadranty. Nulový koeficient nemá určenou fázi.</span></div>
+<div><b>Symetrie</b><span>Biny za polovinou bloku představují záporné frekvence \((k-N)\Delta f\). U reálného signálu tvoří kladná a záporná frekvence sdružený pár. Pro \(1\le k&lt;N\) platí \(X[N-k]=X[k]^*\).</span></div>
+<div><b>Amplituda</b><span>U reálného signálu sečti velikosti obou protějšků na \(2|X[k]|/N\). Stejnosměrnou složku a u sudého \(N\) také bin na \(f_s/2\) ponech bez zdvojení.</span></div>
+</div>
+<div class="box example" data-t="Kontrola měřítka"><p>U 64 vzorků jednotkového kosinu o frekvenci 9 Hz při vzorkování 64 Hz mají biny 9 a 55 velikost 32. Druhý představuje −9 Hz. V jednostranném spektru přečteš na 9 Hz amplitudu \(2\cdot32/64=1\).</p></div>
+
+<details id="oboustranne-spektrum"><summary>Jak načrtnout oboustranné spektrum a co udělá násobení</summary><div>
+<p>Kosinus s amplitudou \(A\) a nulovou počáteční fází má na kladné i záporné frekvenci reálný koeficient \(A/2\). Sinus téže amplitudy má na kladné frekvenci \(-\j A/2\), na záporné \(+\j A/2\). Samotná velikost spektra je proto nerozliší. U harmonických složek s nenulovou počáteční fází se příslušně otočí i komplexní koeficienty.</p>
+<p>Při násobení dvou signálů v čase se jejich spektra konvolvují. Každá dvojice čar přispěje na součet svých frekvencí součinem komplexních koeficientů. Při shodě frekvencí příspěvky sečti.</p>
+<p>Smíchej jednotkové kosiny o frekvencích 3 a 20 Hz. Kombinacemi obou znamének dostaneš čáry na \(\pm17\) a \(\pm23\) Hz, každou s koeficientem \(1/4\). V čase tedy vzniknou dva kosiny s amplitudou \(1/2\). U nenormované DFT odpovídá součinu v čase kruhová konvoluce spekter dělená \(N\).</p>
+<p>Jediný obdélníkový impulz má spektrum tvaru sinc. Periodický symetrický obdélník se střídou 50 % má jen liché harmonické, jejichž amplitudy klesají jako \(1/k\). U symetrického trojúhelníku klesají jako \(1/k^2\). Když u skoku ukončíš řadu po konečném počtu členů, vznikne překmit zvaný <b>Gibbsův jev</b>.</p>
+</div></details>
+
+<h3 id="fft">FFT počítá stejnou DFT s menším počtem operací</h3>
+<p>Přímý výpočet potřebuje řádově \(N^2\) operací. Rychlá Fourierova transformace (FFT) opakovaně využívá menší transformace. Pro \(N=2^m\) stačí algoritmu radix-2 celkem \(m\) stupňů a řádově \(N\log_2 N\) operací.</p>
+<div class="proc">
+<div class="card"><h4>DIT · rozklad v čase</h4><p>Rozděl vstup na vzorky se sudými a lichými indexy. Výsledky obou menších DFT označ \(a,b\). Nejprve druhý otoč komplexním faktorem \(W=e^{-\j 2\pi k/N}\), pak vytvoř dvojici \(a+Wb\) a \(a-Wb\).</p></div>
+<div class="card"><h4>DIF · rozklad ve frekvenci</h4><p>Vezmi dvojici vstupů \(a,b\) vzdálených o polovinu bloku. Spočítej \(a+b\) a \((a-b)W\). Z první větve vzniknou sudé a z druhé liché biny výsledku.</p></div>
+</div>
+<p>Této dvojici výpočtů se říká <b>motýlek</b>. Pro osm vzorků proběhnou tři stupně po čtyřech motýlcích. Při přeuspořádání dat obrácením tří bitů přejde například index \(3=(011)_2\) na \(6=(110)_2\).</p>
+
+<h3 id="hilbert">Kdy použít kosinovou a kdy Hilbertovu transformaci</h3>
+<div class="proc">
+<div class="card"><h4>Diskrétní kosinová transformace (DCT)</h4><p>Promítá blok na reálné kosinové průběhy. U hladce se měnících dat se často většina energie soustředí do několika koeficientů. To využívá komprese obrazu.</p></div>
+<div class="card"><h4>Hilbertova transformace</h4><p>Kladným frekvencím posune fázi o −90°, záporným o +90°. Z kosinu vznikne sinus. Přidáním této části jako imaginární složky získáš analytický signál \(z=x+\j\mathcal H\{x\}\).</p></div>
+</div>
+<p>Analytický signál nemá záporné frekvence. U úzkopásmového kmitu udává \(|z|\) obálku, rozbalený úhel \(\varphi=\arg z\) okamžitou fázi a \(f_i=(\mathrm{d}\varphi/\mathrm{d}t)/(2\pi)\) okamžitou frekvenci. V okolí nulové amplitudy se fáze odhaduje nespolehlivě.</p>
+<ul class="take"><li>Číslo binu převeď na hertzy pomocí délky záznamu.</li><li>U reálného signálu zdvojuj jen čáry, které mají samostatný protějšek.</li><li>DIT a DIF mění pořadí výpočtu. Velikost i fáze výsledných koeficientů se shodují.</li></ul>
+</div>
+</section>
+
+<section id="spektrum" class="band" data-req="1">
+<div class="in">
+<div class="sh"><span class="req">Penzum</span><span class="src">Penzum MZPD, kap. 6 · Přednášky 5, 8, 9 a 10 · Poznámky ke spektrálním oknům a kepstru</span></div>
+<h2>6. Délka měření a volba okna rozhodují, co ve spektru uvidíš</h2>
+<div class="big idea"><b class="k">Hlavní myšlenka</b>
+<p>I čistý kmit může v DFT zabrat mnoho binů. Než začneš hledat další zdroje vibrací, ověř, jak se na výsledku projevil konec záznamu.</p>
+<dl><dt>Doba měření</dt><dd>Delší pozorování pomůže rozlišit dvě blízké frekvence.</dd><dt>Okno</dt><dd>Určuje, jak silně se do spektra promítnou okraje záznamu.</dd><dt>Počet bodů DFT</dt><dd>Určuje hustotu, se kterou spektrum odečítáš.</dd></dl></div>
+
+<h3 id="unik">Únik ve spektru a chyba odečtené amplitudy</h3>
+<p>Když signál zaznamenáš jen po dobu \(T\), násobíš ho v čase obdélníkovým oknem. Spektrum se proto konvolvuje se spektrem okna. Každý tón získá středový vrchol zvaný <b>hlavní lalok</b> a menší postranní vrcholy zvané <b>boční laloky</b>.</p>
+<div class="proc">
+<div class="card"><h4>Koherentní vzorkování</h4><p>Do bloku se vejde celý počet period, tedy \(f_0 T\) je celé číslo. U obdélníkového okna DFT zachytí střed vrcholu a ostatní biny padnou do nul příspěvku daného tónu.</p></div>
+<div class="card"><h4>Únik ve spektru (leakage)</h4><p>Když tón leží mezi biny, odečítáš i nenulové hodnoty kolem vrcholu. Jedna silná složka tak může zakrýt druhou, slabší.</p></div>
+<div class="card"><h4>Ztráta zvlněním (scalloping loss)</h4><p>Nejvyšší odečtený bod mine skutečný vrchol. U běžných oken bývá chyba izolované čáry největší uprostřed mezi biny. Pro obdélníkové okno může amplituda klesnout přibližně na 64 %.</p></div>
+</div>
+
+<h3 id="okna">Které okno zvolit pro konkrétní měření</h3>
+<p>U 64 vzorků kosinu se vzorkovací frekvencí 64 Hz posuň tón z celého počtu hertzů mezi dva biny. Porovnej výšku nejbližší čáry a vzdálenější boční laloky pro obdélníkové a Hannovo okno.</p>
+<div id="demo-spektrum"></div>
+<p>Hannovo okno zeslabí okraje záznamu. Tím omezí vzdálené příspěvky tónu, ale rozšíří jeho hlavní lalok. Sleduj proto současně <b>šířku hlavního laloku</b>, <b>výšku největšího bočního laloku</b> a <b>rychlost poklesu dalších laloků</b>.</p>
+<div class="lvl">
+<div><b>Obdélník</b><span><b>Dva blízké podobně silné tóny.</b> Úzký hlavní lalok usnadní jejich oddělení, výrazné boční laloky ale vadí u velkého rozdílu amplitud.</span></div>
+<div><b>Hann</b><span><b>Obecné měření vibrací.</b> Dobrá volba, když nedokážeš zachytit přesně celý počet period.</span></div>
+<div><b>Blackman</b><span><b>Slabý tón vedle silného.</b> Nízké boční laloky pomohou, pokud je odstup dostatečný vzhledem k šířce hlavního laloku.</span></div>
+<div><b>Flat Top</b><span><b>Přesná amplituda samostatného tónu.</b> Plochý vrchol snižuje ztrátu zvlněním, těsné čáry ale snáze splynou.</span></div>
+</div>
+<details id="zesileni-okna"><summary>Proč po vynásobení oknem korigovat amplitudu</summary><div>
+<p>Koherentní zisk okna \(w[n]\) je průměr jeho hodnot \(G=\frac{1}{N}\sum_n w[n]\). U izolovaného tónu přesně v binu mimo stejnosměrnou složku a Nyquistovu mez dělíš jednostrannou amplitudu z DFT oknovaných dat ještě \(G\). Pro periodické Hannovo okno je \(G=0{,}5\), proto hodnotu zdvojnásobíš. Tato oprava sama neodstraní chybu mezi biny.</p>
+</div></details>
+
+<h3 id="doplneni">Doplnění nulami zpřesní odečet vrcholu</h3>
+<div class="box example" data-t="Stejný záznam, hustší frekvenční osa">
+<p>Snímač dodá 200 vzorků při 100 Hz. Pozorování trvá 2 s, původní krok DFT je 0,5 Hz. Připojíš-li 600 nul, krok 800bodové DFT klesne na \(100/800=0{,}125\unit{Hz}\).</p>
+<p>Tón na 12,25 Hz teď připadne přesně do binu. Hlavní lalok si ale zachová šířku, protože délka měřené části zůstala 2 s. Pro měřítko amplitud dál použij původních 200 vzorků a zisk původního okna.</p>
+</div>
+<p>Pokud potřebuješ oddělit dva blízké tóny, prodluž skutečné měření. Pokud hledáš přesnější polohu jediného vrcholu, pomůže i interpolace z několika sousedních binů.</p>
+
+<h3 id="psd">Výkonová spektrální hustota ukazuje rozložení výkonu šumu</h3>
+<p>U stacionárního náhodného signálu tě často zajímá výkon v celém pásmu. <b>Výkonová spektrální hustota (PSD)</b> vyjadřuje střední kvadrát na jednotku šířky pásma. Pro napětí má jednotku \(\mathrm{V^2/Hz}\). U stacionárního procesu je Fourierovým obrazem autokorelační funkce.</p>
+<p>Pro \(N\) vzorků a obdélníkové okno dává nenormovaná DFT oboustranný odhad zvaný periodogram</p>
+\[\widehat S_{xx}[k]=\frac{|X[k]|^2}{N f_s}.\]
+<p>V jednostranné PSD reálného signálu zdvojnásobíš příspěvky párových binů až <b>po umocnění</b>. Součet hodnot PSD násobených krokem \(\Delta f\) udává střední kvadrát v daném pásmu.</p>
+<div class="box example" data-t="Od hustoty k efektivní hodnotě"><p>V pásmu širokém 25 Hz naměříš přibližně konstantní jednostrannou PSD \(4\unit{mV^2/Hz}\). Plocha pod křivkou je \(100\unit{mV^2}\), takže efektivní hodnota šumu v pásmu je 10 mV.</p></div>
+<details id="welch"><summary>Jak odhad zpřesní Welchova metoda a co znamená barva šumu</summary><div>
+<p>Rozděl záznam na překrývající se úseky, každý vynásob oknem a průměruj získané periodogramy. V každém úseku nahraď ve jmenovateli \(N\) součtem čtverců hodnot okna. Průměrování zmenšuje kolísání odhadu, kratší úseky ale hůře oddělují blízké čáry.</p>
+<p>V pozorovaném pásmu má bílý šum přibližně konstantní PSD, růžový pokles jako \(1/f\) a hnědý jako \(1/f^2\). Barva popisuje spektrum, zatímco například Gaussovo rozdělení popisuje četnost amplitud.</p>
+</div></details>
+
+<h3 id="modulace">Jak přečíst informaci z nosné vlny</h3>
+<p>Nosná je rychlý harmonický kmit o frekvenci \(f_c\). Pomalejší zpráva \(m(t)\) může měnit jeho amplitudu, fázi nebo okamžitou frekvenci. Konstanty \(k_a,k_p,k_f\) určují sílu změny.</p>
+<div class="proc">
+<div class="card"><h4>AM · amplitudová modulace</h4><p>Amplituda nosné je \(A[1+k_a m(t)]\). Při nezáporném obalu ji získáš z modulu analytického signálu. Odečtením stálé složky a přepočtem měřítka obnovíš zprávu.</p></div>
+<div class="card"><h4>PM · fázová modulace</h4><p>Fáze je \(2\pi f_ct+k_p m(t)\). Při demodulaci rozbal skoky fáze o celé otáčky a odečti známou lineární fázi nosné. Zbytek je úměrný zprávě.</p></div>
+<div class="card"><h4>FM · frekvenční modulace</h4><p>Okamžitá frekvence je \(f_c+k_f m(t)\). Získej ji derivací rozbalené fáze podle času a dělením \(2\pi\). Pak odečti nosnou frekvenci.</p></div>
+</div>
+<p>U klasické AM s nosnou 500 Hz a jedním modulačním tónem 15 Hz najdeš vedle nosné dvě postranní čáry na 485 a 515 Hz. Měň frekvenci zprávy při pevné amplitudě nosné 1 V a hloubce modulace 60 %. Sleduj, které čáry se posunou.</p>
+<div id="demo-modulace"></div>
+<p>Odstup každé postranní čáry od nosné ukazuje frekvenci zprávy. Výška každé z nich zůstává na \(0{,}6\cdot 1/2=0{,}3\,\mathrm V\), protože se hloubka modulace nemění.</p>
+
+<h3 id="kepstrum">Kepstrum odhalí pravidelný rozestup čar</h3>
+<p>U převodovky vidíš více skupin čar se stejnou roztečí. K jejímu odhadu můžeš použít <b>kepstrum</b>. Logaritmus zvýrazní i slabší složky a zpětná Fourierova transformace zviditelní opakování ve spektru. Pro výkonové spektrum \(S_{xx}\) používá penzum zápis</p>
+\[c[q]=\mathcal F^{-1}\{\log S_{xx}[k]\}.\]
+<p>Před logaritmováním je třeba ošetřit nuly. Při výpočtu <b>reálného kepstra</b> se také běžně používá \(\log |X[k]|\). Pro \(S_{xx}=|X|^2\) dostaneš z logaritmu výkonu dvojnásobné hodnoty, poloha vrcholů se nezmění. Vodorovná osa kepstra se označuje <b>quefrency</b> a po přepočtu má jednotku času. Rozteč 40 Hz se může projevit vrcholem u \(1/40\unit{s}=25\unit{ms}\). Podobně lze najít zpoždění ozvěny.</p>
+<details id="rady-otacek"><summary>Jak sledovat vibrace při změně otáček</summary><div>
+<p>Řádová analýza přepočítá záznam na stejné úhlové kroky hřídele. Řád je poměr frekvence vibrace k frekvenci otáčení. Při 1 800 otáčkách za minutu se hřídel otočí 30krát za sekundu. Čára na 90 Hz tedy odpovídá třetímu řádu. Po zdvojnásobení otáček se posune na 180 Hz, ale zůstane ve třetím řádu.</p>
+</div></details>
+<ul class="take"><li>Únik rozloží tón mezi více binů. Ztráta zvlněním popisuje chybu výšky odečteného vrcholu.</li><li>Nuly zahustí odečet, delší měření zúží hlavní lalok.</li><li>U šumu sleduj plochu pod PSD. U pravidelně rozmístěných čar sleduj vrcholy kepstra.</li></ul>
+</div>
+</section>
+
+<section id="filtry" class="band" data-req="1">
+<div class="in">
+<div class="sh"><span class="req">Penzum</span><span class="src">Penzum MZPD, kap. 7 · Přednášky 6 a 7 · Poznámky k návrhu filtrů</span></div>
+<h2>7. Filtr mění velikost i časový posun jednotlivých složek</h2>
+<div class="big idea"><b class="k">Hlavní myšlenka</b>
+<p>Teplotu pece můžeš vyhladit průměrováním, ale na prudkou změnu pak údaj zareaguje později. Při návrhu filtru proto sleduj útlum rušení i zpoždění užitečného signálu.</p>
+<dl><dt>Propustné pásmo</dt><dd>Frekvence, které mají projít v dané toleranci.</dd><dt>Nepropustné pásmo</dt><dd>Frekvence, kde potřebuješ alespoň předepsaný útlum.</dd><dt>Přechod</dt><dd>Prostor mezi pásmy, ve kterém se přenos může změnit.</dd></dl></div>
+
+<h3 id="popis-filtru">Jak číst charakteristiku filtru</h3>
+<p>Frekvenční charakteristika je Fourierova transformace impulzní odezvy. Na vodorovnou osu vynes frekvenci od nuly po polovinu vzorkovací frekvence. Na svislé ose je poměr výstupní a vstupní amplitudy ustáleného harmonického kmitu. Hodnota jedna značí průchod beze změny amplitudy, nula úplné potlačení.</p>
+<div class="lvl">
+<div><b>Dolní propust</b><span>Propustí pomalé změny a utlumí rychlé. Používá se k vyhlazení měření.</span></div>
+<div><b>Horní propust</b><span>Potlačí stejnosměrnou složku a pomalý drift. Zvýrazní rychlé změny.</span></div>
+<div><b>Pásmová propust</b><span>Vybere interval mezi dvěma mezemi, například okolí rezonance ložiska.</span></div>
+<div><b>Pásmová zádrž</b><span>Potlačí vybrané pásmo. Úzká zádrž může odstranit rušení ze sítě na 50 Hz.</span></div>
+</div>
+<p>Je-li mez definovaná poklesem o 3 dB, zbývá přibližně \(1/\sqrt{2}\) původní amplitudy a polovina výkonu při stejné impedanci. U filtru se zvlněním může specifikace určit okraj pásma jinou tolerancí.</p>
+<div class="proc">
+<div class="card"><h4>Analogový filtr</h4><p>Pracuje se spojitým signálem. Před převodníkem omezí složky, které by způsobily aliasing. Výsledek závisí i na tolerancích a teplotě součástek.</p></div>
+<div class="card"><h4>Číslicový filtr</h4><p>Pracuje se vzorky. Koeficienty snadno změníš v programu a výpočet zopakuješ. Omezuje ho přesnost čísel, výpočetní čas a již provedené vzorkování. Překryté složky po aliasingu už obecně nerozdělí.</p></div>
+</div>
+<details id="prenos-filtru"><summary>Pět popisů stejného lineárního časově invariantního filtru</summary><div>
+<ol>
+<li><b>Impulzní odezva</b> \(h[n]\) ukazuje reakci na jednotkový impulz. Konvolucí \(x*h\) získáš výstup při nulovém počátečním stavu.</li>
+<li><b>Diferenční rovnice</b> říká, jak výstup spočítat z aktuálních a minulých vzorků.</li>
+<li><b>Blokové schéma</b> znázorňuje násobení koeficienty, sčítání a zpoždění o jeden vzorek.</li>
+<li><b>Přenos</b> \(H(z)=Y(z)/X(z)\) je při nulovém počátečním stavu poměr Z-transformací výstupu a vstupu. Faktor \(z^{-1}\) odpovídá zpoždění o vzorek.</li>
+<li><b>Frekvenční charakteristiku</b> stabilního filtru získáš na jednotkové kružnici dosazením \(z=e^{\j\omega}\), kde \(\omega=2\pi f/f_s\) je úhlová frekvence v radiánech na vzorek. Modul udává zesílení, argument fázový posun.</li>
+</ol>
+<p>Frekvenční charakteristika stabilního filtru je Fourierova transformace jeho diskrétní impulzní odezvy (DTFT). Frekvenci \(\omega\) tu můžeš volit spojitě.</p>
+\[H(e^{\j\omega})=\sum_{n=-\infty}^{\infty} h[n]\,e^{-\j\omega n}.\]
+<p>Při řazení filtrů za sebe se přenosy násobí. U dlouhé impulzní odezvy se vyplatí vyčíslit <a href="#periodicka">konvoluci přes FFT</a> po blocích. Při metodě <b>overlap-add</b> doplň vstupní blok délky \(B\) i impulzní odezvu délky \(M\) nulami na délku alespoň \(B+M-1\). Začátky výsledků odsaď vždy o \(B\) vzorků. V místech překryvu sečti příspěvky všech bloků. Dva sousední bloky se překrývají v \(M-1\) vzorcích.</p>
+</div></details>
+
+<h3 id="fir-iir">Jak dlouho po jediném impulzu filtr odpovídá</h3>
+<div class="proc">
+<div class="card"><h4>FIR · konečná impulzní odezva</h4><p>V přímém tvaru sčítá \(M\) vstupních vzorků s vahami \(b_r\).</p>
+\[y[n]=\sum_{r=0}^{M-1}b_r x[n-r]\]
+<ul class="pros"><li>Pro konečné koeficienty je stabilní.</li><li>Symetrií vah lze získat přesně lineární fázi v propustném pásmu.</li></ul>
+<ul class="cons"><li>Ostrý přechod často vyžaduje mnoho koeficientů a delší zpoždění.</li></ul></div>
+<div class="card"><h4>IIR · nekonečná impulzní odezva</h4><p>Využívá i minulé výstupy. Jednoduchý příklad má rovnici</p>
+\[y[n]=0{,}2x[n]+0{,}8y[n-1].\]
+<p>Po impulzu následuje \(0{,}2\), \(0{,}16\), \(0{,}128\) a stále menší hodnoty.</p>
+<ul class="pros"><li>Pro stejný útlum často stačí menší řád.</li></ul>
+<ul class="cons"><li>Fáze bývá nelineární. U kauzálního racionálního filtru musí pro stabilitu ležet všechny póly zkráceného přenosu uvnitř jednotkové kružnice.</li></ul></div>
+</div>
+<p>U klouzavého průměru má všech \(M\) vah stejnou hodnotu \(1/M\). Při vzorkování 100 Hz měň počet vzorků v průměru a sleduj, na kterých frekvencích přenos klesne k nule.</p>
+<div id="demo-filtry"></div>
+<p>Pro \(M=5\) se do průměru vejde právě jedna perioda kmitu 20 Hz. Kladné a záporné příspěvky se vyruší. Stálá hodnota naopak projde vždy, protože součet vah je jedna.</p>
+
+<h3 id="skupinove-zpozdeni">Proč symetrický FIR posune celý průběh stejně</h3>
+<p>Skupinové zpoždění popisuje posun obálky úzkopásmového kmitu. Je to záporná směrnice rozbalené fáze \(\varphi\) podle úhlové frekvence. Pro symetrický FIR s \(M\) koeficienty platí mimo nuly přenosu</p>
+\[\tau_g=-\frac{\mathrm{d}\varphi}{\mathrm{d}\omega}=\frac{M-1}{2}\quad\text{vzorků}.\]
+<div class="box example" data-t="Zarovnání dvou měření"><p>Pětibodový průměr při 100 Hz zpozdí průběh o dva vzorky, tedy 20 ms. Při porovnání uložených dat posuň filtrovaný záznam o dva vzorky doleva. V reálném čase můžeš místo toho zpozdit druhý kanál o dva vzorky.</p></div>
+<details id="filtrace-obema-smery"><summary>Proč u běžného IIR nestačí posunout záznam</summary><div>
+<p>Různá pásma mohou mít různá zpoždění. U uloženého signálu lze filtrovat dopředu i zpětně. Fázové posuny se vyruší, ale výsledný modul je \(|H|^2\) a okraje záznamu vyžadují zvláštní zacházení.</p>
+</div></details>
+
+<h3 id="drift">Jak potlačit drift i vysokofrekvenční šum a zachovat tvar pulzu</h3>
+<p>Užitečný průběh leží mezi 8 a 45 Hz. Pomalý pohyb snímače pod 1 Hz posouvá základní hladinu a nad 80 Hz převládá šum. Zvol pásmovou propust nebo kaskádu horní a dolní propusti. Nech prostor pro přechodová pásma 1–8 Hz a 45–80 Hz. Uvnitř užitečného pásma hlídej rovnoměrné zesílení i stejné zpoždění všech složek.</p>
+<div class="proc">
+<div class="card"><h4>Uložená data · offline</h4><p>Filtruj dopředu a zpět. Dostaneš nulovou fázi, ale modul přenosu se umocní na druhou. Návrh proto ověř pro oba průchody dohromady. Na začátku a konci zkontroluj přechodové děje.</p></div>
+<div class="card"><h4>Živý přenos · online</h4><p>Symetrický FIR posune složky v propustném pásmu stejně. Například 41 koeficientů při 500 Hz znamená zpoždění 20 vzorků, tedy 40 ms. Ověř, zda je přijatelné a zda filtr vyhoví tolerancím. Kratší IIR může mít v pásmu proměnné zpoždění.</p></div>
+</div>
+<p>Když se spektra užitečného pulzu a rušení překrývají, žádný běžný frekvenční filtr je dokonale neoddělí. Porovnej před a po filtraci výšku, šířku i polohu vrcholu a u živého měření započítej zpoždění.</p>
+
+<h3 id="navrh">Od tolerancí k návrhu FIR nebo IIR</h3>
+<p>Začni vzorkovací frekvencí a hranicemi obou pásem. Urči povolené zvlnění v propustném pásmu, minimální útlum v nepropustném pásmu a přípustné zpoždění. Užší přechod při stejných tolerancích obvykle vyžaduje vyšší řád.</p>
+<div class="proc">
+<div class="card"><h4>FIR · metoda oken</h4><p>Ideální dolní propust má nekonečnou impulzní odezvu tvaru sinc. Vezmi její symetrickou část a vynásob ji oknem. Délka a typ okna ovlivní šířku přechodu i zvlnění.</p></div>
+<div class="card"><h4>FIR · frekvenční vzorkování</h4><p>Zadej požadovaný komplexní přenos v mřížce frekvencí. Zpětnou DFT získáš koeficienty. Ověř také průběh mezi zadanými body.</p></div>
+<div class="card"><h4>FIR · optimalizace</h4><p>Parksův–McClellanův algoritmus minimalizuje největší váženou chybu. Poznáš ho podle střídajících se stejně vysokých extrémů vážené chyby. Další možností je lineární programování.</p></div>
+</div>
+<p>U <b>IIR</b> se často vychází z analogového prototypu. Podle požadovaného průběhu zvolíš aproximaci a převedeš ji do diskrétního času.</p>
+<div class="lvl">
+<div><b>Bez vlnění</b><span><b>Butterworth.</b> Maximálně plochá amplitudová charakteristika u nulové frekvence, bez zvlnění.</span></div>
+<div><b>Čebyšev I</b><span>Zvlnění v propustném pásmu umožní strmější přechod.</span></div>
+<div><b>Čebyšev II</b><span>Zvlnění se přesune do nepropustného pásma.</span></div>
+<div><b>Eliptický</b><span>Zvlnění v obou pásmech umožní velmi ostrý přechod při nízkém řádu.</span></div>
+<div><b>Besselův</b><span>Upřednostňuje plochý průběh skupinového zpoždění analogového prototypu poblíž nulové frekvence.</span></div>
+</div>
+<details id="bilinearni"><summary>Co udělá bilineární transformace s póly a frekvencemi</summary><div>
+<p>V analogovém přenosu nahraď Laplaceovu proměnnou \(p\) výrazem s periodou vzorkování \(T_s=1/f_s\)</p>
+\[p=\frac{2}{T_s}\frac{1-z^{-1}}{1+z^{-1}}.\]
+<p>Levá polorovina se zobrazí dovnitř jednotkové kružnice, takže stabilita zůstane zachována. Frekvenční osa se nelineárně stlačí. Požadované mezní frekvence proto před návrhem analogového prototypu přepočítej a po převodu zkontroluj skutečné hranice pásem.</p>
+</div></details>
+<ul class="take"><li>Počet koeficientů běžného FIR je o jeden větší než jeho řád.</li><li>U symetrického FIR je skupinové zpoždění ve vzorcích rovno polovině řádu.</li><li>U IIR ověř kromě útlumu také stabilitu a průběh fáze.</li></ul>
+</div>
+</section>
+
+<section id="vlnky" class="band" data-req="1">
+<div class="in">
+<div class="sh"><span class="req">Penzum</span><span class="src">Penzum MZPD, kap. 8 · Přednášky 11 a 12 · Poznámky ke spektrogramu a vlnkám</span></div>
+<h2>8. Časově-frekvenční analýza ukáže, kdy se v signálu objevil kmit</h2>
+<div class="big idea"><b class="k">Hlavní myšlenka</b>
+<p>Při rozběhu motoru se frekvence vibrací mění. Z amplitudového spektra celého měření těžko poznáš, jestli motor zrychloval, nebo zpomaloval. Proto porovnávej kratší úseky v různých časech.</p>
+<dl><dt>STFT</dt><dd>Posouvá stejně dlouhé okno a uvnitř něj rozlišuje frekvence.</dd><dt>Vlnka</dt><dd>Mění svou délku podle měřítka hledaného děje.</dd><dt>Výsledek</dt><dd>V mapě sleduješ čas, frekvenci či měřítko a sílu shody vyjádřenou barvou.</dd></dl></div>
+
+<h3 id="stft">Krátkodobá Fourierova transformace a spektrogram</h3>
+<p>Krátkodobá Fourierova transformace (STFT) vybere oknem \(w\) okolí času \(t\), vypočítá jeho Fourierovu transformaci a okno posune. U diskrétního záznamu tak vznikne pro každou polohu okna sloupec komplexních koeficientů. Sousední úseky se mohou překrývat.</p>
+<p><b>Spektrogram</b> je druhá mocnina modulu STFT. Čteš ho zleva doprava v čase, zdola nahoru podle frekvence. Výrazná stoupající stopa značí růst frekvence, vodorovná stopa stálý tón. Krátký širokopásmový ráz vytvoří svislý pruh.</p>
+<div class="proc">
+<div class="card"><h4>Krátké okno · kdy přišel ráz?</h4><p>U vzorkování 1 kHz obsahuje okno o délce 20 ms jen 20 vzorků. Dobře lokalizuje náraz, ale bez doplnění nulami má krok DFT 50 Hz.</p></div>
+<div class="card"><h4>Dlouhé okno · jaké tóny zněly?</h4><p>Při stejném vzorkování obsahuje okno o délce 200 ms celkem 200 vzorků. Krok klesne na 5 Hz. Dva krátké rázy se ale mohou ocitnout v témže úseku.</p></div>
+</div>
+<p>Tento kompromis vyjadřuje <b>princip neurčitosti</b>. Menší krok posunu okna zahustí sloupce spektrogramu, ale nezkrátí samotné okno ani neodstraní časové rozmazání.</p>
+<details id="reprezentace"><summary>Jak odlišit lineární a kvadratické reprezentace</summary><div>
+<p>U <b>lineární</b> transformace se koeficienty součtu rovnají součtu koeficientů. Patří sem STFT i spojitá vlnková transformace. Zdvojnásobení vstupu zdvojnásobí koeficienty.</p>
+<p>U <b>kvadratické</b> reprezentace se po zdvojnásobení vstupu hodnoty zvětší čtyřikrát. Patří sem spektrogram i Wignerova–Villeova distribuce (WVD). Ta vychází z Fourierovy transformace součinu hodnot signálu ve dvou okamžicích symetrických kolem sledovaného času, přičemž jednu hodnotu komplexně sdružíš. U více složek mohou vzniknout rušivé křížové členy i tam, kde žádná skutečná složka neleží.</p>
+</div></details>
+
+<div class="box example" id="volba-analyzy" data-t="Pomalý kmit s krátkými rázy"><p>Na pomalém kmitání 5 Hz leží rázy dlouhé 8 ms. Jedna perioda kmitu trvá 200 ms. V okně 8 ms uvidíš jen zlomek periody, zatímco v dlouhém okně se čas rázu rozmaže. Pokud potřebuješ sledovat oba děje, použij spojitou vlnkovou transformaci s dlouhými vlnkami pro pomalé složky a krátkými pro rázy. Další možností jsou dva výpočty STFT s různými délkami okna. Samotné zvýšení vzorkovací frekvence tento rozpor nevyřeší.</p></div>
+<h3 id="vlnka">Posun a změna měřítka vlnky</h3>
+<p><b>Vlnka</b> je časově soustředěný průběh s konečnou energií a nulovým integrálem. Kladné a záporné části se vyrovnají, takže konstantní úsek signálu dá při plném překryvu nulovou odezvu. Při shodě s lokální změnou naopak získáš velký koeficient v absolutní hodnotě.</p>
+<p>Z jedné mateřské vlnky \(\psi\) vytvoříš rodinu průběhů. Pro kladné měřítko \(a\) a časový posun \(b\) platí</p>
+\[\psi_{a,b}(t)=\frac{1}{\sqrt a}\,\psi\!\left(\frac{t-b}{a}\right).\]
+<div class="lvl">
+<div><b>Posun</b><span>Parametr \(b\) vybírá okamžik, v jehož okolí hledáš shodu.</span></div>
+<div><b>Dilatace</b><span>Větší \(a\) vlnku roztáhne a zvýrazní pomalejší změny. Menší \(a\) ji stlačí, takže přesněji určíš čas rychlého děje.</span></div>
+<div><b>Norma</b><span>Faktor \(1/\sqrt a\) udrží při změně měřítka stejnou energii vlnky.</span></div>
+</div>
+
+<h3 id="cwt-dwt">Spojitá a diskrétní vlnková transformace</h3>
+<div class="proc">
+<div class="card"><h4>CWT · souvislá mapa změn</h4><p>Posun i měřítko mohou nabývat spojitých hodnot. V počítači volíš hustotu jejich mřížky. Skalární součin signálu s každou vlnkou určí koeficient. Mapa druhých mocnin jejich velikostí se nazývá skalogram.</p>
+<ul class="pros"><li>Dobře zachytí vývoj přechodných dějů.</li></ul><ul class="cons"><li>Sousední koeficienty často nesou podobnou informaci.</li></ul></div>
+<div class="card"><h4>DWT · rozklad do pásem</h4><p>Posuny i měřítka jsou předem vybrané. Na každé další úrovni se měřítko i krok posunu zdvojnásobí. V běžném dyadickém rozkladu oddělí dolní propust aproximaci a horní propust detail. Z každé větve ponecháš každý druhý vzorek a dále rozkládáš aproximaci.</p>
+<ul class="pros"><li>U ortogonálního rozkladu lze signál úsporně uložit a přesně obnovit.</li></ul><ul class="cons"><li>Jemný posun vstupu může výrazně změnit koeficienty.</li></ul></div>
+</div>
+<p>U Haarovy vlnky stačí na první úroveň dvojice sousedních vzorků. První má hodnotu \(a=4\), druhý \(b\) měň. Tady písmena označují hodnoty vzorků. Aproximace je \((a+b)/\sqrt{2}\), detail \((a-b)/\sqrt{2}\).</p>
+<div id="demo-vlnky"></div>
+<p>U dvou stejných vzorků detail zmizí. Když druhý vzorek přeroste první, detail změní znaménko. Velikost detailu říká, jak prudká změna nastala.</p>
+<details id="odsumeni"><summary>Jak z koeficientů obnovit signál a potlačit šum</summary><div>
+<p>Označ aproximaci \(A\) a detail \(D\). Sečtením a odečtením obnovíš dvojici \(a=(A+D)/\sqrt 2\) a \(b=(A-D)/\sqrt 2\).</p>
+<p>U vzorků 4 a 6 vyjde \(A=5\sqrt{2}\) a \(D=-\sqrt{2}\). Pokud detail vynuluješ, po rekonstrukci dostaneš dvakrát 5. Při odšumování proto potlačuj jen detaily, které odpovídají odhadované úrovni šumu. Příliš vysoký práh vymaže i drobné užitečné změny.</p>
+</div></details>
+<ul class="take"><li>STFT dává komplexní koeficienty. Spektrogram zobrazuje druhou mocninu jejich velikosti.</li><li>STFT používá pevné okno. Vlnka se pro rychlé děje zkrátí a pro pomalé prodlouží.</li><li>V DWT popisuje aproximace společný průběh a detail změnu uvnitř sledovaného úseku.</li></ul>
+</div>
+</section>
+
+<section id="kresleni" class="band" data-req="1">
+<div class="in">
+<div class="sh"><span class="req">Penzum</span><span class="src">Penzum MZPD, kap. 1, 5 a 6 · Přednášky 1, 3–5 a 10 · Vlastní příklady k náčrtům</span></div>
+<h2>Čtení a kreslení spekter začíná u os</h2>
+<div class="big idea"><b class="k">Hlavní myšlenka</b>
+<p>Nejdřív urči, co znamená jedna čára. Teprve potom převáděj její polohu na frekvenci a výšku na amplitudu.</p>
+<dl><dt>Osa x</dt><dd>Je to čas, index vzorku, číslo binu, nebo frekvence v Hz?</dd>
+<dt>Osa y</dt><dd>Amplituda napětí má jednotku V. Hustota výkonu má jednotku V²/Hz a čte se přes plochu v pásmu.</dd>
+<dt>Symetrie</dt><dd>U reálného signálu má oboustranné amplitudové spektrum stejné výšky na kladných i záporných frekvencích.</dd></dl></div>
+<p>V drillu vyber téma <b>Čtení a kreslení</b>. U čárového spektra klepni na vrcholy čar. U časového průběhu sleduj, jestli zadání požaduje jednotlivé vzorky, nebo plynulou křivku.</p>
+
+<h3 id="cary">Jak vysoké budou čáry na obou stranách nuly?</h3>
+<div class="proc">
+<div class="card"><h4>Jednostranný náčrt</h4><p>Kosinus s amplitudou 4 V a frekvencí 6 Hz zakresli jednou čárou na 6 Hz do výšky 4 V.</p></div>
+<div class="card"><h4>Oboustranný náčrt</h4><p>Týž kosinus rozděl mezi −6 a +6 Hz. Každá čára má 2 V. Sinus stejné amplitudy a frekvence má stejný náčrt modulu, ale jinou fázi.</p></div>
+<div class="card"><h4>Čára bez protějšku</h4><p>Přičti ke kosinu konstantu −3 V. V obou náčrtech přibude v nule jediná čára velikosti 3 V. Z modulu její znaménko nepoznáš. Také Nyquistův bin u sudého počtu vzorků započítej jen jednou.</p></div>
+</div>
+<h3 id="soucin">Součet ponechá původní tóny, součin vytvoří nové</h3>
+<p>Smíchej dva bezrozměrné signály. První je sinus s amplitudou 2 a frekvencí \(f\), druhý kosinus s amplitudou 4 na 12 Hz. Měň \(f\) a před každým posunem odhadni, které čáry se přiblíží k nule.</p>
+<div id="demo-soucin"></div>
+<div class="lvl">
+<div><b>Součet</b><span>Čáry prvního signálu mají na \(\pm f\) výšku 1. Druhý přidá dvojici na \(\pm12\) Hz s výškou 2.</span></div>
+<div><b>Součin</b><span>V čase násobíš, ve frekvenci provádíš <b>konvoluci komplexních spekter</b>. Každou čáru prvního spáruj s každou čárou druhého. Frekvence se sčítají a koeficienty násobí. Zde vyjdou čtyři různé čáry velikosti \(1\cdot2=2\).</span></div>
+<div><b>Kontrola</b><span>Pro \(f=4\) Hz jsou nové frekvence −16, −8, 8 a 16 Hz. V časovém průběhu tedy zbývají dvě harmonické složky, každá s amplitudou 4.</span></div>
+</div>
+<div class="box warning" data-t="Když se dvě čáry sejdou"><p>Sečti nejdřív komplexní koeficienty a až pak vezmi modul. Například součin sinu a kosinu téže frekvence má nulovou střední hodnotu. Oba příspěvky v nule mají opačná znaménka a vyruší se. Konvoluce samotných velikostí by zde dala chybnou čáru.</p></div>
+
+<h3 id="predfiltr">Který vrchol přidal aliasing?</h3>
+<p>Při vzorkování 120 Hz sleduješ užitečný tón 12 Hz s amplitudou 2 V. Rušivý tón má amplitudu 1 V. Posouvej ho nad Nyquistovou mezí 60 Hz. Oba grafy jsou <b>jednostranné</b> a ukazují složky po vzorkování.</p>
+<div id="demo-predfiltr"></div>
+<p>Například 90 Hz se zobrazí na \(|90-120|=30\) Hz. Z odebraných vzorků nerozlišíš, zda tam původně bylo 30 Hz, nebo 90 Hz. Číslicovou zádrží na 30 Hz bys odstranil i případný skutečný tón na této frekvenci.</p>
+<p><b>Před převodníkem</b> zařaď analogovou dolní propust. V užitečném pásmu požaduj malé zvlnění a podle úlohy i přibližně lineární fázi. Nech rezervu mezi koncem propustného pásma a 60 Hz, aby filtr stihl rušení dostatečně utlumit. V ukázce je útlum rušení pro názornost úplný.</p>
+
+<h3 id="cteni-dft">Z úplné DFT odvodíš délku bloku a vzorkování</h3>
+<p>Na grafu jsou všechny biny oboustranné DFT bez doplnění nulami, včetně nulových hodnot. Nula je uprostřed, žádný krajní bin se neopakuje. Každý bod počítej právě jednou.</p>
+<div id="demo-mrizka"></div>
+<div class="lvl">
+<div><b>Počet</b><span>Od −14 do +14 Hz po 2 Hz je 14 mezer a <b>15 bodů</b>. Proto \(N=15\). U lichého počtu neleží krajní bod přesně na Nyquistově frekvenci.</span></div>
+<div><b>Vzorkování</b><span>Sousední body dělí \(\Delta f=2\) Hz. Z \(f_s=N\Delta f\) vychází 30 Hz. Pouhé zdvojnásobení posledního popisku by dalo chybných 28 Hz.</span></div>
+<div><b>Trvání</b><span>Blok pro DFT trvá \(T=1/\Delta f=0{,}5\) s. První a poslední vzorek dělí jen \(14/30\) s.</span></div>
+</div>
+<p>Posuň tón z 6 na 7 Hz. Do stejného bloku se teď vejde 3,5 periody. Kolem každé z obou frekvencí se objeví řada dalších čar. Jde o <a href="#unik">únik ve spektru</a> jediného tónu. Bez dodatečného oknování pořád používáš obdélníkový výřez.</p>
+<div class="box warning" data-t="Kdy údaje nestačí"><p>U výřezu spektra, skrytých nulových binů nebo zopakovaného krajního bodu samotný počet viditelných čar nestačí. Po doplnění nulami odpovídá počet binů délce transformace, nikoli počtu skutečných měření.</p></div>
+
+<h3 id="zpet-do-casu">Který průběh odpovídá spektru?</h3>
+<p>Vrať se k tónu 6 Hz. Při nulové fázi a kladném posunu o 1 V má průběh tvar \(x(t)=1+2\cos(2\pi\cdot6t)\) ve voltech. Za půl sekundy nakresli tři periody kolem hladiny 1 V, s minimem −1 V a maximem 3 V. Pro diskrétní náčrt vyznač pouze hodnoty v časech \(n/30\) s.</p>
+<div id="demo-faze"></div>
+<p>Měň počáteční fázi. Křivka se posune a změní se první vzorek, ale ve spektru zůstávají tři čáry velikosti 1 V na −6, 0 a 6 Hz. Bez fází a znaménka střední hodnoty můžeš nakreslit <b>jeden možný průběh</b>. K jednoznačné inverzi potřebuješ komplexní koeficienty.</p>
+<ul class="take"><li>Čáru na nule nepůlíš. U reálného tónu uvnitř pásma rozděl amplitudu mezi dva protějšky.</li><li>Rozlišuj zrcadlovou dvojici, únik mezi biny a překlopení složky při vzorkování.</li><li>Než použiješ počet bodů k výpočtu délky měření, ověř rozsah osy a doplnění nulami.</li></ul>
+</div>
+</section>
+
+<section id="kviz" class="band">
+<div class="in">
+<h2>Kartičky na opakování</h2>
+<p>Vyber si téma, odpověz nahlas a odkryj řešení. Zvládnuté kartičky označ jako „Umím“.</p>
+<div class="qf" id="qf" role="group" aria-label="Filtr témat"></div>
+<p class="src" id="qStat"></p>
+<div id="cards"></div>
+</div>
+</section>
+<footer class="band" style="border-top:1px solid var(--line)"><div class="in"><p class="src">MPC-ZPD · Studijní pomůcka k opakování. Přednost mají aktuální podklady a pokyny garanta předmětu.</p></div></footer>
 
 <script src="../../engine/content.js"></script>
 <script src="../../engine/plot.js"></script>

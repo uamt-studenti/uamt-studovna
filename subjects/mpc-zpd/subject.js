@@ -3,14 +3,13 @@ Studovna.defineSubject({
   id: 'mpc-zpd',
   code: 'MPC-ZPD',
   name: 'Sběr, analýza a zpracování dat',
-  status: 'empty',
-  description: 'Analýza digitálních signálů v časové a frekvenční oblasti, korelace a konvoluce, diskrétní Fourierova transformace (DFT), rychlé algoritmy FFT, waveletové transformace a digitální filtry FIR/IIR. (rozpracováno – obsah zatím není zpracovaný)',
+  status: 'done',
+  description: 'Vzorkování, časové řady, konvoluce, korelace, DFT a FFT, spektrální analýza, filtry FIR a IIR, vlnky a spektrogramy.',
   exam: {
-    scope: 'summary',                // 'required' | 'topics' | 'summary'
-    format: 'zápočet a zkouška: počítačová cvičení až 30 b, písemná zkouška až 70 b',
-    note: 'Podrobnosti organizace výuky stanoví vyhláška garanta.'
+    scope: 'required',                // 'required' | 'topics' | 'summary'
+    format: 'písemná, 70 b (min. 35)',
+    note: 'Cvičení 30 b (min. 15) a uznaná zadání ze všech hodin.'
   },
-  required: false,
   group: 'measurement',
   study: { level: 'mgr', year: 1, semester: 'winter', kind: 'required', state: true },
   tags: ['zpracování signálů', 'dft', 'fft', 'digitální filtry'],
@@ -20,5 +19,5 @@ Studovna.defineSubject({
     acc2:   ['#d5233a', '#e86475'],
     onAcc2: ['#ffffff', '#10191e']
   },
-  updated: '2026-12'
+  updated: '2027-01'
 });

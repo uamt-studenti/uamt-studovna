@@ -1,2 +1,33 @@
-/* Glossary of abbreviations and terms. */
-Studovna.glossary = {};
+/* Exact forms used by the guide and the drill. */
+Studovna.glossary = {
+  'Kvantování': 'Přiřazení naměřené hodnoty jedné z konečného počtu úrovní převodníku.',
+  'aliasing': 'Po vzorkování mají různé frekvence stejné vzorky. Složka nad polovinou vzorkovací frekvence se může projevit jako pomalejší kmit.',
+  'RMS': 'Root mean square. Efektivní hodnota je odmocnina z průměru druhých mocnin absolutních hodnot.',
+  'trend': 'Dlouhodobá změna úrovně časové řady po odhlédnutí od krátkodobých výkyvů.',
+  'medián': 'Prostřední hodnota seřazených dat. Při sudém počtu se obvykle bere průměr dvou prostředních hodnot.',
+  'rozptyl': 'Střední hodnota druhé mocniny odchylky od průměru. Má čtvercovou jednotku původní veličiny.',
+  'LTI': 'Linear time-invariant. Systém zachovává lineární kombinace a na časový posun vstupu reaguje stejným posunem výstupu.',
+  'impulzní odezva': 'Výstup systému v klidu po přivedení jednotkového impulzu.',
+  'konvoluce': 'Součet příspěvků jednotlivých posunutých a vážených kopií impulzní odezvy.',
+  'autokorelace': 'Porovnání průběhu s jeho vlastní posunutou kopií. Opakované vrcholy mohou prozradit periodu.',
+  'kovariance': 'Míra společného kolísání dvou veličin kolem jejich středních hodnot.',
+  'DFT': 'Discrete Fourier transform. Konečný blok vzorků rozloží na komplexní koeficienty stejně vzdálených frekvencí.',
+  'FFT': 'Fast Fourier transform. Rodina rychlých algoritmů pro výpočet DFT.',
+  'DIT': 'Decimation in time. Varianta FFT, která dělí vstupní posloupnost podle časových indexů.',
+  'DIF': 'Decimation in frequency. Varianta FFT, která rozkládá výpočet podle výstupních frekvenčních indexů.',
+  'DCT': 'Discrete cosine transform. Rozklad konečné posloupnosti do kosinových funkcí.',
+  'bin': 'Jedna frekvenční pozice v diskrétním spektru. Její index se převádí na hertzy pomocí kroku DFT.',
+  'scalloping loss': 'Chyba při odečtu amplitudy tónu, jehož vrchol leží mezi frekvenčními body DFT.',
+  'PSD': 'Power spectral density. Výkonová spektrální hustota vyjadřuje rozložení středního výkonu na jednotku šířky pásma.',
+  'kepstrum': 'Výsledek zpětné transformace logaritmického spektra. Zvýrazní pravidelné rozestupy spektrálních čar.',
+  'AM': 'Amplitudová modulace. Zpráva mění amplitudu nosného kmitu.',
+  'FM': 'Frekvenční modulace. Zpráva mění okamžitou frekvenci nosné.',
+  'PM': 'Fázová modulace. Zpráva mění fázi nosné oproti nemodulovanému kmitu.',
+  'FIR': 'Finite impulse response. Impulzní odezva má konečnou délku.',
+  'IIR': 'Infinite impulse response. Impulzní odezva může pokračovat neomezeně dlouho.',
+  'skupinové zpoždění': 'Záporná derivace rozbalené fáze podle úhlové frekvence. Popisuje zpoždění obálky úzkopásmového signálu.',
+  'STFT': 'Short-time Fourier transform. Fourierova transformace počítaná v postupně posouvaném časovém okně.',
+  'spektrogram': 'Časově-frekvenční mapa druhé mocniny modulu krátkodobé Fourierovy transformace.',
+  'CWT': 'Continuous wavelet transform. Porovnává průběh s plynule posouvanou a škálovanou vlnkou.',
+  'DWT': 'Discrete wavelet transform. Používá vybrané posuny a měřítka, často pomocí dvojic filtrů a podvzorkování.'
+};
